@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Stepper elements
     const step1Card = document.getElementById('step-1-card');
     const step2Card = document.getElementById('step-2-card');
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const indStep1 = document.getElementById('indicator-step-1');
     const indStep2 = document.getElementById('indicator-step-2');
     const indStep3 = document.getElementById('indicator-step-3');
-    
+
     const line1 = document.getElementById('line-1');
     const line2 = document.getElementById('line-2');
 
@@ -28,8 +28,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const refreshCaptchaBtn = document.getElementById('refresh-captcha');
     const captchaBox = document.getElementById('captcha-box');
     const captchaInput = document.getElementById('captchaInput');
+    const pmoUserId = document.getElementById('pmoUserId');
 
-    // Step 2 Controls (New Password & Credentials Update)
+    // Step 2 Controls (New Password & PAC Verification)
     const step2Form = document.getElementById('step2Form');
     const newPassword = document.getElementById('newPassword');
     const confirmPassword = document.getElementById('confirmPassword');
@@ -42,26 +43,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const newUsername = document.getElementById('newUsername');
     const step2Title = document.getElementById('step2-title');
     const step2Subtitle = document.getElementById('step2-subtitle');
-    const useridLabelStep3 = document.getElementById('userid-label-step3');
-    const recoveredUseridStep3 = document.getElementById('recovered-userid-step3');
 
-    // Step 3 Controls (Security Verification - PAC)
-    const step3Form = document.getElementById('step3Form');
+    // Step 2 PAC Controls
     const pacInput = document.getElementById('pacInput');
     const btnRequestPac = document.getElementById('btn-request-pac');
     const pacMessage = document.getElementById('pac-message');
-    const useridRetrievalContainer = document.getElementById('userid-retrieval-container');
-    const retrievedUseridVal = document.getElementById('retrieved-userid-val');
     const smsToast = document.getElementById('smsToast');
     const pacError = document.getElementById('pac-error');
     const pacSuccess = document.getElementById('pac-success');
     const pacTimer = document.getElementById('pac-timer');
     const timerSeconds = document.getElementById('timer-seconds');
-    const btnComplete = document.getElementById('btn-complete');
+
+    // Step 3 Controls (Completed Screen)
+    const completedTitle = document.getElementById('completed-title');
+    const completedSubtitle = document.getElementById('completed-subtitle');
+    const useridRetrievalContainer = document.getElementById('userid-retrieval-container');
+    const retrievedUseridVal = document.getElementById('retrieved-userid-val');
 
     // Back buttons
     const btnBack1 = document.getElementById('btn-back-1');
-    const btnBack2 = document.getElementById('btn-back-2');
 
     // Active state tracker
     let selectedOption = 'password-only'; // 'password-only' or 'both'
@@ -73,32 +73,30 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // --- Path Selection Handler ---
     if (optPasswordOnly && optBoth) {
-        optPasswordOnly.addEventListener('click', function() {
+        optPasswordOnly.addEventListener('click', function () {
             selectedOption = 'password-only';
             optPasswordOnly.classList.add('selected');
             optBoth.classList.remove('selected');
-            
+
             // Toggle form views
             fieldsPasswordOnly.classList.remove('d-none');
             fieldsBoth.classList.add('d-none');
-            
-           
+
             // Refresh Captcha
             currentCaptchaIdx = 0;
             captchaBox.textContent = captchas[currentCaptchaIdx];
             captchaInput.value = captchas[currentCaptchaIdx];
         });
 
-        optBoth.addEventListener('click', function() {
+        optBoth.addEventListener('click', function () {
             selectedOption = 'both';
             optBoth.classList.add('selected');
             optPasswordOnly.classList.remove('selected');
-            
+
             // Toggle form views
             fieldsBoth.classList.remove('d-none');
             fieldsPasswordOnly.classList.add('d-none');
-            
-           
+
             // Refresh Captcha
             currentCaptchaIdx = 1;
             captchaBox.textContent = captchas[currentCaptchaIdx];
@@ -108,12 +106,23 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Refresh Captcha click
     if (refreshCaptchaBtn) {
-        refreshCaptchaBtn.addEventListener('click', function(e) {
+        refreshCaptchaBtn.addEventListener('click', function (e) {
             e.preventDefault();
             currentCaptchaIdx = (currentCaptchaIdx + 1) % captchas.length;
             captchaBox.textContent = captchas[currentCaptchaIdx];
             captchaInput.value = captchas[currentCaptchaIdx];
         });
+    }
+
+    function formatCurrentDateTime() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        return `${year}/${month}/${day} ${hours}:${minutes}:${seconds}`;
     }
 
     // --- Navigation Mechanics ---
@@ -148,22 +157,32 @@ document.addEventListener('DOMContentLoaded', function() {
             if (selectedOption === 'both') {
                 if (usernameUpdateContainer) usernameUpdateContainer.classList.remove('d-none');
                 if (step2Title) step2Title.textContent = "Update Credentials";
-                if (step2Subtitle) step2Subtitle.textContent = "Please update your recovered User ID and configure a robust new password.";
+                if (step2Subtitle) step2Subtitle.textContent = "Please update your User ID, configure a new password, and verify with PAC.";
+                if (btnNext2) btnNext2.textContent = "Update & Reset";
             } else {
                 if (usernameUpdateContainer) usernameUpdateContainer.classList.add('d-none');
-                if (step2Title) step2Title.textContent = "Create New Password";
-                if (step2Subtitle) step2Subtitle.textContent = "Please configure a robust new password for your PMO corporate profile.";
+                if (step2Title) step2Title.textContent = "Reset User Password";
+                if (btnNext2) btnNext2.textContent = "Reset Password";
             }
         }
         if (step === 3) {
             step3Card.classList.remove('d-none');
-            const useridCalloutStep3 = document.getElementById('userid-callout-step3');
+
+            const effectiveUser = selectedOption === 'both'
+                ? (newUsername && newUsername.value.trim() ? newUsername.value.trim() : 'franklinjunior01')
+                : (pmoUserId && pmoUserId.value.trim() ? pmoUserId.value.trim() : 'franklinjunior01');
+
+            const completedP1 = document.getElementById('completed-p1');
+
             if (selectedOption === 'both') {
-                if (useridCalloutStep3) useridCalloutStep3.classList.remove('d-none');
-                if (recoveredUseridStep3 && newUsername) recoveredUseridStep3.textContent = newUsername.value;
-                if (useridLabelStep3) useridLabelStep3.textContent = "New User ID:";
+                if (useridRetrievalContainer) useridRetrievalContainer.classList.remove('d-none');
+                if (retrievedUseridVal) retrievedUseridVal.textContent = effectiveUser;
+                if (completedTitle) completedTitle.textContent = "Reset PMO ID & Password";
+                if (completedP1) completedP1.textContent = "Your request to reset PMO User ID and Password is completed.";
             } else {
-                if (useridCalloutStep3) useridCalloutStep3.classList.add('d-none');
+                if (useridRetrievalContainer) useridRetrievalContainer.classList.add('d-none');
+                if (completedTitle) completedTitle.textContent = "Reset PMO Password";
+                if (completedP1) completedP1.textContent = "Your request to reset PMO Password is completed.";
             }
         }
 
@@ -173,9 +192,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // --- Form Step 1 Submit Handler ---
     if (step1Form) {
-        step1Form.addEventListener('submit', function(e) {
+        step1Form.addEventListener('submit', function (e) {
             e.preventDefault();
-            
+
             // Validate Captcha
             if (captchaInput.value.toUpperCase() !== captchaBox.textContent.trim()) {
                 captchaInput.classList.add('is-invalid');
@@ -197,37 +216,37 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // PAC simulated request with loading, Toast alerts, countdown timer, and autocomplete input
     if (btnRequestPac) {
-        btnRequestPac.addEventListener('click', function(e) {
+        btnRequestPac.addEventListener('click', function (e) {
             e.preventDefault();
-            
+
             // Show loading text state
             btnRequestPac.disabled = true;
             btnRequestPac.textContent = 'REQUESTING...';
-            
+
             setTimeout(() => {
                 pacSent = true;
                 btnRequestPac.textContent = 'REQUEST PAC';
-                
+
                 // Enable PAC input field
                 pacInput.removeAttribute('disabled');
                 pacInput.value = '12345678'; // Pre-populate standard demo PAC code
                 pacInput.classList.remove('is-valid', 'is-invalid');
                 pacInput.focus();
-                
+
                 // Display Push Notification Toast with animation
                 smsToast.classList.remove('d-none');
                 // Force reflow
                 smsToast.offsetHeight;
                 smsToast.classList.add('show');
-                
+
                 // Clear existing timer if any
                 if (timerInterval) clearInterval(timerInterval);
-                
+
                 // Countdown timer
                 countdownValue = 60;
                 pacTimer.style.display = 'block';
                 timerSeconds.textContent = countdownValue;
-                
+
                 timerInterval = setInterval(() => {
                     countdownValue--;
                     timerSeconds.textContent = countdownValue;
@@ -238,7 +257,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         btnRequestPac.textContent = 'RESEND PAC';
                     }
                 }, 1000);
-                
+
                 // Auto-dismiss the toast after 8 seconds
                 setTimeout(() => {
                     smsToast.classList.remove('show');
@@ -246,19 +265,19 @@ document.addEventListener('DOMContentLoaded', function() {
                         smsToast.classList.add('d-none');
                     }, 500);
                 }, 8000);
-                
+
                 // Trigger input event to run validation instantly
                 pacInput.dispatchEvent(new Event('input'));
-                
+
             }, 1000);
         });
     }
 
     // --- PAC Input verification check ---
     if (pacInput) {
-        pacInput.addEventListener('input', function() {
+        pacInput.addEventListener('input', function () {
             const val = pacInput.value.trim();
-            
+
             if (val.length === 8) {
                 if (val === correctPAC) {
                     // Success verification
@@ -267,24 +286,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     pacInput.classList.remove('is-invalid');
                     pacSuccess.style.display = 'block';
                     pacError.style.display = 'none';
-                    
-                    // Enable complete button
-                    if (btnComplete) btnComplete.removeAttribute('disabled');
-                    
-                    if (selectedOption === 'both') {
-                        // Reveal retrieved User ID immediately as PAC is successfully verified
-                        useridRetrievalContainer.classList.remove('d-none');
-                        if (retrievedUseridVal && newUsername) {
-                            retrievedUseridVal.textContent = newUsername.value;
-                        }
-                        const retrievedTitle = useridRetrievalContainer.querySelector('.uppercase');
-                        if (retrievedTitle) {
-                            retrievedTitle.textContent = "UPDATED CORPORATE USER ID";
-                        }
-                        useridRetrievalContainer.style.opacity = '0';
-                        useridRetrievalContainer.style.transition = 'opacity 0.4s ease';
-                        setTimeout(() => useridRetrievalContainer.style.opacity = '1', 50);
-                    }
                 } else {
                     // Failed verification
                     pacVerified = false;
@@ -292,9 +293,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     pacInput.classList.remove('is-valid');
                     pacError.style.display = 'block';
                     pacSuccess.style.display = 'none';
-                    
-                    // Keep complete button disabled
-                    if (btnComplete) btnComplete.setAttribute('disabled', 'true');
                 }
             } else {
                 // Reset validation styling when editing
@@ -302,16 +300,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 pacInput.classList.remove('is-valid', 'is-invalid');
                 pacError.style.display = 'none';
                 pacSuccess.style.display = 'none';
-                
-                // Keep complete button disabled
-                if (btnComplete) btnComplete.setAttribute('disabled', 'true');
             }
         });
     }
 
-    // --- Form Step 2 Submit Handler (New Password Setup) ---
+    // --- Form Step 2 Submit Handler (New Password & PAC Verification) ---
     if (step2Form) {
-        step2Form.addEventListener('submit', function(e) {
+        step2Form.addEventListener('submit', function (e) {
             e.preventDefault();
 
             // Validate User ID if option is both
@@ -319,6 +314,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (!newUsername.value.trim()) {
                     newUsername.classList.add('is-invalid');
                     alert("User ID cannot be empty.");
+                    newUsername.focus();
                     return;
                 } else {
                     newUsername.classList.remove('is-invalid');
@@ -329,6 +325,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (newPassword.value !== confirmPassword.value) {
                 confirmPassword.classList.add('is-invalid');
                 alert("Passwords do not match. Please ensure both fields are identical.");
+                confirmPassword.focus();
                 return;
             } else {
                 confirmPassword.classList.remove('is-invalid');
@@ -337,10 +334,28 @@ document.addEventListener('DOMContentLoaded', function() {
             // Verify password requirements
             if (!checkPasswordComplexity(newPassword.value)) {
                 alert("Password does not meet the complexity requirements.");
+                newPassword.focus();
                 return;
             }
 
-            // Move to Step 3
+            // Verify PAC code
+            if (!pacInput || pacInput.value.trim() !== correctPAC) {
+                if (pacInput) {
+                    pacInput.classList.add('is-invalid');
+                    pacInput.classList.remove('is-valid');
+                    pacInput.focus();
+                }
+                if (pacError) pacError.style.display = 'block';
+                if (pacSuccess) pacSuccess.style.display = 'none';
+                return;
+            } else {
+                pacInput.classList.remove('is-invalid');
+                pacInput.classList.add('is-valid');
+                if (pacError) pacError.style.display = 'none';
+                if (pacSuccess) pacSuccess.style.display = 'block';
+            }
+
+            // All validations passed -> Advance to Step 3 Completed Screen
             showStep(3);
         });
     }
@@ -392,7 +407,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (newPassword) {
-        newPassword.addEventListener('input', function() {
+        newPassword.addEventListener('input', function () {
             checkPasswordComplexity(this.value);
         });
         // Initial verification
@@ -401,7 +416,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Toggle password visibility
     if (toggleNewPassword) {
-        toggleNewPassword.addEventListener('click', function() {
+        toggleNewPassword.addEventListener('click', function () {
             const type = newPassword.getAttribute('type') === 'password' ? 'text' : 'password';
             newPassword.setAttribute('type', type);
             eyeIconNew.className = type === 'password' ? 'iconoir-eye text-primary' : 'iconoir-eye-closed text-primary';
@@ -409,42 +424,17 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (toggleConfirmPassword) {
-        toggleConfirmPassword.addEventListener('click', function() {
+        toggleConfirmPassword.addEventListener('click', function () {
             const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
             confirmPassword.setAttribute('type', type);
             eyeIconConfirm.className = type === 'password' ? 'iconoir-eye text-primary' : 'iconoir-eye-closed text-primary';
         });
     }
 
-    // --- Form Step 3 Submit Handler (PAC Validation & Finish) ---
-    if (step3Form) {
-        step3Form.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            // Validate PAC code
-            if (pacInput.value !== '12345678') {
-                pacInput.classList.add('is-invalid');
-                return;
-            } else {
-                pacInput.classList.remove('is-invalid');
-            }
-
-            // Reset execution logic
-            alert("Success! Your password has been updated securely. Redirecting to Login...");
-            window.location.href = 'index.html';
-        });
-    }
-
     // --- Back Buttons Mechanics ---
     if (btnBack1) {
-        btnBack1.addEventListener('click', function() {
+        btnBack1.addEventListener('click', function () {
             showStep(1);
-        });
-    }
-
-    if (btnBack2) {
-        btnBack2.addEventListener('click', function() {
-            showStep(2);
         });
     }
 });

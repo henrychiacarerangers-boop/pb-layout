@@ -1,3 +1,5 @@
+@import url("pmo-developer.css");
+
 :root {
     --brand-primary: #d3112b;
     --brand-primary-hover: #ac1117;
@@ -666,6 +668,33 @@ body {
 
 .border-start-0 {
     border-left: none !important;
+}
+
+/* Ensure attached input-group segments connect seamlessly without conflicting border-radius */
+.input-group > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    margin-left: -1px !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+.input-group > :is(.form-control, .form-select, .input-group-text, .btn, .pmo-button):first-child {
+    border-top-left-radius: var(--radius-sm, 8px) !important;
+    border-bottom-left-radius: var(--radius-sm, 8px) !important;
+}
+
+.input-group > :is(.form-control, .form-select, .input-group-text, .btn, .pmo-button):last-child {
+    border-top-right-radius: var(--radius-sm, 8px) !important;
+    border-bottom-right-radius: var(--radius-sm, 8px) !important;
+}
+
+.input-group > :is(.btn, .pmo-button) {
+    min-height: 44px !important;
+    padding: 10px 20px !important;
 }
 
 /* Ensure focus highlights both elements in an input group */
@@ -3446,3 +3475,503 @@ small,
         padding-top: 0 !important;
     }
 }
+
+/* ==========================================================================
+   Consolidated Styles & Component Classes (Extracted from HTML files)
+   ========================================================================== */
+
+/* --- Financial Card Animations (from index.html) --- */
+.financial-card {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+.financial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 36px rgba(38, 36, 123, 0.12) !important;
+    border-color: rgba(38, 36, 123, 0.15) !important;
+}
+
+.learn-more-btn {
+    display: inline-flex;
+    align-items: center;
+    color: #d3112b;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.learn-more-btn span {
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+
+.financial-card:hover .learn-more-btn {
+    color: #b31017;
+}
+
+.financial-card:hover .learn-more-btn span {
+    transform: translateX(5px);
+}
+
+/* --- Legal / Internet Risk Specific (from internet_risk.html) --- */
+body.legal-first-login .legal-card {
+    text-align: left;
+}
+
+body.legal-first-login .legal-card > h1,
+body.legal-first-login .legal-card > .subtitle {
+    text-align: center;
+}
+
+.legal-scroll-wrap {
+    border-radius: 15px;
+    border: 1px solid rgba(38, 36, 123, 0.12);
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.legal-scroll-progress {
+    height: 4px;
+    background: #eceef2;
+}
+
+.legal-scroll-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0E0D3B 0%, #d3112b 100%);
+    transition: width 0.12s ease-out;
+}
+
+.legal-scroll-progress-fill.is-done {
+    background: #12a833;
+}
+
+#scroll-container-merged.legal-scroll-view {
+    max-height: min(56vh, 560px) !important;
+    overflow-y: auto !important;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: #404041;
+    background: #fafbfc !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 1.25rem 1.5rem !important;
+    margin: 0 !important;
+}
+
+#scroll-container-merged.legal-scroll-view:focus {
+    outline: none;
+}
+
+.legal-section-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #58595b;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+body.legal-first-login .hero-section {
+    height: auto !important;
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+.legal-container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* --- Forgot Password & Selection Cards (from forgot.html) --- */
+.option-select-card {
+    cursor: pointer;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+}
+
+.option-select-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(38, 36, 123, 0.2);
+}
+
+.option-select-card.selected {
+    border: 2px solid var(--brand-primary) !important;
+    box-shadow: 0 8px 24px rgba(237, 28, 36, 0.08) !important;
+    background-color: rgba(237, 28, 36, 0.21) !important;
+}
+
+.option-select-card.selected .option-icon-container {
+    background-color: var(--brand-primary) !important;
+    color: #ffffff !important;
+    transform: scale(1.05);
+}
+
+.option-icon-container {
+    transition: all 0.3s ease;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.retrieved-userid-banner {
+    border-left: 4px solid var(--brand-navy);
+    background-color: rgba(38, 36, 123, 0.04);
+    border-radius: var(--radius-sm);
+}
+
+/* --- Registration Rules Validation (from register.html & forgot.html) --- */
+.custom-check-list.rules-list li.valid {
+    color: #198754 !important;
+}
+
+.custom-check-list.rules-list li.valid i {
+    color: #198754 !important;
+}
+
+.custom-check-list.rules-list li.invalid {
+    color: #dc3545 !important;
+}
+
+.custom-check-list.rules-list li.invalid i {
+    color: #dc3545 !important;
+}
+
+.custom-checkbox .form-check-input:checked {
+    background-color: var(--brand-navy) !important;
+    border-color: var(--brand-navy) !important;
+}
+
+/* --- Header Component Classes --- */
+.brand-divider {
+    width: 1px;
+    height: 45px;
+    background-color: #dee2e6;
+}
+
+.brand-logo-corporate {
+    margin-top: 2px;
+}
+
+.btn-corporate-solutions {
+    background: #0E0D3B !important;
+    color: #ffffff !important;
+}
+
+.nav-dot-badge {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 6px;
+    height: 6px;
+    background-color: #d3112b;
+    border-radius: 50%;
+}
+
+.dropdown-menu-lang {
+    min-width: 80px;
+}
+
+.btn-sitemap-hamburger {
+    font-size: 1.75rem;
+}
+
+/* --- Footer Component Classes --- */
+.footer-intro {
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+.footer-legal-grid {
+    font-size: 0.72rem;
+    line-height: 1.6;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 20px;
+}
+
+.footer-col-title {
+    font-size: 0.82rem;
+}
+
+.footer-col-title u {
+    text-underline-offset: 3px;
+}
+
+.footer-col-bordered {
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-ordered-list {
+    padding-left: 1.1rem;
+    line-height: 1.6;
+}
+
+.footer-investment-notice {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-hr {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.footer-nav-links {
+    font-size: 0.78rem;
+}
+
+.footer-nav-divider {
+    margin: 0 2px;
+}
+
+.footer-copyright-text {
+    font-size: 0.75rem;
+}
+
+.footer-social-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.footer-social-btn {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.footer-social-icon {
+    font-size: 1rem;
+}
+
+/* --- Offcanvas Sitemap --- */
+.sitemap-offcanvas-custom {
+    width: 380px !important;
+}
+
+/* --- Push SMS Floating Toast --- */
+.sms-toast-container-custom {
+    z-index: 10000;
+    width: 100%;
+    max-width: 440px;
+    pointer-events: none;
+    margin-top: 15px;
+}
+
+.sms-toast-card {
+    border-left-color: #d3112b !important;
+    pointer-events: auto;
+}
+
+.sms-toast-icon-wrap {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.sms-toast-heading {
+    letter-spacing: 0.5px;
+}
+
+.sms-toast-body {
+    line-height: 1.5;
+    letter-spacing: -0.2px;
+}
+
+.sms-pac-code {
+    letter-spacing: 1px;
+}
+
+/* --- Captcha & Common Form Utilities --- */
+.captcha-display-box {
+    background: #f1f3f5;
+    padding: 10px;
+    text-align: center;
+    letter-spacing: 6px;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: #495057;
+    border-radius: 8px;
+    user-select: none;
+    font-family: monospace;
+}
+
+.captcha-reload-text {
+    font-size: 0.75rem;
+}
+
+.form-check-lg-input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 2px;
+}
+
+.form-check-lg-label {
+    line-height: 1.4;
+}
+
+.feedback-pac-msg {
+    display: none;
+    font-size: 0.8rem;
+    margin-top: 6px;
+}
+
+.pac-info-disclaimer {
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.pac-timer-hidden {
+    display: none;
+}
+
+/* --- Index Page Elements --- */
+.index-hero-layout {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+}
+
+.card-activate-title {
+    font-size: 1.05rem;
+}
+
+.card-activate-desc {
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.card-activate-btn {
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 10px;
+}
+
+.whats-new-title {
+    font-size: 2rem;
+}
+
+.slider-nav-btn {
+    width: 40px;
+    height: 40px;
+}
+
+.slider-nav-btn-next {
+    width: 40px;
+    height: 40px;
+    border-color: #002e77;
+    color: #002e77;
+}
+
+.news-card-border {
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.news-img-banner-1 {
+    height: 180px;
+    background: url('../images/slide-banner/banner3.jpg') no-repeat center;
+    background-size: cover;
+}
+
+.news-img-banner-2 {
+    height: 180px;
+    background: url('../images/slide-banner/banner1.jpg') no-repeat center;
+    background-size: cover;
+}
+
+.news-img-banner-3 {
+    height: 180px;
+    background: url('../images/slide-banner/banner2.jpg') no-repeat center;
+    background-size: cover;
+}
+
+/* --- Registration Page Elements --- */
+.reg-page-title {
+    color: #1a1e36;
+}
+
+.reg-summary-box {
+    background-color: #f8f9ff;
+    border-color: #dde3f5 !important;
+}
+
+.reg-summary-item {
+    font-size: 0.8rem;
+}
+
+.reg-section-title {
+    font-size: 1.1rem;
+    color: #1a1e36;
+}
+
+/* --- Forgot Password Page Elements --- */
+.recovery-page-title {
+    color: #1a1e36;
+}
+
+.option-icon-box {
+    width: 55px;
+    height: 55px;
+}
+
+.card-step-completed {
+    padding: 40px;
+}
+
+.completed-main-title {
+    font-size: 1.35rem;
+}
+
+.completed-divider {
+    border-color: #cbd5e1;
+}
+
+.completed-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center !important;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.retrieved-userid-banner-wrap {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.completed-done-btn {
+    min-width: 140px;
+    border-radius: 25px;
+    flex: 0 0 auto;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+.completed-note-box {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.completed-note-title {
+    font-size: 0.88rem;
+}
+
+.completed-note-list {
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+/* --- Internet Risk Page Elements --- */
+.legal-terms-main-title {
+    color: #0E0D3B;
+}
+
+.legal-bullet-square {
+    list-style-type: square;
+}
+

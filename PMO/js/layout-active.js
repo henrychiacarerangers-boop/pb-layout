@@ -180,7 +180,7 @@
         ];
     }
 
-   
+
     function promotePageIntroBlocks() {
         const container = document.querySelector("main.dashboard-content .container");
         if (!container) return;
@@ -506,7 +506,7 @@
         document.querySelectorAll('.custom-table, .custom-table-details').forEach(function (table) {
             const headers = table.querySelectorAll('thead th');
             if (!headers.length) return;
-            
+
             // Map header classes
             const colAligns = [];
             headers.forEach(function (th) {
@@ -520,7 +520,7 @@
                 }
                 colAligns.push(align);
             });
-            
+
             // Apply alignment to each cell in tbody rows
             table.querySelectorAll('tbody tr').forEach(function (row) {
                 if (row.querySelector('[colspan]')) return; // Skip loading or "no records found" colspan rows

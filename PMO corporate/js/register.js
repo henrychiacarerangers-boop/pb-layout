@@ -179,32 +179,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (captchaInput) captchaInput.classList.remove('is-invalid');
             }
 
-            // Validate User ID
-            const usernameInput = document.getElementById('username');
-            if (usernameInput && usernameInput.value.trim() === '') {
-                usernameInput.classList.add('is-invalid');
-                alert("Please enter a User ID.");
-                return;
-            } else if (usernameInput) {
-                usernameInput.classList.remove('is-invalid');
-            }
-
-            // Validate Passwords
-            if (passwordInputReg && confirmPasswordInputReg) {
-                if (passwordInputReg.value !== confirmPasswordInputReg.value) {
-                    confirmPasswordInputReg.classList.add('is-invalid');
-                    alert("Passwords do not match. Please ensure both fields are identical.");
-                    return;
-                } else {
-                    confirmPasswordInputReg.classList.remove('is-invalid');
-                }
-
-                if (!checkPasswordComplexity(passwordInputReg.value)) {
-                    alert("Password does not meet the complexity requirements.");
-                    return;
-                }
-            }
-
             syncStep3Summary();
             showStep(3);
         });
@@ -255,10 +229,40 @@ document.addEventListener('DOMContentLoaded', function () {
         step3Form.addEventListener('submit', function (e) {
             e.preventDefault();
 
+            // Validate User ID
+            const usernameInput = document.getElementById('username');
+            if (usernameInput && usernameInput.value.trim() === '') {
+                usernameInput.classList.add('is-invalid');
+                alert("Please enter a User ID.");
+                usernameInput.focus();
+                return;
+            } else if (usernameInput) {
+                usernameInput.classList.remove('is-invalid');
+            }
+
+            // Validate Passwords
+            if (passwordInputReg && confirmPasswordInputReg) {
+                if (passwordInputReg.value !== confirmPasswordInputReg.value) {
+                    confirmPasswordInputReg.classList.add('is-invalid');
+                    alert("Passwords do not match. Please ensure both fields are identical.");
+                    confirmPasswordInputReg.focus();
+                    return;
+                } else {
+                    confirmPasswordInputReg.classList.remove('is-invalid');
+                }
+
+                if (!checkPasswordComplexity(passwordInputReg.value)) {
+                    alert("Password does not meet the complexity requirements.");
+                    passwordInputReg.focus();
+                    return;
+                }
+            }
+
             // Validate PAC
             if (pacInput && pacInput.value.trim() !== '12345678') {
                 pacInput.classList.add('is-invalid');
-                alert("Incorrect PAC code.");
+                alert("Incorrect PAC code. Please use 12345678.");
+                pacInput.focus();
                 return;
             } else if (pacInput) {
                 pacInput.classList.remove('is-invalid');

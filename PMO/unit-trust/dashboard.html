@@ -55,7 +55,7 @@
                                         </div>
                                     </a>
                                 </div>
-									
+
                                 <div class="dropdown">
                                     <button
                                         class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
@@ -123,19 +123,19 @@
                     <li class="nav-item">
                         <a class="pmo-primary-nav__link nav-link" href="#">Top Up</a>
                     </li>
-					<li class="nav-item">
+                    <li class="nav-item">
                         <a class="pmo-primary-nav__link nav-link" href="#">DDA</a>
                     </li>
-					<li class="nav-item">
+                    <li class="nav-item">
                         <a class="pmo-primary-nav__link nav-link" href="#">Switch</a>
                     </li>
-					<li class="nav-item">
+                    <li class="nav-item">
                         <a class="pmo-primary-nav__link nav-link" href="#">Redeem</a>
                     </li>
-					<li class="nav-item">
+                    <li class="nav-item">
                         <a class="pmo-primary-nav__link nav-link" href="#">Analytics</a>
                     </li>
-					<li class="nav-item">
+                    <li class="nav-item">
                         <a class="pmo-primary-nav__link nav-link" href="#">Statements</a>
                     </li>
                 </ul>
@@ -145,9 +145,9 @@
 
     <!-- Main Dashboard Content -->
     <img src="../images/dashboard-new.png">
-	<main class="dashboard-content py-4">
+    <main class="dashboard-content py-4">
         <div class="container">
-           
+
             <!-- Banners Row -->
             <section class="pmo-promo-rail mb-4" aria-label="Corporate investment recommendations">
                 <div class="pmo-promo-rail__viewport">
@@ -626,208 +626,208 @@
                 },
                 '5y': {
                     'strategic': { returnText: '3.50', isPositive: true, price: '0.5240' },
-4                    'tech': { returnText: '4.50', isPositive: true, price: '0.7485' },
-                    'mmf': { returnText: '4.40', isPositive: true, price: '1.0000' },
-                    'pimmf': { returnText: '2.10', isPositive: true, price: '1.0000' },
-                    'pecdf': { returnText: '2.90', isPositive: true, price: '1.0000' },
-                    'pbcmf': { returnText: '4.20', isPositive: true, price: '1.0000' }
-                },
-                '10y': {
-                    'strategic': { returnText: '2.40', isPositive: true, price: '0.5240' },
-                    'global': { returnText: '3.60', isPositive: true, price: '0.5480' },
-                    'tech': { returnText: '4.20', isPositive: true, price: '0.7485' },
-                    'mmf': { returnText: '5.60', isPositive: true, price: '1.0000' },
-                    'pimmf': { returnText: '8.80', isPositive: true, price: '1.0000' },
-                    'pecdf': { returnText: '2.90', isPositive: true, price: '1.0000' },
-                    'pbcmf': { returnText: '3.10', isPositive: true, price: '1.0000' }
+                    4                    'tech': { returnText: '4.50', isPositive: true, price: '0.7485' },
+            'mmf': { returnText: '4.40', isPositive: true, price: '1.0000' },
+            'pimmf': { returnText: '2.10', isPositive: true, price: '1.0000' },
+            'pecdf': { returnText: '2.90', isPositive: true, price: '1.0000' },
+            'pbcmf': { returnText: '4.20', isPositive: true, price: '1.0000' }
+        },
+            '10y': {
+            'strategic': { returnText: '2.40', isPositive: true, price: '0.5240' },
+            'global': { returnText: '3.60', isPositive: true, price: '0.5480' },
+            'tech': { returnText: '4.20', isPositive: true, price: '0.7485' },
+            'mmf': { returnText: '5.60', isPositive: true, price: '1.0000' },
+            'pimmf': { returnText: '8.80', isPositive: true, price: '1.0000' },
+            'pecdf': { returnText: '2.90', isPositive: true, price: '1.0000' },
+            'pbcmf': { returnText: '3.10', isPositive: true, price: '1.0000' }
+        }
+            };
+
+        const currentFundNames = {
+            'PUBLIC STRATEGIC GROWTH FUND': 'PB FIXED INCOME FUND',
+            'PUBLIC GLOBAL SELECT FUND': 'PUBLIC e-CASH DEPOSIT FUND - CLASS B',
+            'PB GLOBAL TECHNOLOGY & HEALTHCARE FUND': 'PB CASH PLUS FUND',
+            'PUBLIC MONEY MARKET FUND - CLASS A': 'PB CASH MANAGEMENT FUND - CLASS B'
+        };
+        const retiredFundNames = [
+            'PUBLIC ISLAMIC MONEY MARKET FUND',
+            'PUBLIC e-CASH DEPOSIT FUND',
+            'PB CASH MANAGEMENT FUND'
+        ];
+
+        document.querySelectorAll('tr').forEach(function (row) {
+            // Remove only rows whose fund label is an exact retired name. Using
+            // substring matching would incorrectly remove the approved "- CLASS B" funds.
+            const rowFundLabels = Array.from(row.querySelectorAll('[title]'))
+                .map(function (element) { return element.getAttribute('title'); })
+                .filter(Boolean);
+            if (retiredFundNames.some(function (name) { return rowFundLabels.includes(name); })) row.remove();
+        });
+        document.querySelectorAll('[title]').forEach(function (element) {
+            const replacement = currentFundNames[element.getAttribute('title')];
+            if (replacement) {
+                element.setAttribute('title', replacement);
+                element.textContent = replacement;
+            }
+        });
+
+        const latestPrices = {
+            strategic: { price: '1.0337', date: '27/08/2026', change: '0.03', state: 'text-success' },
+            global: { price: '1.0028', date: '27/08/2026', change: '0.01', state: 'text-success' },
+            tech: { price: '1.0055', date: '27/08/2026', change: '0.01', state: 'text-success' },
+            mmf: { price: '0.9996', date: '27/08/2026', change: '0.12', state: 'text-success' }
+        };
+        Object.entries(latestPrices).forEach(function ([key, latest]) {
+            const cell = document.getElementById('perf-' + key);
+            if (!cell) return;
+            const arrowIcon = latest.state === 'text-success' ? 'iconoir-nav-arrow-up-solid' : latest.state === 'text-danger' ? 'iconoir-nav-arrow-down-solid' : '';
+            const arrowHtml = arrowIcon ? '<i class="' + arrowIcon + ' ' + latest.state + '"></i>' : '';
+            cell.innerHTML = '<div class="fw-bold fs-8 text-dark d-flex align-items-center justify-content-end gap-1">' + latest.price + ' ' + arrowHtml + '</div><div class="' + latest.state + ' fs-9 fw-bold">' + latest.change + '</div>';
+            const row = cell.closest('tr');
+            const dateCell = row?.querySelector('.pmo-table-date');
+            if (dateCell) dateCell.textContent = latest.date;
+        });
+
+        performanceTabs.forEach(tab => {
+            tab.addEventListener('click', function () {
+                // Update active styles on buttons
+                performanceTabs.forEach(t => {
+                    t.classList.remove('active', 'text-dark', 'position-relative');
+                    t.classList.add('text-muted');
+                });
+                this.classList.add('active', 'text-dark', 'position-relative');
+                this.classList.remove('text-muted');
+
+                const period = this.getAttribute('data-period');
+                const periodData = data[period];
+                const colHeader = document.getElementById('perf-col-header');
+                const isDaily = period === 'daily';
+
+                // Swap column header
+                if (colHeader) {
+                    colHeader.textContent = isDaily ? 'Price/Unit (MYR)' : 'Returns (%)';
                 }
-            };
 
-            const currentFundNames = {
-                'PUBLIC STRATEGIC GROWTH FUND': 'PB FIXED INCOME FUND',
-                'PUBLIC GLOBAL SELECT FUND': 'PUBLIC e-CASH DEPOSIT FUND - CLASS B',
-                'PB GLOBAL TECHNOLOGY & HEALTHCARE FUND': 'PB CASH PLUS FUND',
-                'PUBLIC MONEY MARKET FUND - CLASS A': 'PB CASH MANAGEMENT FUND - CLASS B'
-            };
-            const retiredFundNames = [
-                'PUBLIC ISLAMIC MONEY MARKET FUND',
-                'PUBLIC e-CASH DEPOSIT FUND',
-                'PB CASH MANAGEMENT FUND'
-            ];
+                if (periodData) {
+                    // Apply updates with a subtle fade animation
+                    ['strategic', 'global', 'tech', 'mmf', 'pimmf', 'pecdf', 'pbcmf'].forEach(key => {
+                        const cell = document.getElementById('perf-' + key);
+                        if (cell) {
+                            cell.style.opacity = '0.2';
+                            cell.style.transition = 'opacity 0.15s ease-in-out';
 
-            document.querySelectorAll('tr').forEach(function (row) {
-                // Remove only rows whose fund label is an exact retired name. Using
-                // substring matching would incorrectly remove the approved "- CLASS B" funds.
-                const rowFundLabels = Array.from(row.querySelectorAll('[title]'))
-                    .map(function (element) { return element.getAttribute('title'); })
-                    .filter(Boolean);
-                if (retiredFundNames.some(function (name) { return rowFundLabels.includes(name); })) row.remove();
-            });
-            document.querySelectorAll('[title]').forEach(function (element) {
-                const replacement = currentFundNames[element.getAttribute('title')];
-                if (replacement) {
-                    element.setAttribute('title', replacement);
-                    element.textContent = replacement;
-                }
-            });
+                            setTimeout(() => {
+                                const item = {
+                                    ...periodData[key],
+                                    price: latestPrices[key]?.price || periodData[key].price
+                                };
+                                const textClass = item.isPositive ? 'text-success' : 'text-danger';
 
-            const latestPrices = {
-                strategic: { price: '1.0337', date: '27/08/2026', change: '0.03', state: 'text-success' },
-                global: { price: '1.0028', date: '27/08/2026', change: '0.01', state: 'text-success' },
-                tech: { price: '1.0055', date: '27/08/2026', change: '0.01', state: 'text-success' },
-                mmf: { price: '0.9996', date: '27/08/2026', change: '0.12', state: 'text-success' }
-            };
-            Object.entries(latestPrices).forEach(function ([key, latest]) {
-                const cell = document.getElementById('perf-' + key);
-                if (!cell) return;
-                const arrowIcon = latest.state === 'text-success' ? 'iconoir-nav-arrow-up-solid' : latest.state === 'text-danger' ? 'iconoir-nav-arrow-down-solid' : '';
-                const arrowHtml = arrowIcon ? '<i class="' + arrowIcon + ' ' + latest.state + '"></i>' : '';
-                cell.innerHTML = '<div class="fw-bold fs-8 text-dark d-flex align-items-center justify-content-end gap-1">' + latest.price + ' ' + arrowHtml + '</div><div class="' + latest.state + ' fs-9 fw-bold">' + latest.change + '</div>';
-                const row = cell.closest('tr');
-                const dateCell = row?.querySelector('.pmo-table-date');
-                if (dateCell) dateCell.textContent = latest.date;
-            });
-
-            performanceTabs.forEach(tab => {
-                tab.addEventListener('click', function () {
-                    // Update active styles on buttons
-                    performanceTabs.forEach(t => {
-                        t.classList.remove('active', 'text-dark', 'position-relative');
-                        t.classList.add('text-muted');
-                    });
-                    this.classList.add('active', 'text-dark', 'position-relative');
-                    this.classList.remove('text-muted');
-
-                    const period = this.getAttribute('data-period');
-                    const periodData = data[period];
-                    const colHeader = document.getElementById('perf-col-header');
-                    const isDaily = period === 'daily';
-
-                    // Swap column header
-                    if (colHeader) {
-                        colHeader.textContent = isDaily ? 'Price/Unit (MYR)' : 'Returns (%)';
-                    }
-
-                    if (periodData) {
-                        // Apply updates with a subtle fade animation
-                        ['strategic', 'global', 'tech', 'mmf', 'pimmf', 'pecdf', 'pbcmf'].forEach(key => {
-                            const cell = document.getElementById('perf-' + key);
-                            if (cell) {
-                                cell.style.opacity = '0.2';
-                                cell.style.transition = 'opacity 0.15s ease-in-out';
-
-                                setTimeout(() => {
-                                    const item = {
-                                        ...periodData[key],
-                                        price: latestPrices[key]?.price || periodData[key].price
-                                    };
-                                    const textClass = item.isPositive ? 'text-success' : 'text-danger';
-
-                                    if (isDaily) {
-                                        // Daily: show price + arrow icon
-                                        const arrowClass = item.isPositive ? 'iconoir-nav-arrow-up-solid text-success' : 'iconoir-nav-arrow-down-solid text-danger';
-                                        cell.innerHTML = `
+                                if (isDaily) {
+                                    // Daily: show price + arrow icon
+                                    const arrowClass = item.isPositive ? 'iconoir-nav-arrow-up-solid text-success' : 'iconoir-nav-arrow-down-solid text-danger';
+                                    cell.innerHTML = `
                                             <div class="fw-bold fs-8 text-dark d-flex align-items-center justify-content-end gap-1">
                                                 ${item.price} <i class="${arrowClass} fs-7"></i>
                                             </div>
                                             <div class="${textClass} fs-9 fw-bold">${item.returnText}</div>
                                         `;
-                                    } else {
-                                        // 1Y / 3Y / 5Y / 10Y: show only Returns (%) in green, no arrow
-                                        cell.innerHTML = `
+                                } else {
+                                    // 1Y / 3Y / 5Y / 10Y: show only Returns (%) in green, no arrow
+                                    cell.innerHTML = `
                                             <div class="${textClass} fw-bold fs-8 d-flex align-items-center justify-content-end">
                                                 ${item.returnText}
                                             </div>
                                         `;
-                                    }
-                                    cell.style.opacity = '1';
-                                }, 150);
-                            }
-                        });
-                    }
-                });
-            });
-
-            // Rotate the five small promotion cards one at a time while keeping the three-card layout.
-            const promoTrack = document.getElementById('unitTrustPromoTrack');
-            const promoDots = Array.from(document.querySelectorAll('#unitTrustPromoDots .pmo-promo-rail__dot'));
-            if (promoTrack) {
-                const originalItems = Array.from(promoTrack.children);
-                const visibleItems = window.matchMedia('(min-width: 768px)').matches ? 3 : 1;
-                originalItems.slice(0, visibleItems).forEach(item => {
-                    const clone = item.cloneNode(true);
-                    clone.setAttribute('aria-hidden', 'true');
-                    promoTrack.appendChild(clone);
-                });
-
-                let currentIndex = 0;
-                let rotationTimer;
-                const step = () => {
-                    const firstItem = promoTrack.querySelector('.pmo-promo-rail__item');
-                    const gap = parseFloat(getComputedStyle(promoTrack).gap) || 0;
-                    return firstItem ? firstItem.getBoundingClientRect().width + gap : 0;
-                };
-                const moveTo = index => {
-                    promoTrack.style.transform = `translateX(${-index * step()}px)`;
-                };
-                const updateDots = index => {
-                    const activeIndex = index % originalItems.length;
-                    promoDots.forEach((dot, dotIndex) => {
-                        const isActive = dotIndex === activeIndex;
-                        dot.classList.toggle('active', isActive);
-                        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
-                    });
-                };
-                const startRotation = () => {
-                    window.clearInterval(rotationTimer);
-                    rotationTimer = window.setInterval(() => {
-                        currentIndex += 1;
-                        moveTo(currentIndex);
-                        updateDots(currentIndex);
-                        if (currentIndex === originalItems.length) {
-                            window.setTimeout(() => {
-                                promoTrack.style.transition = 'none';
-                                currentIndex = 0;
-                                moveTo(currentIndex);
-                                requestAnimationFrame(() => { promoTrack.style.transition = ''; });
-                            }, 580);
+                                }
+                                cell.style.opacity = '1';
+                            }, 150);
                         }
-                    }, 6000);
-                };
-                startRotation();
-                promoTrack.addEventListener('mouseenter', () => window.clearInterval(rotationTimer));
-                promoTrack.addEventListener('mouseleave', startRotation);
-                promoTrack.addEventListener('focusin', () => window.clearInterval(rotationTimer));
-                promoTrack.addEventListener('focusout', startRotation);
-                promoDots.forEach(dot => {
-                    dot.addEventListener('click', () => {
-                        currentIndex = Number(dot.dataset.slide);
-                        moveTo(currentIndex);
-                        updateDots(currentIndex);
-                        startRotation();
                     });
-                });
-                window.addEventListener('resize', () => moveTo(currentIndex));
-            }
-
-            // Initialize tooltips and popovers
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-            tooltipTriggerList.map(function (tooltipTriggerEl) {
-                let options = {};
-                if (tooltipTriggerEl.tagName === 'TD') {
-                    options.offset = [0, -10];
                 }
-                return new bootstrap.Tooltip(tooltipTriggerEl, options);
+            });
+        });
+
+        // Rotate the five small promotion cards one at a time while keeping the three-card layout.
+        const promoTrack = document.getElementById('unitTrustPromoTrack');
+        const promoDots = Array.from(document.querySelectorAll('#unitTrustPromoDots .pmo-promo-rail__dot'));
+        if (promoTrack) {
+            const originalItems = Array.from(promoTrack.children);
+            const visibleItems = window.matchMedia('(min-width: 768px)').matches ? 3 : 1;
+            originalItems.slice(0, visibleItems).forEach(item => {
+                const clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                promoTrack.appendChild(clone);
             });
 
-            var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
-            popoverTriggerList.map(function (popoverTriggerEl) {
-                return new bootstrap.Popover(popoverTriggerEl, {
-                    trigger: popoverTriggerEl.getAttribute('data-bs-trigger') || 'hover focus',
-                    placement: 'top',
-                    html: true
+            let currentIndex = 0;
+            let rotationTimer;
+            const step = () => {
+                const firstItem = promoTrack.querySelector('.pmo-promo-rail__item');
+                const gap = parseFloat(getComputedStyle(promoTrack).gap) || 0;
+                return firstItem ? firstItem.getBoundingClientRect().width + gap : 0;
+            };
+            const moveTo = index => {
+                promoTrack.style.transform = `translateX(${-index * step()}px)`;
+            };
+            const updateDots = index => {
+                const activeIndex = index % originalItems.length;
+                promoDots.forEach((dot, dotIndex) => {
+                    const isActive = dotIndex === activeIndex;
+                    dot.classList.toggle('active', isActive);
+                    dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+                });
+            };
+            const startRotation = () => {
+                window.clearInterval(rotationTimer);
+                rotationTimer = window.setInterval(() => {
+                    currentIndex += 1;
+                    moveTo(currentIndex);
+                    updateDots(currentIndex);
+                    if (currentIndex === originalItems.length) {
+                        window.setTimeout(() => {
+                            promoTrack.style.transition = 'none';
+                            currentIndex = 0;
+                            moveTo(currentIndex);
+                            requestAnimationFrame(() => { promoTrack.style.transition = ''; });
+                        }, 580);
+                    }
+                }, 6000);
+            };
+            startRotation();
+            promoTrack.addEventListener('mouseenter', () => window.clearInterval(rotationTimer));
+            promoTrack.addEventListener('mouseleave', startRotation);
+            promoTrack.addEventListener('focusin', () => window.clearInterval(rotationTimer));
+            promoTrack.addEventListener('focusout', startRotation);
+            promoDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    currentIndex = Number(dot.dataset.slide);
+                    moveTo(currentIndex);
+                    updateDots(currentIndex);
+                    startRotation();
                 });
             });
+            window.addEventListener('resize', () => moveTo(currentIndex));
+        }
+
+        // Initialize tooltips and popovers
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function (tooltipTriggerEl) {
+            let options = {};
+            if (tooltipTriggerEl.tagName === 'TD') {
+                options.offset = [0, -10];
+            }
+            return new bootstrap.Tooltip(tooltipTriggerEl, options);
+        });
+
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+        popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl, {
+                trigger: popoverTriggerEl.getAttribute('data-bs-trigger') || 'hover focus',
+                placement: 'top',
+                html: true
+            });
+        });
         });
     </script>
 </body>

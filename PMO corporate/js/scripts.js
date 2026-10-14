@@ -29,40 +29,17 @@ document.addEventListener('DOMContentLoaded', function () {
         loginForm.addEventListener('submit', function (e) {
             e.preventDefault(); // Prevent actual submission
 
-            // TEMPORARY: Direct login to dashboard (also handles pressing Enter in form fields)
-            window.location.href = 'unit-trust/dashboard.html';
-
-            /* --- NORMAL T&C BEHAVIOUR (Reserved for normal flow to internet_risk.html) ---
-            // Basic UI validation feedback
-            if (usernameInput.value.trim() === '' || passwordInput.value.trim() === '') {
-                alert('Please enter both username and password.');
-                return;
-            }
-
-            // Show loading state
+            // Direct demo login without field validation checks
             if (loginBtn) {
                 loginBtn.disabled = true;
                 btnText.textContent = 'Authenticating... ';
                 btnSpinner.classList.remove('d-none');
             }
 
-            // Simulate API call delay
+            // Smooth brief transition for demo redirect to Terms & Conditions
             setTimeout(() => {
-                // Success State
-                if (btnSpinner) btnSpinner.classList.add('d-none');
-                if (btnText) btnText.textContent = 'Success!';
-                if (loginBtn) {
-                    loginBtn.style.backgroundColor = '#198754';
-                    loginBtn.style.borderColor = '#198754';
-                }
-
-                // Reset and simulate redirect after 0.5s
-                setTimeout(() => {
-                    window.location.href = 'internet_risk.html';
-                }, 500);
-
-            }, 1500);
-            -------------------------------------------------------------------------------- */
+                window.location.href = 'internet_risk.html';
+            }, 500);
         });
     }
 

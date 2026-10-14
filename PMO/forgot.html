@@ -152,7 +152,7 @@
 
                     <!-- STEP 1 CARD -->
                     <div class="register-card shadow" id="step-1-card">
-                        <h2>Choose Your Recovery Option</h2>
+                        <h2>Reset User Credentials</h2>
                         <p class="subtitle mb-4">Please select the credentials you wish to recover to load the
                             appropriate verification form.</p>
 
@@ -361,7 +361,7 @@
                             </div>
 
                             <div class="mb-2">
-                                <label class="form-label">PAC Number</label>
+                                <label class="form-label">PAC No</label>
                                 <div class="pac-group">
                                     <input type="password" class="form-control" id="pacInput"
                                         placeholder="Enter 8-digit PAC" maxlength="8" disabled>
@@ -370,7 +370,7 @@
                                 </div>
                                 <div class="invalid-feedback text-danger fw-bold" id="pac-error"
                                     style="display: none; font-size: 0.8rem; margin-top: 6px;">
-                                    <i class="iconoir-xmark-circle me-1 align-middle"></i> Incorrect PAC number. Please
+                                    <i class="iconoir-xmark-circle me-1 align-middle"></i> Incorrect PAC No. Please
                                     use 12345678 to test.
                                 </div>
                                 <div class="valid-feedback text-success fw-bold" id="pac-success"
@@ -420,6 +420,51 @@
                                     Complete</button>
                             </div>
                         </form>
+                    </div>
+
+                    <!-- STEP 4 CARD (COMPLETED) -->
+                    <div class="register-card d-none shadow text-start" id="step-4-card" style="padding: 40px;">
+                        <h2 class="fw-bold mb-3 text-dark text-center" id="completed-title" style="font-size: 1.35rem;">Reset PMO Password</h2>
+                        <hr class="my-3 opacity-25" style="border-color: #cbd5e1;">
+
+                        <div class="mb-4 text-center" style="text-align: center !important;">
+                            <p class="text-secondary mb-4 text-center" style="font-size: 0.9rem; line-height: 1.6; text-align: center !important; margin-left: auto; margin-right: auto;"
+                                id="completed-p1">
+                                Your request to reset PMO Password is completed.
+                            </p>
+
+                            <!-- Retrieval Result Alert (Only for Option B: Forgot Both) -->
+                            <div id="userid-retrieval-container-step4" class="d-none text-center mb-4">
+                                <div class="retrieved-userid-banner p-3 d-inline-flex align-items-center gap-3 text-start shadow-sm" style="max-width: 420px; width: 100%; margin: 0 auto;">
+                                    <div class="bg-navy bg-opacity-10 text-navy p-2 rounded-circle">
+                                        <i class="iconoir-user fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fs-9 text-muted uppercase fw-semibold">Retrieved User ID</div>
+                                        <div class="fs-6 fw-bold text-dark mt-1" id="retrieved-userid-val-step4">
+                                            franklinjunior01</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Done Action Button (Brand Red style) -->
+                            <div class="mb-2 d-flex justify-content-center text-center" style="text-align: center !important;">
+                                <button type="button" class="btn btn-log-in px-5 py-2 fw-semibold"
+                                    style="min-width: 140px; border-radius: 25px; flex: 0 0 auto; display: inline-block; margin: 0 auto;"
+                                    onclick="window.location.href='index.html'">
+                                    Done
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Note Section -->
+                        <div class="pt-3 text-start border-top" style="border-color: rgba(0,0,0,0.08) !important;">
+                            <div class="fw-bold text-dark mb-1" style="font-size: 0.88rem;">Note:</div>
+                            <ul class="ps-3 mb-0 text-secondary" style="font-size: 0.82rem; line-height: 1.6;">
+                                <li>You should not disclose your User ID and Password to anyone including your Servicing
+                                    Unit Trust Consultant.</li>
+                            </ul>
+                        </div>
                     </div>
 
                 </div>

@@ -548,6 +548,78 @@ body[data-pmo-shell] :is(.btn-primary, .btn-danger, .btn-outline-dark, .btn-outl
 .pmo-transaction-form .invalid-feedback { color: var(--danger); font-size: var(--type-xs); }
 .pmo-transaction-form .form-check-input:focus { box-shadow: var(--focus-ring); }
 
+/* --- Input Group Segment Integration ---
+ * Prevents global border-radius !important rules on .form-control and .btn
+ * from breaking attached segmented input groups across the portal.
+ */
+.input-group {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+}
+
+.input-group > :is(.form-control, .form-select, .input-group-text, .btn, .pmo-button) {
+    min-height: 44px !important;
+}
+
+/* Connecting inner corners MUST be flat */
+.input-group > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    margin-left: -1px !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+/* Leading and trailing outer corners respect field curvature */
+.input-group > :is(.form-control, .form-select, .input-group-text, .btn, .pmo-button):first-child {
+    border-top-left-radius: var(--radius-sm) !important;
+    border-bottom-left-radius: var(--radius-sm) !important;
+}
+
+.input-group > :is(.form-control, .form-select, .input-group-text, .btn, .pmo-button):last-child {
+    border-top-right-radius: var(--radius-sm) !important;
+    border-bottom-right-radius: var(--radius-sm) !important;
+}
+
+/* Middle items (e.g., input with both prefix and suffix) */
+.input-group > :not(:first-child):not(:last-child) {
+    border-radius: 0 !important;
+}
+
+/* Attached buttons inside input groups (e.g. Search button, Show/Hide password) */
+.input-group > :is(.btn, .pmo-button) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 20px !important;
+    font-size: var(--type-caption) !important;
+    white-space: nowrap !important;
+    z-index: 2;
+}
+
+.input-group > :is(.btn, .pmo-button):hover,
+.input-group > :is(.btn, .pmo-button):focus {
+    z-index: 3;
+}
+
+.input-group > .btn.btn-outline-secondary {
+    border-color: rgba(27, 42, 74, 0.18) !important;
+    color: var(--brand-navy) !important;
+    background-color: var(--surface) !important;
+}
+
+.input-group > .btn.btn-outline-secondary:hover {
+    color: var(--brand-primary) !important;
+    background-color: #f8fafc !important;
+    border-color: var(--brand-primary) !important;
+}
+
 /* Access-shell pattern: login, recovery, registration, and first-login security. */
 .pmo-auth-shell :focus-visible { outline: 0; box-shadow: var(--focus-ring); }
 .pmo-auth-shell :is(.inline-login-card, .register-card, .legal-card, .pac-verification-card) {

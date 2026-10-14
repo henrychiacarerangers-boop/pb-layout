@@ -11,50 +11,16 @@
     <link href="css/montserrat.css" rel="stylesheet">
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="css/iconoir.css">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="../design-tokens.css">
-    <link rel="stylesheet" href="../pmo-core.css">
+    <!-- Custom CSS (Before Login Auth) -->
+    <link rel="stylesheet" href="css/auth/auth.css">
+    <link rel="stylesheet" href="css/design-tokens.css">
+    <link rel="stylesheet" href="css/pmo-core.css">
     <link rel="icon" type="image/png" href="images/favicon/favicon-96x96.png" sizes="96x96" />
 
-    <!-- Custom style overrides for financial solutions card hover animations -->
-    <style>
-        .financial-card {
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            background-color: #ffffff;
-            border: 1px solid rgba(0, 0, 0, 0.06) !important;
-        }
-
-        .financial-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 16px 36px rgba(38, 36, 123, 0.12) !important;
-            border-color: rgba(38, 36, 123, 0.15) !important;
-        }
-
-        .learn-more-btn {
-            display: inline-flex;
-            align-items: center;
-            color: #d3112b;
-            transition: color 0.2s ease, gap 0.2s ease;
-        }
-
-        .learn-more-btn span {
-            transition: transform 0.2s ease;
-            display: inline-block;
-        }
-
-        .financial-card:hover .learn-more-btn {
-            color: #b31017;
-        }
-
-        .financial-card:hover .learn-more-btn span {
-            transform: translateX(5px);
-        }
-    </style>
     <link rel="stylesheet" href="css/table-system.css">
 </head>
 
-<body class="premium-login-body pmo-app-shell pmo-auth-shell">
+<body class="premium-login-body pmo-app-shell pmo-auth-shell" data-pm-platform="corporate">
 
     <div class="widescreen-login-container">
 
@@ -65,9 +31,9 @@
                 <div class="logo-box d-flex align-items-center gap-3">
                     <a href="../Corporate Website/landing.html"><img src="images/logo.png" alt="Public Mutual Logo"
                             height="45"></a>
-                    <div style="width: 1px; height: 45px; background-color: #dee2e6;"></div>
+                    <div class="brand-divider"></div>
                     <img src="images/pmo-logo-corporate.png" alt="PMO Corporate Logo" height="45"
-                        style="margin-top: 2px;">
+                        class="brand-logo-corporate">
                 </div>
             </div>
 
@@ -77,14 +43,12 @@
 
 
                 <!-- Header CTA Button -->
-                <a href="../Corporate Website/landing.html" class="header-cta-btn me-3"
-                    style="background:#0E0D3B !important;">Corporate Solutions</a>
+                <a href="../Corporate Website/landing.html" class="header-cta-btn me-3 btn-corporate-solutions">Corporate Solutions</a>
 
                 <!-- Notification Icon -->
-                <a href="#" class="header-utility-icon me-2" title="Notifications">
+                <a href="#" class="header-utility-icon me-2 position-relative" title="Notifications">
                     <i class="iconoir-bell"></i>
-                    <span
-                        style="position: absolute; top: -1px; right: -1px; width: 6px; height: 6px; background-color: #d3112b; border-radius: 50%;"></span>
+                    <span class="nav-dot-badge"></span>
                 </a>
 
                 <!-- Search Icon -->
@@ -97,7 +61,7 @@
                         <img src="images/my.png" alt="Malaysia Flag" width="16">
                         <span class="ms-1">English</span>
                     </div>
-                    <ul class="dropdown-menu dropdown-menu-end" style="min-width: 80px;">
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-lang">
                         <li><a class="dropdown-item" href="#">English</a></li>
                         <li><a class="dropdown-item" href="#">Malay</a></li>
                         <li><a class="dropdown-item" href="#">简体中文</a></li>
@@ -105,8 +69,8 @@
                 </div>
             </div>
             <!-- Mobile Menu Toggle Button -->
-            <button class="btn text-navy d-xl-none border-0 p-0 lh-1" type="button" data-bs-toggle="offcanvas"
-                data-bs-target="#sitemapOffcanvas" aria-controls="sitemapOffcanvas" style="font-size: 1.75rem;">
+            <button class="btn text-navy d-xl-none border-0 p-0 lh-1 btn-sitemap-hamburger" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#sitemapOffcanvas" aria-controls="sitemapOffcanvas">
                 <i class="iconoir-menu"></i>
             </button>
         </div>
@@ -118,8 +82,7 @@
             <div class="widescreen-content-wrapper">
                 <div class="row align-items-center w-100 g-4">
                     <!-- Left: Hero Static Text & Mockups -->
-                    <div class="col-lg-7 text-start position-relative login-hero-copy"
-                        style="min-height: 520px; display: flex; align-items: center;">
+                    <div class="col-lg-7 text-start position-relative login-hero-copy index-hero-layout">
                         <div class="w-100">
                             <h1 class="hero-title mb-3">Corporate strength.<br>Confident growth.</h1>
                             <p class="hero-subtitle mb-4">A smarter way to manage corporate investments, backed by
@@ -137,7 +100,7 @@
                                 <button type="button" class="gateway-tab-btn active" data-tab="corp-login">Login
                                 </button>
                                 <button type="button" class="gateway-tab-btn" data-tab="corp-register">
-                                    Register</button>
+                                    Activation</button>
                             </div>
 
                             <!-- Tab Panel 1: Corporate Log In -->
@@ -191,8 +154,7 @@
                                             <span class="input-group-text"><i class="iconoir-lock fs-6"></i></span>
                                             <input type="password" id="passwordInput"
                                                 class="form-control border-start-0 border-end-0" value="123456">
-                                            <span class="input-group-text bg-white border-start-0" id="togglePassword"
-                                                style="cursor: pointer;">
+                                            <span class="input-group-text bg-white border-start-0 cursor-pointer" id="togglePassword">
                                                 <i class="iconoir-eye text-primary" id="eyeIcon"></i>
                                             </span>
                                         </div>
@@ -200,25 +162,21 @@
 
                                     <div class="d-flex gap-3 mb-3">
                                         <button type="button" id="clearBtn" class="btn btn-clear-inline">Clear</button>
-                                        <!-- Original Login Button for normal T&C flow (internet_risk.html):
+
                                         <button type="submit" id="loginBtn" class="btn btn-log-in-inline">
                                             <span id="btnText">Login</span>
                                             <span id="btnSpinner" class="spinner-border spinner-border-sm d-none"
                                                 role="status" aria-hidden="true"></span>
                                         </button>
-                                        -->
-                                        <!-- Temporary direct login to dashboard -->
-                                        <a href="unit-trust/dashboard.html"
-                                            class="btn btn-log-in-inline text-decoration-none d-inline-flex align-items-center justify-content-center">Login</a>
                                     </div>
 
                                     <div class="login-links-wrapper">
                                         <a href="forgot.html" class="inline-link-item"><i
                                                 class="iconoir-arrow-right"></i>
-                                            Forgotten your password? Click here</a>
+                                            Forgot Password/User ID? Click here</a>
                                         <!--<a href="#" class="inline-link-item text-danger"><i
                                                 class="iconoir-warning-triangle text-danger"></i>Activate Kill
-                                            Switch</a>-->
+                                                Switch</a>-->
                                     </div>
                                 </form>
                             </div>
@@ -226,9 +184,9 @@
                             <!-- Tab Panel 2: Activate Corporate -->
                             <div class="gateway-panel" id="corp-register">
                                 <div class="text-start mb-3">
-                                    <h5 class="fw-bold text-navy mb-2" style="font-size: 1.05rem;">Activate Corporate
+                                    <h5 class="fw-bold text-navy mb-2 card-activate-title">Activate Corporate
                                         Online</h5>
-                                    <p class="text-secondary" style="font-size: 0.8rem; line-height: 1.4;">
+                                    <p class="text-secondary card-activate-desc">
                                         Invested corporate funds via a consultant or branch? Register for corporate
                                         online access to manage your company portfolio.
                                     </p>
@@ -244,8 +202,7 @@
                                             statements</span></li>
                                 </ul>
                                 <div class="d-grid mt-3">
-                                    <a href="register.html" class="btn btn-danger w-100"
-                                        style="border-radius: 20px; font-size: 0.85rem; font-weight: 600; padding: 10px;">
+                                    <a href="register.html" class="btn btn-danger w-100 card-activate-btn">
                                         Activate Corporate Access
                                     </a>
                                 </div>
@@ -276,13 +233,13 @@
                 <a href="../Corporate Website/landing.html" class="top-link-item">Contact Us</a>
                 <div class="top-social-icons">
                     <a href="https://www.facebook.com" target="_blank" title="Facebook"><i
-                    class="iconoir-facebook text-black"></i></a>
-					<a href="https://www.tiktok.com" target="_blank" title="TikTok"><i
-						class="iconoir-tiktok text-black"></i></a>
-					<a href="https://www.instagram.com" target="_blank" title="Instagram"><i
-						class="iconoir-instagram text-black"></i></a>
-					<a href="https://www.linkedin.com" target="_blank" title="LinkedIn"><i
-						class="iconoir-linkedin text-black"></i></a>
+                            class="iconoir-facebook text-black"></i></a>
+                    <a href="https://www.tiktok.com" target="_blank" title="TikTok"><i
+                            class="iconoir-tiktok text-black"></i></a>
+                    <a href="https://www.instagram.com" target="_blank" title="Instagram"><i
+                            class="iconoir-instagram text-black"></i></a>
+                    <a href="https://www.linkedin.com" target="_blank" title="LinkedIn"><i
+                            class="iconoir-linkedin text-black"></i></a>
                 </div>
             </div>
         </div>
@@ -294,24 +251,20 @@
     <section class="py-5 bg-fin-dot-grid-white w-100 border-bottom text-start old-whats-new-section">
         <div class="container px-4">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="fw-bold mb-0" style="font-size: 2rem;">What's New</h2>
+                <h2 class="fw-bold mb-0 whats-new-title">What's New</h2>
                 <div class="d-flex gap-2 d-none">
                     <button
-                        class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center"
-                        style="width: 40px; height: 40px;"><i class="iconoir-arrow-left"></i></button>
+                        class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center slider-nav-btn"><i class="iconoir-arrow-left"></i></button>
                     <button
-                        class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center"
-                        style="width: 40px; height: 40px; border-color: #002e77; color: #002e77;"><i
+                        class="btn btn-outline-primary rounded-circle d-flex align-items-center justify-content-center slider-nav-btn-next"><i
                             class="iconoir-arrow-right"></i></button>
                 </div>
             </div>
             <div class="row g-4">
                 <!-- Card 1 -->
                 <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden"
-                        style="border: 1px solid rgba(0,0,0,0.08) !important;">
-                        <div class="position-relative text-white p-4 d-flex flex-column justify-content-end"
-                            style="height: 180px; background: url('images/slide-banner/banner3.jpg') no-repeat center; background-size: cover;">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden news-card-border">
+                        <div class="position-relative text-white p-4 d-flex flex-column justify-content-end news-img-banner-1">
 
                         </div>
                         <div class="card-body p-3 bg-white">
@@ -322,10 +275,8 @@
                 </div>
                 <!-- Card 2 -->
                 <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden"
-                        style="border: 1px solid rgba(0,0,0,0.08) !important;">
-                        <div class="position-relative text-white p-4 d-flex flex-column justify-content-end"
-                            style="height: 180px; background: url('images/slide-banner/banner1.jpg') no-repeat center; background-size: cover;">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden news-card-border">
+                        <div class="position-relative text-white p-4 d-flex flex-column justify-content-end news-img-banner-2">
 
                         </div>
                         <div class="card-body p-3 bg-white">
@@ -336,10 +287,8 @@
                 </div>
                 <!-- Card 3 -->
                 <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden"
-                        style="border: 1px solid rgba(0,0,0,0.08) !important;">
-                        <div class="position-relative text-white p-4 d-flex flex-column justify-content-end"
-                            style="height: 180px; background: url('images/slide-banner/banner2.jpg') no-repeat center; background-size: cover;">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden news-card-border">
+                        <div class="position-relative text-white p-4 d-flex flex-column justify-content-end news-img-banner-3">
 
                         </div>
                         <div class="card-body p-3 bg-white">
@@ -360,7 +309,7 @@
         <div class="container px-4">
             <div class="whats-new-heading">
                 <div>
-                    <h2>Public Mutual Insights</h2>
+                    <h3>Public Mutual Insights</h3>
                     <p>Useful guides to help you invest, plan and stay protected.</p>
                 </div>
             </div>
@@ -400,24 +349,22 @@
         </div>
     </section>
 
-    
+
     <!-- Bottom Utility Footer -->
     <footer class="bottom-footer py-4 w-100 bg-navy text-white">
         <div class="container text-center text-md-start px-4">
             <!-- Disclaimer -->
-            <p class="small mb-3 opacity-75" style="font-size: 0.78rem; line-height: 1.6;">
+            <p class="small mb-3 opacity-75 footer-intro">
                 *In terms of total retail fund size managed amongst private unit trust companies and PRS providers in
                 Malaysia.
             </p>
 
             <!-- 3-Column Corporate Disclosures (Internet Risk, Investment Channels, Transaction Notice) -->
-            <div class="vanguard-disclosures mb-4 text-start text-white-50"
-                style="font-size: 0.72rem; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px;">
+            <div class="vanguard-disclosures mb-4 text-start text-white-50 footer-legal-grid">
                 <div class="row g-4 mb-3">
                     <!-- Column 1: Internet Risk -->
                     <div class="col-lg-4">
-                        <h6 class="text-white fw-bold mb-2" style="font-size: 0.82rem;"><u
-                                style="text-underline-offset: 3px;">Internet Risk</u></h6>
+                        <h6 class="text-white fw-bold mb-2 footer-col-title"><u>Internet Risk</u></h6>
                         <p class="mb-2">Public Mutual Online is an online facility that provides online transactions
                             &amp; account enquiries, as such you may be exposed to the risks associated with hardware
                             &amp; software failure. You are also aware and acknowledge the risks involved when you make
@@ -427,12 +374,11 @@
                     </div>
 
                     <!-- Column 2: Investment Channels -->
-                    <div class="col-lg-4 ps-lg-4" style="border-left: 1px solid rgba(255,255,255,0.12);">
-                        <h6 class="text-white fw-bold mb-2" style="font-size: 0.82rem;"><u
-                                style="text-underline-offset: 3px;">Investment Channels</u></h6>
+                    <div class="col-lg-4 ps-lg-4 footer-col-bordered">
+                        <h6 class="text-white fw-bold mb-2 footer-col-title"><u>Investment Channels</u></h6>
                         <p class="mb-2">Existing corporate investors could make their investment thru various channels
                             namely:</p>
-                        <ol class="ps-3 mb-0" style="padding-left: 1.1rem; line-height: 1.6;">
+                        <ol class="ps-3 mb-0 footer-ordered-list">
                             <li>Online via Corporate Public Mutual Online</li>
                             <li>Contact their servicing unit trust consultant</li>
                             <li>Go to the nearest Public Bank branch</li>
@@ -440,9 +386,8 @@
                     </div>
 
                     <!-- Column 3: Transaction Notice -->
-                    <div class="col-lg-4 ps-lg-4" style="border-left: 1px solid rgba(255,255,255,0.12);">
-                        <h6 class="text-white fw-bold mb-2" style="font-size: 0.82rem;"><u
-                                style="text-underline-offset: 3px;">Transaction Notice</u></h6>
+                    <div class="col-lg-4 ps-lg-4 footer-col-bordered">
+                        <h6 class="text-white fw-bold mb-2 footer-col-title"><u>Transaction Notice</u></h6>
                         <p class="mb-0">If an applicant applied for units in the funds and a supplementary prospectus or
                             replacement prospectus is delivered to the Securities Commission for registration before the
                             issuance or transfer of units to the applicant, the applicant will be given the opportunity
@@ -453,8 +398,7 @@
                     </div>
                 </div>
 
-                <div class="border-top border-white-10 pt-3 opacity-75"
-                    style="border-top: 1px solid rgba(255,255,255,0.05);">
+                <div class="border-top border-white-10 pt-3 opacity-75 footer-investment-notice">
                     <p class="mb-0">Public Mutual Online (PMO), PMO Corporate, and UTC Connect are proprietary digital
                         platforms operated by Public Mutual Berhad. By accessing these portals, you agree to be bound by
                         the Terms and Conditions of Use, Website Disclaimer, and Privacy Policy. Electronic transactions
@@ -463,81 +407,75 @@
                 </div>
             </div>
 
-            <hr class="border-white opacity-10 my-3" style="border-color: rgba(255,255,255,0.1) !important;">
+            <hr class="border-white opacity-10 my-3 footer-hr">
             <!-- Links -->
-            <div class="bottom-links d-flex flex-wrap gap-1 gap-md-1 justify-content-center justify-content-md-start"
-                style="font-size: 0.78rem;">
+            <div class="bottom-links d-flex flex-wrap gap-1 gap-md-1 justify-content-center justify-content-md-start footer-nav-links">
                 <a href="website-disclaimer.html"
                     class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Website
                     Disclaimer</a>
-                <span class="text-white-50 opacity-25 d-none d-md-inline" style="margin: 0 2px;">|</span>
+                <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
                 <a href="investment-disclaimer.html"
                     class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Investment
                     Disclaimer</a>
-                <span class="text-white-50 opacity-25 d-none d-md-inline" style="margin: 0 2px;">|</span>
+                <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
                 <a href="privacy-policy.html"
                     class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Privacy
                     Policy</a>
-                <span class="text-white-50 opacity-25 d-none d-md-inline" style="margin: 0 2px;">|</span>
+                <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
                 <a href="privacy-notice.html"
                     class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Privacy
                     Notice</a>
-                <span class="text-white-50 opacity-25 d-none d-md-inline" style="margin: 0 2px;">|</span>
+                <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
                 <a href="drb-consent.html"
                     class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">DRB
                     Check Consent Terms</a>
-                <span class="text-white-50 opacity-25 d-none d-md-inline" style="margin: 0 2px;">|</span>
+                <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
                 <a href="internet-risk.html"
                     class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Internet
                     Risk</a>
-                <span class="text-white-50 opacity-25 d-none d-md-inline" style="margin: 0 2px;">|</span>
+                <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
                 <a href="contact-us.html"
                     class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Contact
                     Us</a>
-                <span class="text-white-50 opacity-25 d-none d-md-inline" style="margin: 0 2px;">|</span>
+                <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
                 <a href="quick-links.html"
                     class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Quick
                     Access Links</a>
-                <span class="text-white-50 opacity-25 d-none d-md-inline" style="margin: 0 2px;">|</span>
+                <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
                 <a href="terms.html"
                     class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Terms
                     and Conditions of Use</a>
             </div>
             <!-- Copyright and Social Buttons -->
             <div class="mt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-                <div class="copyright-text small opacity-75 text-center text-md-start" style="font-size: 0.75rem;">
+                <div class="copyright-text small opacity-75 text-center text-md-start footer-copyright-text">
                     <span>Copyright © Public Mutual Berhad 197501001842 (23419-A) ALL RIGHTS RESERVED.</span>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <span class="small opacity-75 me-2" style="font-size: 0.75rem; font-weight: 500;">Connect with
+                    <span class="small opacity-75 me-2 footer-social-label">Connect with
                         us:</span>
                     <a href="https://www.facebook.com" target="_blank"
-                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle"
-                        style="width: 32px; height: 32px; background: rgba(255,255,255,0.1);" title="Facebook"><i
-                            class="iconoir-facebook" style="font-size: 1rem;"></i></a>
+                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle footer-social-btn" title="Facebook"><i
+                            class="iconoir-facebook footer-social-icon"></i></a>
                     <a href="https://www.instagram.com" target="_blank"
-                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle"
-                        style="width: 32px; height: 32px; background: rgba(255,255,255,0.1);" title="Instagram"><i
-                            class="iconoir-instagram" style="font-size: 1rem;"></i></a>
+                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle footer-social-btn" title="Instagram"><i
+                            class="iconoir-instagram footer-social-icon"></i></a>
                     <a href="https://www.youtube.com" target="_blank"
-                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle"
-                        style="width: 32px; height: 32px; background: rgba(255,255,255,0.1);" title="YouTube"><i
-                            class="iconoir-youtube" style="font-size: 1rem;"></i></a>
+                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle footer-social-btn" title="YouTube"><i
+                            class="iconoir-youtube footer-social-icon"></i></a>
                     <a href="https://www.tiktok.com" target="_blank"
-                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle"
-                        style="width: 32px; height: 32px; background: rgba(255,255,255,0.1);" title="TikTok"><i
-                            class="iconoir-tiktok" style="font-size: 1rem;"></i></a>
+                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle footer-social-btn" title="TikTok"><i
+                            class="iconoir-tiktok footer-social-icon"></i></a>
                     <a href="https://www.linkedin.com" target="_blank"
-                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle"
-                        style="width: 32px; height: 32px; background: rgba(255,255,255,0.1);" title="LinkedIn"><i
-                            class="iconoir-linkedin" style="font-size: 1rem;"></i></a>
+                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle footer-social-btn" title="LinkedIn"><i
+                            class="iconoir-linkedin footer-social-icon"></i></a>
                 </div>
             </div>
         </div>
     </footer>
     <!-- Sitemap Offcanvas (Sleek Investor Navigation) -->
-    <div class="offcanvas offcanvas-start border-0 shadow-lg text-start" tabindex="-1" id="sitemapOffcanvas"
-        aria-labelledby="sitemapOffcanvasLabel" style="width: 380px;">
+    <div class="offcanvas offcanvas-start border-0 shadow-lg text-start sitemap-offcanvas-custom" tabindex="-1" id="sitemapOffcanvas"
+        aria-labelledby="sitemapOffcanvasLabel">
         <div class="offcanvas-header border-bottom px-4 py-3 bg-light">
             <div class="logo-box">
                 <img src="images/logo.png" alt="Logo" height="30">
@@ -640,8 +578,8 @@
 
     <!-- Bootstrap Bundle with Popper -->
     <script src="js/bootstrap.bundle.min.js"></script>
-    <!-- Custom Prototype JS -->
-    <script src="js/scripts.js"></script>
+    <!-- Custom Prototype JS (Before Login Auth) -->
+    <script src="js/auth/login.js"></script>
 </body>
 
 </html>

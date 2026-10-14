@@ -1,0 +1,1775 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Corporate PMO - Visual Design System &amp; Style Guide</title>
+
+    <!-- Google Fonts Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Framework & Icons -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/iconoir.css">
+
+    <!-- Unified CPMO Production Stylesheet -->
+    <link rel="stylesheet" href="css/cpmo-all.css">
+
+    <style>
+        /* ==========================================================================
+           Visual-First Design System Guide Shell
+           ========================================================================== */
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            color: #1f2937;
+            background: #f4f7fb;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+        }
+
+        .style-container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 48px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            background: #ffffff;
+            box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+        }
+
+        .guide-header {
+            margin-bottom: 40px;
+            padding-bottom: 28px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .guide-kicker {
+            margin: 0 0 8px;
+            color: #d3112b;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .guide-title {
+            margin: 0 0 12px;
+            color: #0E0D3B;
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .guide-lead {
+            max-width: 860px;
+            margin: 0;
+            color: #4b5563;
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+
+
+        .section-headline {
+            margin: 56px 0 20px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+
+        .section-headline h2 {
+            margin: 0;
+            color: #0E0D3B;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .section-headline span {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .visual-card {
+            padding: 32px;
+            border: 1px solid #e8eef5;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            margin-bottom: 24px;
+        }
+
+        .visual-card--grey {
+            background: #f8fafc;
+        }
+
+        /* Color Swatch Card */
+        .color-card {
+            border: 1px solid #edf2f7;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .color-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .color-chip {
+            height: 90px;
+            width: 100%;
+        }
+
+        .color-info {
+            padding: 14px 16px;
+        }
+
+        .color-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 2px;
+        }
+
+        .color-hex {
+            font-size: 0.8rem;
+            font-family: monospace;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        .color-role {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
+        /* Icon Grid Tile */
+        .icon-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 8px;
+            border: 1px solid #f1f5f9;
+            border-radius: 12px;
+            background: #ffffff;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .icon-tile:hover {
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+            color: #d3112b;
+        }
+
+        .icon-tile i {
+            font-size: 1.65rem;
+            margin-bottom: 8px;
+            color: #0E0D3B;
+            transition: color 0.2s ease;
+        }
+
+        .icon-tile:hover i {
+            color: #d3112b;
+        }
+
+        .icon-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        /* Type Scale Row */
+        .type-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .type-row:last-child {
+            border-bottom: none;
+        }
+
+        .type-meta {
+            flex: 0 0 180px;
+        }
+
+        .type-meta strong {
+            display: block;
+            font-size: 0.85rem;
+            color: #0E0D3B;
+        }
+
+        .type-meta span {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        .type-sample-content {
+            flex-grow: 1;
+            padding-left: 24px;
+        }
+
+        /* Button Grid Item */
+        .btn-display-tile {
+            padding: 24px;
+            border: 1px solid #edf2f7;
+            border-radius: 14px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .btn-display-tile .tile-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ==========================================================================
+           CPMO Button System Tokens (Strict Design System Alignment)
+           ========================================================================== */
+        .btn {
+            border-radius: 25px !important;
+            font-family: 'Montserrat', sans-serif !important;
+            font-weight: 600 !important;
+            transition: all 0.3s ease !important;
+        }
+
+        /* Button Sizing Hierarchy */
+        .btn-lg {
+            min-height: 48px !important;
+            height: 48px !important;
+            padding: 0 32px !important;
+            font-size: 0.95rem !important;
+            border-radius: 30px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .btn-md,
+        .btn:not(.btn-lg):not(.btn-sm):not(.btn-back-circle) {
+            min-height: 40px !important;
+            height: 40px !important;
+            padding: 0 24px !important;
+            font-size: 0.85rem !important;
+            border-radius: 25px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .btn-sm {
+            min-height: 32px !important;
+            height: 32px !important;
+            padding: 0 16px !important;
+            font-size: 0.75rem !important;
+            border-radius: 20px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        /* Primary Action Buttons (Brand Red #d3112b) */
+        .btn-primary,
+        .btn-log-in,
+        .btn-log-in-inline {
+            background-color: #d3112b !important;
+            border-color: #d3112b !important;
+            color: #ffffff !important;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus,
+        .btn-log-in:hover,
+        .btn-log-in-inline:hover {
+            background-color: #c41219 !important;
+            border-color: #c41219 !important;
+            color: #ffffff !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 4px 12px rgba(211, 17, 43, 0.3) !important;
+        }
+
+        .btn-primary:disabled,
+        .btn-log-in-inline:disabled {
+            background-color: #f1a5af !important;
+            border-color: #f1a5af !important;
+            color: #ffffff !important;
+            cursor: not-allowed !important;
+            opacity: 0.65 !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Secondary Clear & Reset Inline Button */
+        .btn-clear,
+        .btn-clear-inline {
+            background-color: #ffffff !important;
+            border: 1px solid #dee2e6 !important;
+            color: #495057 !important;
+        }
+
+        .btn-clear:hover,
+        .btn-clear:focus,
+        .btn-clear-inline:hover,
+        .btn-clear-inline:focus {
+            background-color: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #1e293b !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+        }
+
+        /* Midnight Navy Corporate Buttons */
+        .btn-navy,
+        .btn-dark {
+            background-color: #0E0D3B !important;
+            border-color: #0E0D3B !important;
+            color: #ffffff !important;
+        }
+
+        .btn-navy:hover,
+        .btn-navy:focus,
+        .btn-dark:hover,
+        .btn-dark:focus {
+            background-color: #373761 !important;
+            border-color: #373761 !important;
+            color: #ffffff !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 5px 15px rgba(14, 13, 59, 0.2) !important;
+        }
+
+        /* Outline Navy Buttons */
+        .btn-outline-navy,
+        .btn-outline-dark {
+            background-color: transparent !important;
+            border: 1.5px solid #0E0D3B !important;
+            color: #0E0D3B !important;
+        }
+
+        .btn-outline-navy:hover,
+        .btn-outline-navy:focus,
+        .btn-outline-dark:hover,
+        .btn-outline-dark:focus {
+            background-color: #0E0D3B !important;
+            border-color: #0E0D3B !important;
+            color: #ffffff !important;
+            transform: translateY(-1px) !important;
+        }
+
+        /* Subtle Outline Secondary */
+        .btn-outline-secondary {
+            background-color: transparent !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #475569 !important;
+        }
+
+        .btn-outline-secondary:hover,
+        .btn-outline-secondary:focus {
+            background-color: #f1f5f9 !important;
+            border-color: #94a3b8 !important;
+            color: #0E0D3B !important;
+            transform: translateY(-1px) !important;
+        }
+
+        /* Header Promotional CTA */
+        .header-cta-btn {
+            background-color: #0E0D3B !important;
+            color: #ffffff !important;
+            border-radius: 25px !important;
+            padding: 8px 22px !important;
+            font-size: 0.85rem !important;
+            font-weight: 600 !important;
+            text-decoration: none !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .header-cta-btn:hover {
+            background-color: #373761 !important;
+            color: #ffffff !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 4px 12px rgba(14, 13, 59, 0.25) !important;
+        }
+
+        /* Destructive Danger Buttons */
+        .btn-danger {
+            background-color: #d3112b !important;
+            border-color: #d3112b !important;
+            color: #ffffff !important;
+        }
+
+        .btn-danger:hover,
+        .btn-danger:focus {
+            background-color: #ac1117 !important;
+            border-color: #ac1117 !important;
+            color: #ffffff !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 4px 12px rgba(211, 17, 43, 0.3) !important;
+        }
+
+        .btn-outline-danger {
+            background-color: transparent !important;
+            border: 1.5px solid #d3112b !important;
+            color: #d3112b !important;
+        }
+
+        .btn-outline-danger:hover,
+        .btn-outline-danger:focus {
+            background-color: #d3112b !important;
+            color: #ffffff !important;
+            transform: translateY(-1px) !important;
+        }
+
+        /* Quiet Button */
+        .btn-light,
+        .pmo-button--quiet {
+            background-color: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            color: #475569 !important;
+        }
+
+        .btn-light:hover,
+        .pmo-button--quiet:hover {
+            background-color: #e2e8f0 !important;
+            color: #1e293b !important;
+            transform: translateY(-1px) !important;
+        }
+
+        /* Back Circle Button */
+        .btn-back-circle {
+            width: 38px !important;
+            height: 38px !important;
+            border-radius: 50% !important;
+            border: 1px solid #dee2e6 !important;
+            background-color: #ffffff !important;
+            color: #475569 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            text-decoration: none !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .btn-back-circle:hover {
+            border-color: #d3112b !important;
+            background-color: #d3112b !important;
+            color: #ffffff !important;
+            transform: translateY(-1px) scale(1.05) !important;
+            box-shadow: 0 4px 12px rgba(211, 17, 43, 0.25) !important;
+        }
+
+        .btn-back-circle:hover i,
+        .btn-back-circle:hover svg {
+            color: #ffffff !important;
+            stroke: #ffffff !important;
+        }
+
+        /* ==========================================================================
+           5. Corporate Drop Shadow Box System (Elevation Tokens)
+           ========================================================================== */
+        .shadow-box {
+            background: #ffffff;
+            border-radius: 15px !important;
+            padding: 26px 28px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #edf2f7;
+            position: relative;
+        }
+
+        .shadow-box:hover {
+            transform: translateY(-3px);
+        }
+
+        .shadow-box--subtle {
+            box-shadow: 0 4px 12px rgba(15, 40, 78, 0.04) !important;
+        }
+
+        .shadow-box--medium {
+            box-shadow: 0 8px 24px rgba(15, 40, 78, 0.08) !important;
+        }
+
+        .shadow-box--floating {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+            border-color: rgba(226, 232, 240, 0.8) !important;
+        }
+
+        .shadow-box--deep {
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16) !important;
+            border: 1px solid rgba(0, 0, 0, 0.04) !important;
+        }
+
+        .shadow-box--glow {
+            box-shadow: 0 8px 24px rgba(211, 17, 43, 0.22) !important;
+            border: 1px solid rgba(211, 17, 43, 0.25) !important;
+        }
+
+        .shadow-code-badge {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            color: #d3112b;
+            background: #fff5f5;
+            border: 1px solid rgba(211, 17, 43, 0.18);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           6. Corporate Form Architecture & Input Tokens
+           ========================================================================== */
+        .form-control,
+        .form-select {
+            border-radius: 8px !important;
+            padding: 10px 16px !important;
+            font-size: 0.875rem !important;
+            border: 1px solid #dee2e6;
+            color: #1e293b;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #d3112b !important;
+            box-shadow: 0 0 8px rgba(211, 17, 43, 0.25) !important;
+            outline: none;
+        }
+
+        .form-label {
+            font-size: 0.8rem !important;
+            font-weight: 600 !important;
+            color: #475569 !important;
+            margin-bottom: 6px !important;
+            letter-spacing: 0.01em;
+        }
+
+        .input-group-text {
+            border-radius: 8px 0 0 8px !important;
+            padding: 10px 16px !important;
+            background-color: #f8fafc !important;
+            border: 1px solid #dee2e6;
+            color: #64748b;
+        }
+
+        .input-group>.form-control:not(:first-child) {
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+        }
+
+        .input-group>.btn {
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+        }
+
+        /* Corporate PAC Digit Group */
+        .pac-digit-input {
+            width: 44px;
+            height: 48px;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            border-radius: 8px !important;
+            border: 1.5px solid #cbd5e1;
+            color: #0E0D3B;
+            transition: all 0.2s ease;
+        }
+
+        .pac-digit-input:focus {
+            border-color: #d3112b !important;
+            box-shadow: 0 0 8px rgba(211, 17, 43, 0.25) !important;
+            outline: none;
+        }
+    </style>
+</head>
+
+<body class="pmo-app-shell pmo-auth-shell" data-pm-platform="corporate">
+
+    <div class="style-container">
+        <!-- Header -->
+        <header class="guide-header">
+            <p class="guide-kicker">Corporate PMO · Design System</p>
+            <h1 class="guide-title">Visual Brand &amp; UI Style Guide</h1>
+            <p class="guide-lead">
+                A designer-grade visual reference showcasing the typography scales, harmonious color palettes, iconic
+                assets, button interaction matrix, drop shadow elevation boxes, corporate form architecture, and gateway
+                surfaces for <strong>Corporate Public Mutual Online
+                    (CPMO)</strong>.
+            </p>
+        </header>
+
+        <!-- 1. Framework & Libraries -->
+        <section aria-labelledby="sec-frameworks">
+            <div class="section-headline" id="sec-frameworks">
+                <h2>1. Frameworks &amp; Design Foundations</h2>
+                <span>Production Scaffolding</span>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <!-- Bootstrap 5 -->
+                <div class="col-md-4">
+                    <div class="visual-card h-100 p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold"
+                                style="width: 44px; height: 44px; background: #7952b3; font-size: 1.25rem;">
+                                B
+                            </div>
+                            <div>
+                                <h3 class="h6 fw-bold mb-0 text-dark">Bootstrap 5.3</h3>
+                                <span class="fs-9 text-muted">CSS Grid &amp; Layout Scaffolding</span>
+                            </div>
+                        </div>
+                        <p class="fs-8 text-secondary mb-0">Responsive 12-column grid system, baseline container
+                            viewports (540px to 1320px), flexible auto-layout, and interactive modals.</p>
+                    </div>
+                </div>
+
+                <!-- Montserrat -->
+                <div class="col-md-4">
+                    <div class="visual-card h-100 p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold"
+                                style="width: 44px; height: 44px; background: #0E0D3B; font-size: 1.1rem;">
+                                Aa
+                            </div>
+                            <div>
+                                <h3 class="h6 fw-bold mb-0 text-dark">Google Fonts Montserrat</h3>
+                                <span class="fs-9 text-muted">Primary Brand Typography</span>
+                            </div>
+                        </div>
+                        <p class="fs-8 text-secondary mb-0">Geometric sans-serif typeface conveying modern corporate
+                            clarity, financial stability, and high legibility across high-DPI screens.</p>
+                    </div>
+                </div>
+
+                <!-- Iconoir Icons -->
+                <div class="col-md-4">
+                    <div class="visual-card h-100 p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold"
+                                style="width: 44px; height: 44px; background: #d3112b; font-size: 1.25rem;">
+                                <i class="iconoir-shield-check"></i>
+                            </div>
+                            <div>
+                                <h3 class="h6 fw-bold mb-0 text-dark">Iconoir Icon Library</h3>
+                                <span class="fs-9 text-muted">Clean Outline Iconography</span>
+                            </div>
+                        </div>
+                        <p class="fs-8 text-secondary mb-0">Minimalist 1.5px/2px vector stroke iconography providing
+                            crisp, scalable visual affordances without unnecessary weight.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Icon Showcase -->
+            <div class="visual-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="h6 fw-bold mb-0 text-dark">Iconoir Icons Collection</h3>
+                    <span class="badge bg-light text-secondary border px-2.5 py-1">24 Common Corporate PMO Icons</span>
+                </div>
+                <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-user"></i><span class="icon-label">User Profile</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-lock"></i><span class="icon-label">Security Lock</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-lock-slash"></i><span class="icon-label">Reset
+                                Password</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-key"></i><span class="icon-label">Credentials</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-eye"></i><span class="icon-label">Show Password</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-eye-closed"></i><span class="icon-label">Hide
+                                Password</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-shield-alert"></i><span class="icon-label">PAC
+                                Shield</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-warning-triangle"></i><span class="icon-label">Security
+                                Alert</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-smartphone-device"></i><span class="icon-label">SMS
+                                Device</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-phone"></i><span class="icon-label">Helpline</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-mail"></i><span class="icon-label">Email Support</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-building"></i><span class="icon-label">Company
+                                Reg</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-check"></i><span class="icon-label">Feature
+                                Check</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-check-circle"></i><span class="icon-label">Valid
+                                Criteria</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-xmark-circle"></i><span class="icon-label">Invalid
+                                Rule</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-bell"></i><span class="icon-label">Notification</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-search"></i><span class="icon-label">Quick
+                                Search</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-refresh"></i><span class="icon-label">Refresh
+                                Code</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-arrow-right"></i><span class="icon-label">Next
+                                Action</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-page-search"></i><span
+                                class="icon-label">Verification</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-menu"></i><span class="icon-label">Mobile Menu</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-info-circle"></i><span
+                                class="icon-label">Information</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-log-out"></i><span class="icon-label">Sign Out</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-settings"></i><span
+                                class="icon-label">Preferences</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Color Palette -->
+        <section aria-labelledby="sec-colors">
+            <div class="section-headline" id="sec-colors">
+                <h2>2. Brand &amp; Functional Color Palette</h2>
+                <span>Exact Hex, RGB &amp; Roles</span>
+            </div>
+
+            <!-- Primary & Corporate Brand Colors -->
+            <div class="mb-4">
+                <h3 class="h6 fw-bold text-muted text-uppercase mb-3" style="letter-spacing: 0.05em;">Brand &amp;
+                    Identity Colors</h3>
+                <div class="row g-3">
+                    <div class="col-md-3 col-6">
+                        <div class="color-card">
+                            <div class="color-chip" style="background: #d3112b;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Brand Red</div>
+                                <div class="color-hex">#d3112b</div>
+                                <div class="color-role">Primary Action CTAs, active highlights, key alerts</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="color-card">
+                            <div class="color-chip" style="background: #0E0D3B;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Deep Midnight Navy</div>
+                                <div class="color-hex">#0E0D3B</div>
+                                <div class="color-role">Corporate Solutions pill, high-contrast dark accents</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="color-card">
+                            <div class="color-chip" style="background: #1b2a4a;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Brand Corporate Navy</div>
+                                <div class="color-hex">#1b2a4a</div>
+                                <div class="color-role">Portal primary navigation tabs, dark header banner</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="color-card">
+                            <div class="color-chip" style="background: #373761;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Dark Accent Charcoal</div>
+                                <div class="color-hex">#373761</div>
+                                <div class="color-role">H1–H3 Headings, prominent module titles</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Neutral Surfaces & Supporting Colors -->
+            <div class="mb-4">
+                <h3 class="h6 fw-bold text-muted text-uppercase mb-3" style="letter-spacing: 0.05em;">Surfaces, Borders
+                    &amp; Neutrals</h3>
+                <div class="row g-3">
+                    <div class="col-md-3 col-6">
+                        <div class="color-card">
+                            <div class="color-chip border-bottom" style="background: #f4f7fb;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Canvas Grey</div>
+                                <div class="color-hex">#f4f7fb</div>
+                                <div class="color-role">Overall page background, auth shell base canvas</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="color-card">
+                            <div class="color-chip border-bottom" style="background: #ffffff;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Pure White</div>
+                                <div class="color-hex">#ffffff</div>
+                                <div class="color-role">Card surface, input background, elevated containers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="color-card">
+                            <div class="color-chip" style="background: #58595b;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Subtle Slate Grey</div>
+                                <div class="color-hex">#58595b</div>
+                                <div class="color-role">Form field labels, subtitles, secondary description copy</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="color-card">
+                            <div class="color-chip" style="background: #dee2e6;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Border Light</div>
+                                <div class="color-hex">#dee2e6</div>
+                                <div class="color-role">Form input outlines, card dividers, subtle separators</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Semantic Intent Colors -->
+            <div>
+                <h3 class="h6 fw-bold text-muted text-uppercase mb-3" style="letter-spacing: 0.05em;">Semantic Status
+                    Colors</h3>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="color-card">
+                            <div class="color-chip" style="background: #12a833;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Success / Approved</div>
+                                <div class="color-hex">#12a833</div>
+                                <div class="color-role">Password criteria passed, successful verification</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="color-card">
+                            <div class="color-chip" style="background: #ce7226;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Warning / Pending</div>
+                                <div class="color-hex">#ce7226</div>
+                                <div class="color-role">Advisories, pending approvals, expiring PAC notice</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="color-card">
+                            <div class="color-chip" style="background: #d3112b;"></div>
+                            <div class="color-info">
+                                <div class="color-name">Error / Critical Alert</div>
+                                <div class="color-hex">#d3112b</div>
+                                <div class="color-role">Invalid credentials, security alert badges, cancel actions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Typography -->
+        <section aria-labelledby="sec-typography">
+            <div class="section-headline" id="sec-typography">
+                <h2>3. Typography Scale &amp; Hierarchy</h2>
+                <span>Google Fonts Montserrat Specimen</span>
+            </div>
+
+            <div class="visual-card">
+                <!-- Alphabet Specimen -->
+                <div class="p-4 rounded-3 mb-4 text-white"
+                    style="background: linear-gradient(135deg, #0E0D3B 0%, #1b2a4a 100%);">
+                    <div class="fs-9 text-uppercase opacity-75 fw-semibold mb-1" style="letter-spacing: 0.1em;">Typeface
+                        Specimen</div>
+                    <div class="display-6 fw-bold mb-2">Montserrat</div>
+                    <p class="fs-7 opacity-75 mb-3" style="letter-spacing: 0.05em;">
+                        ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
+                        abcdefghijklmnopqrstuvwxyz · 0123456789 (!@#$%&amp;*)
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-white bg-opacity-25 px-2.5 py-1.5 fw-light">Light 300</span>
+                        <span class="badge bg-white bg-opacity-25 px-2.5 py-1.5 fw-normal">Regular 400</span>
+                        <span class="badge bg-white bg-opacity-25 px-2.5 py-1.5 fw-medium">Medium 500</span>
+                        <span class="badge bg-white bg-opacity-25 px-2.5 py-1.5 fw-semibold">SemiBold 600</span>
+                        <span class="badge bg-white bg-opacity-25 px-2.5 py-1.5 fw-bold">Bold 700</span>
+                    </div>
+                </div>
+
+                <!-- Hierarchical Scale Rows -->
+                <div class="type-row">
+                    <div class="type-meta">
+                        <strong>Display Hero</strong>
+                        <span>Bold 700 · 32px / 2rem</span>
+                    </div>
+                    <div class="type-sample-content">
+                        <div class="fw-bold" style="font-size: 2rem; color: #0E0D3B; line-height: 1.15;">
+                            Corporate strength. Confident growth.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="type-row">
+                    <div class="type-meta">
+                        <strong>Page Title (H1)</strong>
+                        <span>Bold 700 · 24px / 1.5rem</span>
+                    </div>
+                    <div class="type-sample-content">
+                        <div class="fw-bold" style="font-size: 1.5rem; color: #1e293b; line-height: 1.25;">
+                            Account Recovery &amp; Activation
+                        </div>
+                    </div>
+                </div>
+
+                <div class="type-row">
+                    <div class="type-meta">
+                        <strong>Section Title (H2)</strong>
+                        <span>Bold 700 · 20px / 1.25rem</span>
+                    </div>
+                    <div class="type-sample-content">
+                        <div class="fw-bold" style="font-size: 1.25rem; color: #373761; line-height: 1.3;">
+                            Choose Your Recovery Option
+                        </div>
+                    </div>
+                </div>
+
+                <div class="type-row">
+                    <div class="type-meta">
+                        <strong>Card Header (H3)</strong>
+                        <span>SemiBold 600 · 16px / 1rem</span>
+                    </div>
+                    <div class="type-sample-content">
+                        <div class="fw-semibold" style="font-size: 1rem; color: #1e293b; line-height: 1.4;">
+                            Corporate Online Registration &amp; Identity Verification
+                        </div>
+                    </div>
+                </div>
+
+                <div class="type-row">
+                    <div class="type-meta">
+                        <strong>Body Text (Regular)</strong>
+                        <span>Regular 400 · 14px / 0.875rem</span>
+                    </div>
+                    <div class="type-sample-content">
+                        <p class="mb-0 text-secondary" style="font-size: 0.875rem; line-height: 1.6;">
+                            A smarter way to manage corporate investments, backed by the expertise and trust of Public
+                            Mutual. Follow the step-by-step wizard to verify your corporate mandate.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="type-row">
+                    <div class="type-meta">
+                        <strong>Form Labels &amp; Buttons</strong>
+                        <span>SemiBold 600 · 13px / 0.8125rem</span>
+                    </div>
+                    <div class="type-sample-content">
+                        <div class="fw-semibold" style="font-size: 0.8125rem; color: #373761;">
+                            PMO Corporate User ID · Identification No. (IC) · Mobile No.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="type-row">
+                    <div class="type-meta">
+                        <strong>Micro-Copy &amp; Captions</strong>
+                        <span>Medium 500 · 11px / 0.6875rem</span>
+                    </div>
+                    <div class="type-sample-content">
+                        <div class="fw-medium text-muted" style="font-size: 0.6875rem;">
+                            Valid for 5 minutes · An 8-digit PAC will be sent to your registered mobile number
+                            XXX46XXXXX8.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Button Design System -->
+        <section aria-labelledby="sec-buttons">
+            <div class="section-headline" id="sec-buttons">
+                <h2>4. Button Design System</h2>
+                <span>Pill Geometry &amp; Interaction Matrix</span>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <!-- Primary Brand Red Buttons -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="btn-display-tile h-100">
+                        <div class="tile-title">Primary CTA Buttons (Brand Red)</div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <!-- Normal -->
+                            <button type="button" class="btn btn-primary rounded-pill px-4">Login</button>
+                            <!-- With Icon -->
+                            <button type="button"
+                                class="btn btn-primary rounded-pill px-4 d-inline-flex align-items-center gap-2">
+                                <span>Next Step</span> <i class="iconoir-arrow-right fs-6"></i>
+                            </button>
+                            <!-- Loading State -->
+                            <button type="button"
+                                class="btn btn-primary rounded-pill px-4 d-inline-flex align-items-center gap-2"
+                                disabled>
+                                <span class="spinner-border spinner-border-sm"></span> Verifying...
+                            </button>
+                            <!-- Disabled -->
+                            <button type="button" class="btn btn-primary rounded-pill px-4" disabled>Disabled</button>
+                        </div>
+                        <p class="fs-8 text-muted mb-0">Solid Brand Red (<code>#d3112b</code>) with 25px pill border
+                            radius, subtle hover elevation shift, and <code>0 4px 12px rgba(211, 17, 43, 0.3)</code>
+                            glow.</p>
+                    </div>
+                </div>
+
+                <!-- Secondary & Clear Buttons -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="btn-display-tile h-100">
+                        <div class="tile-title">Secondary &amp; Reset Actions</div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <button type="button" class="btn btn-clear-inline rounded-pill px-4">Clear Fields</button>
+                            <button type="button" class="btn btn-outline-secondary rounded-pill px-4">Back</button>
+                            <button type="button" class="btn btn-light rounded-pill px-4">Quiet Action</button>
+                        </div>
+                        <p class="fs-8 text-muted mb-0"><code>.btn-clear-inline</code> white pill with subtle border
+                            (<code>#dee2e6</code>). <code>.btn-outline-secondary</code> transparent background for
+                            secondary cancel actions.</p>
+                    </div>
+                </div>
+
+                <!-- Midnight Navy Corporate Buttons -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="btn-display-tile h-100">
+                        <div class="tile-title">Midnight Navy Corporate Buttons</div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <a href="#" class="header-cta-btn">Corporate Solutions</a>
+                            <button type="button" class="btn btn-navy rounded-pill px-4">Authorise All</button>
+                            <button type="button" class="btn btn-outline-navy rounded-pill px-4">Outline Navy</button>
+                        </div>
+                        <p class="fs-8 text-muted mb-0">Midnight Navy (<code>#0E0D3B</code>) solid &amp; outline pills
+                            for corporate administrative triggers and header solution actions.</p>
+                    </div>
+                </div>
+
+                <!-- Destructive & Danger Actions -->
+                <div class="col-md-6">
+                    <div class="btn-display-tile h-100">
+                        <div class="tile-title">Destructive &amp; Security Alert Actions</div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <button type="button"
+                                class="btn btn-danger rounded-pill px-4 d-inline-flex align-items-center gap-2">
+                                <i class="iconoir-trash"></i> Delete Record
+                            </button>
+                            <button type="button"
+                                class="btn btn-outline-danger rounded-pill px-4 d-inline-flex align-items-center gap-2">
+                                <i class="iconoir-warning-triangle"></i> Activate Kill Switch
+                            </button>
+                        </div>
+                        <p class="fs-8 text-muted mb-0">High-priority alerts &amp; irreversible operations use Brand Red
+                            solid (<code>.btn-danger</code>) and outline (<code>.btn-outline-danger</code>).</p>
+                    </div>
+                </div>
+
+                <!-- Utility & Icon Triggers -->
+                <div class="col-md-6">
+                    <div class="btn-display-tile h-100">
+                        <div class="tile-title">Header Utility &amp; Circle Controls</div>
+                        <div class="d-flex flex-wrap gap-3 align-items-center">
+                            <!-- Back Circle Button -->
+                            <button type="button" class="btn-back-circle" title="Back to view">
+                                <i class="iconoir-arrow-left"></i>
+                            </button>
+                            <!-- Bell with notification badge -->
+                            <div class="position-relative p-2 rounded-circle border d-inline-flex align-items-center justify-content-center"
+                                style="width: 40px; height: 40px; cursor: pointer;">
+                                <i class="iconoir-bell fs-5 text-dark"></i>
+                                <span
+                                    style="position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; background-color: #d3112b; border-radius: 50%;"></span>
+                            </div>
+                            <!-- Search -->
+                            <div class="p-2 rounded-circle border d-inline-flex align-items-center justify-content-center"
+                                style="width: 40px; height: 40px; cursor: pointer;">
+                                <i class="iconoir-search fs-5 text-dark"></i>
+                            </div>
+                            <!-- Language Dropdown Trigger -->
+                            <div class="d-inline-flex align-items-center gap-1.5 px-3 py-1.5 rounded-pill border"
+                                style="cursor: pointer; font-size: 0.8rem; font-weight: 600;">
+                                <img src="images/my.png" alt="Malaysia Flag" width="16">
+                                <span>English</span>
+                                <i class="iconoir-nav-arrow-down fs-7 text-muted ms-1"></i>
+                            </div>
+                        </div>
+                        <p class="fs-8 text-muted mb-0">Minimalist outline circle buttons
+                            (<code>.btn-back-circle</code>) and header navigation utility icons.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Button Sizing Scale -->
+            <div class="visual-card">
+                <div class="tile-title mb-3">Button Sizing Scale</div>
+                <div class="d-flex flex-wrap gap-4 align-items-center">
+                    <div>
+                        <button type="button" class="btn btn-primary btn-lg rounded-pill fw-semibold">
+                            Large Button (48px)
+                        </button>
+                        <span class="d-block fs-9 text-muted mt-1.5 text-center">Hero CTAs · 48px</span>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-primary btn-md rounded-pill fw-semibold">
+                            Standard Button (40px)
+                        </button>
+                        <span class="d-block fs-9 text-muted mt-1.5 text-center">Standard Forms · 40px</span>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-primary btn-sm rounded-pill fw-semibold">
+                            Compact Button (32px)
+                        </button>
+                        <span class="d-block fs-9 text-muted mt-1.5 text-center">Table / In-card · 32px</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Corporate Drop Shadow Boxes (Elevation Tokens) -->
+        <section aria-labelledby="sec-shadows">
+            <div class="section-headline" id="sec-shadows">
+                <h2>5. Drop Shadow Box &amp; Elevation Tokens</h2>
+            </div>
+
+
+            <div class="row g-4 mb-4">
+                <!-- Subtle Shadow Box -->
+                <div class="col-lg-6">
+                    <div class="shadow-box shadow-box--subtle h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span
+                                    class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light text-secondary"
+                                    style="width: 38px; height: 38px;">
+                                    <i class="iconoir-table fs-5"></i>
+                                </span>
+                                <div>
+                                    <h3 class="h6 fw-bold mb-0 text-dark">Subtle Shadow Box</h3>
+                                    <span class="fs-9 text-muted">Table Frames &amp; Filter Bars</span>
+                                </div>
+                            </div>
+                            <span class="badge bg-light text-secondary border">0 4px 12px</span>
+                        </div>
+                        <p class="fs-8 text-secondary mb-3">
+                            Designed for data table wrappers, search filter panels, and quiet utility containers where
+                            subtle perimeter definition is required without drawing focus from data.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <span class="shadow-code-badge">box-shadow: 0 4px 12px rgba(15, 40, 78, 0.04);</span>
+                            <span class="fs-9 text-muted fw-semibold">.shadow-box--subtle</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medium Corporate Shadow Box -->
+                <div class="col-lg-6">
+                    <div class="shadow-box shadow-box--medium h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span
+                                    class="d-inline-flex align-items-center justify-content-center rounded-circle text-primary"
+                                    style="width: 38px; height: 38px; background: rgba(0, 46, 119, 0.08);">
+                                    <i class="iconoir-stats-report fs-5"></i>
+                                </span>
+                                <div>
+                                    <h3 class="h6 fw-bold mb-0 text-dark">Medium Corporate Box</h3>
+                                    <span class="fs-9 text-muted">Dashboard Summary &amp; Analytics</span>
+                                </div>
+                            </div>
+                            <span class="badge bg-primary-subtle text-primary">0 8px 24px</span>
+                        </div>
+                        <p class="fs-8 text-secondary mb-3">
+                            The primary workhorse for standalone dashboard metric cards, corporate fund balance widgets,
+                            and portfolio analytics summaries across UT and EOP modules.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <span class="shadow-code-badge">box-shadow: 0 8px 24px rgba(15, 40, 78, 0.08);</span>
+                            <span class="fs-9 text-muted fw-semibold">.shadow-box--medium</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep Floating Shadow Box -->
+                <div class="col-lg-6">
+                    <div class="shadow-box shadow-box--floating h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span
+                                    class="d-inline-flex align-items-center justify-content-center rounded-circle text-dark"
+                                    style="width: 38px; height: 38px; background: rgba(14, 13, 59, 0.08);">
+                                    <i class="iconoir-shield-check fs-5"></i>
+                                </span>
+                                <div>
+                                    <h3 class="h6 fw-bold mb-0 text-dark">Floating Surface Box</h3>
+                                    <span class="fs-9 text-muted">Auth Cards &amp; PAC Dialogs</span>
+                                </div>
+                            </div>
+                            <span class="badge bg-dark-subtle text-dark">0 10px 30px</span>
+                        </div>
+                        <p class="fs-8 text-secondary mb-3">
+                            The strict "Pro Max" floating profile for high-security login cards, PAC confirmation
+                            dialogs, and verification modals. Creates prominent elevation above page backgrounds.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <span class="shadow-code-badge">box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);</span>
+                            <span class="fs-9 text-muted fw-semibold">.shadow-box--floating</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brand Red Glow Shadow Box -->
+                <div class="col-lg-6">
+                    <div class="shadow-box shadow-box--glow h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <span
+                                    class="d-inline-flex align-items-center justify-content-center rounded-circle text-danger"
+                                    style="width: 38px; height: 38px; background: rgba(211, 17, 43, 0.1);">
+                                    <i class="iconoir-bell-notification fs-5"></i>
+                                </span>
+                                <div>
+                                    <h3 class="h6 fw-bold mb-0 text-dark">Brand Red Glow Box</h3>
+                                    <span class="fs-9 text-muted">Alerts &amp; Active Highlights</span>
+                                </div>
+                            </div>
+                            <span class="badge bg-danger text-white">0 8px 24px (Red)</span>
+                        </div>
+                        <p class="fs-8 text-secondary mb-3">
+                            Specialized tactile highlight container for urgent security alerts, irreversible mandate
+                            authorizations, and active gateway focus states.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <span class="shadow-code-badge">box-shadow: 0 8px 24px rgba(211, 17, 43, 0.22);</span>
+                            <span class="fs-9 text-muted fw-semibold">.shadow-box--glow</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Corporate Form Controls & Input Architecture -->
+        <section aria-labelledby="sec-forms">
+            <div class="section-headline" id="sec-forms">
+                <h2>6. Corporate Form Controls &amp; Input Architecture</h2>
+                <span>8px Curvature, Brand Red Focus Glow &amp; Corporate Fields</span>
+            </div>
+
+            <!-- Corporate Mandate Transaction Form in Drop Shadow Container -->
+            <div class="shadow-box shadow-box--floating mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-3 border-bottom gap-2">
+                    <div>
+                        <h3 class="h6 fw-bold mb-1 text-dark">Corporate Mandate &amp; Authorisation Form</h3>
+                        <p class="fs-9 text-muted mb-0">Standard corporate data entry layout with flat inner
+                            input-groups and <code>8px</code> radius fields.</p>
+                    </div>
+                </div>
+
+                <form class="pmo-corporate-form" onsubmit="return false">
+                    <div class="row g-4">
+                        <!-- Company Name & Reg No. -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="corpCompanyName">Company Name &amp; Registration No.</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="iconoir-building fs-6"></i></span>
+                                <input type="text" id="corpCompanyName" class="form-control"
+                                    value="MEGA HOLDINGS SDN BHD [202401099882 (1545678-X)]"
+                                    placeholder="Enter Registered Corporate Entity">
+                            </div>
+                        </div>
+
+                        <!-- Authorised Signatory -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="corpSignatory">Authorised User ID / Signatory</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="iconoir-user fs-6"></i></span>
+                                <input type="text" id="corpSignatory" class="form-control"
+                                    value="franklinjunior01 (Principal Signatory)" placeholder="Signatory User ID">
+                            </div>
+                        </div>
+
+                        <!-- Fund Account Selector -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="corpFundSelect">Corporate Unit Trust Account</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="iconoir-wallet fs-6"></i></span>
+                                <select id="corpFundSelect" class="form-select fw-semibold text-dark">
+                                    <option value="1">094766567 · PB FIXED INCOME FUND (MYR 2,450,800.00)</option>
+                                    <option value="2">094766568 · PB CASH MANAGEMENT FUND (MYR 1,180,250.00)</option>
+                                    <option value="3">094766569 · PB ISLAMIC STRATEGIC FUND (MYR 850,000.00)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Amount with Currency Prefix -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="corpAmount">Investment / Transfer Amount (MYR)</label>
+                            <div class="input-group">
+                                <span class="input-group-text fw-bold text-dark" style="font-size: 0.85rem;">MYR</span>
+                                <input type="text" id="corpAmount" class="form-control fw-bold" value="150,000.00"
+                                    placeholder="0.00">
+                                <span class="input-group-text text-muted fs-9">.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Password with Eye Toggle -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="corpFormPassword">Transaction Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="iconoir-lock fs-6"></i></span>
+                                <input type="password" id="corpFormPassword" class="form-control border-end-0"
+                                    value="CorporateSecure@2026">
+                                <button type="button"
+                                    class="btn btn-outline-secondary bg-white border-start-0 text-primary"
+                                    onclick="toggleCorpPasswordVisibility()"
+                                    style="border-radius: 0 8px 8px 0 !important; min-height: 40px !important;">
+                                    <i class="iconoir-eye" id="corpEyeIcon"></i>
+                                </button>
+                            </div>
+                            <span class="fs-9 text-muted mt-1 d-block">Minimum 8 characters with alphanumeric &amp;
+                                symbols.</span>
+                        </div>
+
+                        <!-- Read-only Reference Code -->
+                        <div class="col-md-6">
+                            <label class="form-label" for="corpRef">Transaction Reference Code (Read-Only)</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="iconoir-hashtag fs-6"></i></span>
+                                <input type="text" id="corpRef" class="form-control bg-light text-muted fw-semibold"
+                                    value="TXN-CPMO-20261008-8891" readonly>
+                            </div>
+                        </div>
+
+                        <!-- PAC 6-Digit Verification Block -->
+                        <div class="col-12">
+                            <div class="p-3 rounded-3 border bg-light">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="iconoir-smartphone-device text-danger fs-5"></i>
+                                        <strong class="fs-8 text-dark">Corporate PAC (Personal Access Code)
+                                            Verification</strong>
+                                    </div>
+                                    <span
+                                        class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1">SMS
+                                        PAC sent to +60 12-*** 9882</span>
+                                </div>
+                                <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between">
+                                    <div class="d-flex gap-2">
+                                        <input type="text" maxlength="1" class="pac-digit-input form-control" value="8"
+                                            aria-label="Digit 1">
+                                        <input type="text" maxlength="1" class="pac-digit-input form-control" value="2"
+                                            aria-label="Digit 2">
+                                        <input type="text" maxlength="1" class="pac-digit-input form-control" value="9"
+                                            aria-label="Digit 3">
+                                        <input type="text" maxlength="1" class="pac-digit-input form-control" value="1"
+                                            aria-label="Digit 4">
+                                        <input type="text" maxlength="1" class="pac-digit-input form-control" value="4"
+                                            aria-label="Digit 5">
+                                        <input type="text" maxlength="1" class="pac-digit-input form-control" value="7"
+                                            aria-label="Digit 6">
+                                    </div>
+                                    <button type="button"
+                                        class="btn btn-outline-danger btn-sm rounded-pill fw-semibold">
+                                        <i class="iconoir-refresh me-1"></i> Resend PAC (58s)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Validation States Grid -->
+                        <div class="col-12 pt-3 border-top">
+                            <span class="tile-title mb-3 d-block">Form Validation State Matrix</span>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Valid Field (.is-valid)</label>
+                                    <input type="text" class="form-control is-valid" value="ApprovedSignatory_A">
+                                    <div class="valid-feedback fs-9 fw-semibold text-success">Mandate verified by board
+                                        resolution.</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Invalid Field (.is-invalid)</label>
+                                    <input type="text" class="form-control is-invalid" value="invalid_corp_id#">
+                                    <div class="invalid-feedback fs-9 fw-semibold text-danger">Invalid corporate
+                                        registration format.</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Disabled / Pending Verification</label>
+                                    <input type="text" class="form-control" value="Locked during processing" disabled>
+                                    <span class="fs-9 text-muted mt-1 d-block">Action locked during pending
+                                        state.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Action Triggers -->
+                        <div
+                            class="col-12 pt-3 border-top d-flex flex-wrap gap-3 align-items-center justify-content-between">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="corpLegalCheck" checked>
+                                <label class="form-check-label fs-8 text-secondary" for="corpLegalCheck">
+                                    I confirm that this transaction adheres to the corporate mandate authorization
+                                    schedule.
+                                </label>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <button type="button" class="btn btn-light btn-md rounded-pill fw-semibold">Clear
+                                    Form</button>
+                                <button type="button" class="btn btn-primary btn-md rounded-pill fw-semibold">
+                                    <i class="iconoir-check me-1"></i> Authorise Transaction
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 7. Core Gateway Surfaces Preview -->
+        <section aria-labelledby="sec-surfaces">
+            <div class="section-headline" id="sec-surfaces">
+                <h2>7. Gateway &amp; Auth Core Surfaces</h2>
+                <span>Interactive Live Modules</span>
+            </div>
+
+            <!-- Top Widescreen Header Live Preview -->
+            <div class="visual-card p-0 overflow-hidden border mb-4">
+                <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                    <span class="fs-8 fw-bold text-muted text-uppercase" style="letter-spacing: 0.05em;">Surface 1 ·
+                        CPMO Widescreen Header</span>
+                    <span class="badge bg-white text-secondary border">Fixed Top Navigation</span>
+                </div>
+                <div class="widescreen-header"
+                    style="height: auto; min-height: 80px; padding: 16px 28px; background: #ffffff;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="logo-box d-flex align-items-center gap-3">
+                            <a href="#" onclick="return false;"><img src="images/logo.png" alt="Public Mutual Logo"
+                                    height="42"></a>
+                            <div style="width: 1px; height: 38px; background-color: #dee2e6;"></div>
+                            <img src="images/pmo-logo-corporate.png" alt="PMO Corporate Logo" height="42"
+                                style="margin-top: 2px;">
+                        </div>
+                    </div>
+
+                    <div class="widescreen-header-links d-flex align-items-center gap-3">
+                        <a href="#" onclick="return false;" class="header-cta-btn"
+                            style="background:#0E0D3B !important; color:#ffffff !important; padding: 8px 20px; border-radius: 25px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">Corporate
+                            Solutions</a>
+
+                        <a href="#" onclick="return false;"
+                            class="header-utility-icon position-relative d-inline-flex align-items-center justify-content-center text-dark"
+                            title="Notifications" style="font-size: 1.25rem;">
+                            <i class="iconoir-bell"></i>
+                            <span
+                                style="position: absolute; top: 0px; right: 0px; width: 7px; height: 7px; background-color: #d3112b; border-radius: 50%;"></span>
+                        </a>
+
+                        <a href="#" onclick="return false;"
+                            class="header-utility-icon d-inline-flex align-items-center justify-content-center text-dark"
+                            title="Search" style="font-size: 1.25rem;">
+                            <i class="iconoir-search"></i>
+                        </a>
+
+                        <div class="dropdown">
+                            <div class="language-dropdown dropdown-toggle d-flex align-items-center gap-1.5 px-2.5 py-1 rounded-pill border"
+                                data-bs-toggle="dropdown" aria-expanded="false"
+                                style="cursor: pointer; font-size: 0.8rem; font-weight: 600;">
+                                <img src="images/my.png" alt="Malaysia Flag" width="16">
+                                <span class="ms-1">English</span>
+                            </div>
+                            <ul class="dropdown-menu dropdown-menu-end" style="min-width: 90px; font-size: 0.8rem;">
+                                <li><a class="dropdown-item" href="#" onclick="return false;">English</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="return false;">Malay</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="return false;">简体中文</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Gateway Card Live Preview -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-6">
+                    <div class="visual-card h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fs-8 fw-bold text-muted text-uppercase" style="letter-spacing: 0.05em;">Surface
+                                2 · Login Gateway Card</span>
+                            <span class="badge bg-danger-subtle text-danger">Interactive Tabs</span>
+                        </div>
+                        <div class="inline-login-card p-4 rounded-4 border bg-white shadow-sm">
+                            <div class="gateway-tabs mb-4">
+                                <button type="button" class="gateway-tab-btn active" id="tabBtnLogin"
+                                    onclick="switchAuthTab('login')">Login</button>
+                                <button type="button" class="gateway-tab-btn" id="tabBtnActivation"
+                                    onclick="switchAuthTab('activation')">Activation</button>
+                            </div>
+
+                            <div id="authPanelLogin">
+                                <div class="mb-3 text-start">
+                                    <span
+                                        class="d-inline-flex align-items-center gap-1.5 px-3 py-1 rounded-pill border fs-9 fw-semibold text-danger bg-danger-subtle">
+                                        <i class="iconoir-warning-triangle"></i> Security Alert: Protect Credentials
+                                    </span>
+                                </div>
+                                <div class="mb-3 text-start">
+                                    <label class="form-label fs-8 fw-semibold text-secondary">User ID</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0 text-muted"><i
+                                                class="iconoir-user fs-6"></i></span>
+                                        <input type="text" class="form-control" value="franklinjunior01">
+                                    </div>
+                                </div>
+                                <div class="mb-3 text-start">
+                                    <label class="form-label fs-8 fw-semibold text-secondary">Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-end-0 text-muted"><i
+                                                class="iconoir-lock fs-6"></i></span>
+                                        <input type="password" id="demoPasswordInput" class="form-control border-end-0"
+                                            value="12345678">
+                                        <span class="input-group-text bg-white border-start-0"
+                                            onclick="togglePasswordVisibility()" style="cursor: pointer;">
+                                            <i class="iconoir-eye text-primary" id="demoEyeIcon"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-3 mb-3">
+                                    <button type="button" class="btn btn-clear-inline rounded-pill w-50">Clear</button>
+                                    <button type="button" class="btn btn-log-in-inline rounded-pill w-50">Login</button>
+                                </div>
+                                <div class="text-center pt-2 border-top">
+                                    <a href="#" class="fs-8 text-decoration-none fw-semibold text-danger">Forgotten
+                                        password? Click here</a>
+                                </div>
+                            </div>
+
+                            <div id="authPanelActivation" class="d-none text-start">
+                                <h4 class="h6 fw-bold text-dark mb-2">First-Time Corporate Activation</h4>
+                                <p class="fs-8 text-secondary mb-3">Register your mandate online to manage corporate
+                                    unit trust portfolios.</p>
+                                <button type="button" class="btn btn-log-in-inline rounded-pill w-100">Activate
+                                    Account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Recovery Choices & Stepper -->
+                <div class="col-lg-6">
+                    <div class="visual-card h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fs-8 fw-bold text-muted text-uppercase" style="letter-spacing: 0.05em;">Surface
+                                3 · Stepper &amp; Recovery Options</span>
+                            <span class="badge bg-primary-subtle text-primary">From forgot.html</span>
+                        </div>
+
+                        <!-- Stepper -->
+                        <div class="p-3 bg-light rounded-3 border mb-3">
+                            <div class="stepper-container d-flex align-items-center justify-content-between">
+                                <div class="step active d-flex align-items-center gap-2">
+                                    <div class="step-circle"><i class="iconoir-page-search"></i></div>
+                                    <div class="step-text fs-9 fw-semibold">Step 1<br><small
+                                            class="text-muted">Verify</small></div>
+                                </div>
+                                <div class="step-line flex-grow-1 mx-2" style="height: 2px; background: #dee2e6;"></div>
+                                <div class="step d-flex align-items-center gap-2">
+                                    <div class="step-circle"><i class="iconoir-key"></i></div>
+                                    <div class="step-text fs-9 fw-semibold">Step 2<br><small
+                                            class="text-muted">Password</small></div>
+                                </div>
+                                <div class="step-line flex-grow-1 mx-2" style="height: 2px; background: #dee2e6;"></div>
+                                <div class="step d-flex align-items-center gap-2">
+                                    <div class="step-circle"><i class="iconoir-check-circle"></i></div>
+                                    <div class="step-text fs-9 fw-semibold">Step 3<br><small
+                                            class="text-muted">Done</small></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recovery Choice Cards -->
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <div class="option-select-card p-3 text-center rounded-4 h-100 selected"
+                                    id="optPasswordDemo" onclick="selectRecoveryOption('password')">
+                                    <div class="option-icon-container mb-2 d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-white rounded-circle"
+                                        style="width: 44px; height: 44px;">
+                                        <i class="iconoir-lock-slash fs-5"></i>
+                                    </div>
+                                    <h5 class="fw-bold fs-8 text-dark mb-0">Reset Password</h5>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="option-select-card p-3 text-center rounded-4 h-100" id="optBothDemo"
+                                    onclick="selectRecoveryOption('both')">
+                                    <div class="option-icon-container mb-2 d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-white rounded-circle"
+                                        style="width: 44px; height: 44px;">
+                                        <i class="iconoir-user fs-5"></i>
+                                    </div>
+                                    <h5 class="fw-bold fs-8 text-dark mb-0">Reset ID &amp; Password</h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Push SMS Toast notification preview -->
+                        <div class="sms-toast p-3 border-start border-4 shadow-sm rounded-4 w-100 bg-white"
+                            style="border-left-color: #d3112b !important;">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <i class="iconoir-smartphone-device text-danger fs-5"></i>
+                                <strong class="fs-9 text-dark">PUBLIC MUTUAL SECURE PAC</strong>
+                                <span class="badge bg-danger ms-auto px-2 py-0.5 fs-9 text-white">12345678</span>
+                            </div>
+                            <p class="fs-9 text-muted mb-0">Valid for 5 minutes. Enter this code to verify your
+                                corporate request.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Interactive Tab Switching
+        function switchAuthTab(tab) {
+            const loginBtn = document.getElementById('tabBtnLogin');
+            const activationBtn = document.getElementById('tabBtnActivation');
+            const loginPanel = document.getElementById('authPanelLogin');
+            const activationPanel = document.getElementById('authPanelActivation');
+
+            if (tab === 'login') {
+                loginBtn.classList.add('active');
+                activationBtn.classList.remove('active');
+                loginPanel.classList.remove('d-none');
+                activationPanel.classList.add('d-none');
+            } else {
+                activationBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+                activationPanel.classList.remove('d-none');
+                loginPanel.classList.add('d-none');
+            }
+        }
+
+        // Toggle Password Eye Icon (Auth Card)
+        function togglePasswordVisibility() {
+            const passInput = document.getElementById('demoPasswordInput');
+            const eyeIcon = document.getElementById('demoEyeIcon');
+
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.className = 'iconoir-eye-closed text-primary';
+            } else {
+                passInput.type = 'password';
+                eyeIcon.className = 'iconoir-eye text-primary';
+            }
+        }
+
+        // Toggle Password Eye Icon (Corporate Form)
+        function toggleCorpPasswordVisibility() {
+            const passInput = document.getElementById('corpFormPassword');
+            const eyeIcon = document.getElementById('corpEyeIcon');
+
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.className = 'iconoir-eye-closed';
+            } else {
+                passInput.type = 'password';
+                eyeIcon.className = 'iconoir-eye';
+            }
+        }
+
+        // PAC Digit Inputs Auto-advance
+        document.querySelectorAll('.pac-digit-input').forEach((input, index, inputs) => {
+            input.addEventListener('keyup', (e) => {
+                if (e.key >= '0' && e.key <= '9') {
+                    if (index < inputs.length - 1) inputs[index + 1].focus();
+                } else if (e.key === 'Backspace') {
+                    if (index > 0 && !input.value) inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Recovery Option Selector
+        function selectRecoveryOption(type) {
+            const optPass = document.getElementById('optPasswordDemo');
+            const optBoth = document.getElementById('optBothDemo');
+
+            if (type === 'password') {
+                optPass.classList.add('selected');
+                optBoth.classList.remove('selected');
+            } else {
+                optBoth.classList.add('selected');
+                optPass.classList.remove('selected');
+            }
+        }
+    </script>
+</body>
+
+</html>

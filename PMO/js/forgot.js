@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const step1Card = document.getElementById('step-1-card');
     const step2Card = document.getElementById('step-2-card');
     const step3Card = document.getElementById('step-3-card');
+    const step4Card = document.getElementById('step-4-card');
 
     const indStep1 = document.getElementById('indicator-step-1');
     const indStep2 = document.getElementById('indicator-step-2');
@@ -122,6 +123,7 @@ document.addEventListener('DOMContentLoaded', function() {
         step1Card.classList.add('d-none');
         step2Card.classList.add('d-none');
         step3Card.classList.add('d-none');
+        if (step4Card) step4Card.classList.add('d-none');
 
         // Reset Stepper indicators
         indStep1.classList.remove('active');
@@ -140,7 +142,6 @@ document.addEventListener('DOMContentLoaded', function() {
             indStep3.classList.add('active');
             line2.classList.add('active');
         }
-
         // Display targeted card
         if (step === 1) step1Card.classList.remove('d-none');
         if (step === 2) {
@@ -164,6 +165,25 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (useridLabelStep3) useridLabelStep3.textContent = "New User ID:";
             } else {
                 if (useridCalloutStep3) useridCalloutStep3.classList.add('d-none');
+            }
+        }
+        if (step === 4) {
+            if (step4Card) step4Card.classList.remove('d-none');
+
+            const completedTitle = document.getElementById('completed-title');
+            const completedP1 = document.getElementById('completed-p1');
+            const useridRetrievalStep4 = document.getElementById('userid-retrieval-container-step4');
+            const retrievedUseridValStep4 = document.getElementById('retrieved-userid-val-step4');
+
+            if (selectedOption === 'both') {
+                if (useridRetrievalStep4) useridRetrievalStep4.classList.remove('d-none');
+                if (retrievedUseridValStep4 && newUsername) retrievedUseridValStep4.textContent = newUsername.value;
+                if (completedTitle) completedTitle.textContent = "Reset PMO ID & Password";
+                if (completedP1) completedP1.textContent = "Your request to reset PMO User ID and Password is completed.";
+            } else {
+                if (useridRetrievalStep4) useridRetrievalStep4.classList.add('d-none');
+                if (completedTitle) completedTitle.textContent = "Reset PMO Password";
+                if (completedP1) completedP1.textContent = "Your request to reset PMO Password is completed.";
             }
         }
 
@@ -429,9 +449,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 pacInput.classList.remove('is-invalid');
             }
 
-            // Reset execution logic
-            alert("Success! Your password has been updated securely. Redirecting to Login...");
-            window.location.href = 'index.html';
+            // Move to Step 4 Completed screen
+            showStep(4);
         });
     }
 
