@@ -559,51 +559,13 @@
         }
     }
 
-    function injectCorporateDisclosures() {
+    function removeCorporateDisclosures() {
         const footerMount = document.getElementById("pmoShellFooterMount");
         if (!footerMount) return;
-        if (footerMount.querySelector(".vanguard-disclosures")) return;
-
-        const foot = footerMount.querySelector("footer.bottom-footer");
-        if (!foot) return;
-
-        const linkPrefix = portal === "analytics" ? "../internet_risk.html" : "../internet_risk.html";
-
-        const disclosuresHtml = `
-        <div class="vanguard-disclosures mb-4 text-start" style="font-size: 0.73rem; line-height: 1.6; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 20px;">
-            <div class="row g-4 mb-3">
-                <!-- Column 1: Internet Risk -->
-                <div class="col-lg-4">
-                    <h6 class="fw-bold mb-2" style="font-size: 0.82rem; color: #0E0D3B;"><u style="text-underline-offset: 3px;">Internet Risk</u></h6>
-                    <p class="mb-2 text-secondary" style="font-size: 0.74rem; line-height: 1.55;">Public Mutual Online is an online facility that provides online transactions &amp; account enquiries, as such you may be exposed to the risks associated with hardware &amp; software failure. You are also aware and acknowledge the risks involved when you make any transaction or enquiry online.</p>
-                    <p class="mb-0"><a href="${linkPrefix}" class="fw-bold text-decoration-none" style="color: #0E0D3B;">More</a></p>
-                </div>
-
-                <!-- Column 2: Investment Channels -->
-                <div class="col-lg-4 ps-lg-4" style="border-left: 1px solid rgba(0,0,0,0.08);">
-                    <h6 class="fw-bold mb-2" style="font-size: 0.82rem; color: #0E0D3B;"><u style="text-underline-offset: 3px;">Investment Channels</u></h6>
-                    <p class="mb-2 text-secondary" style="font-size: 0.74rem; line-height: 1.55;">Existing corporate investors could make their investment thru various channels namely:</p>
-                    <ol class="ps-3 mb-0 text-secondary" style="padding-left: 1.1rem; line-height: 1.55; font-size: 0.74rem;">
-                        <li>Online via Public Mutual Online</li>
-                        <li>Contact their servicing unit trust consultant</li>
-                        <li>Go to the nearest Public Bank branch</li>
-                    </ol>
-                </div>
-
-                <!-- Column 3: Transaction Notice -->
-                <div class="col-lg-4 ps-lg-4" style="border-left: 1px solid rgba(0,0,0,0.08);">
-                    <h6 class="fw-bold mb-2" style="font-size: 0.82rem; color: #0E0D3B;"><u style="text-underline-offset: 3px;">Transaction Notice</u></h6>
-                    <p class="mb-0 text-secondary" style="font-size: 0.74rem; line-height: 1.55;">If an applicant applied for units in the funds and a supplementary prospectus or replacement prospectus is delivered to the Securities Commission for registration before the issuance or transfer of units to the applicant, the applicant will be given the opportunity to withdraw his/her application within 14 days from the date of his/her receipt of notice of the registration of the supplementary prospectus or replacement prospectus. Application for units in the funds cannot be withdrawn where a supplementary prospectus or replacement prospectus has been registered after the issuance or transfer of units to the applicant.</p>
-                </div>
-            </div>
-        </div>
-        `;
-
-        const container = foot.querySelector(".container") || foot;
-        const firstChild = container.firstChild;
-        const wrapper = document.createElement("div");
-        wrapper.innerHTML = disclosuresHtml.trim();
-        container.insertBefore(wrapper.firstChild, firstChild);
+        const existing = footerMount.querySelectorAll(".vanguard-disclosures");
+        existing.forEach(function (el) {
+            el.remove();
+        });
     }
 
     function syncCategoryBadges() {
@@ -628,7 +590,8 @@
     try {
         promotePageIntroBlocks();
         applyFooterPrintHidden();
-        injectCorporateDisclosures();
+        // injectCorporateDisclosures(); // Disabled post-login vanguard-disclosures as requested
+        removeCorporateDisclosures();
         fixTableDropdownClipping();
         initializePopovers();
         syncCategoryBadges();

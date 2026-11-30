@@ -8,15 +8,16 @@
     <link href="../css/bootstrap.min.css" rel="stylesheet">
     <link href="../css/montserrat.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/iconoir.css">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
-    <link rel="stylesheet" href="../css/eop-dashboard.css">
-    <link rel="stylesheet" href="../css/table-system.css">
+
 </head>
 
 <body class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="eop" data-pmo-base="..">
@@ -37,7 +38,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0"
                                         href="../unit-trust/dashboard.html" id="eopBrandLink">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -65,18 +66,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -111,7 +112,7 @@
             </div>
         </div>
 
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto" id="eopMainTabs">
@@ -191,25 +192,15 @@
                                                 <td class="py-3">18</td>
                                                 <td class="py-3">42,500.00</td>
                                                 <td class="pe-4 py-3 text-end">
-                                                    <div class="dropdown d-inline-block">
-                                                        <button
-                                                            class="pmo-button pmo-button--quiet pmo-button--compact dropdown-toggle-no-caret"
-                                                            type="button" id="eopPayMenuSal1" data-bs-toggle="dropdown"
-                                                            aria-expanded="false"
-                                                            aria-label="Transact menu for RC00000000000124">
-                                                            <i class="iconoir-more-vert"></i> Transact
-                                                        </button>
-                                                        <ul
-                                                            class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 p-2">
-                                                            <li><a class="eop-pay-action-link dropdown-item pmo-table-dropdown-action"
-                                                                    id="eopPayActionSal1"
-                                                                    href="payment_detail.html?ref=RC00000000000124&amp;ch=salary&amp;emp=18&amp;amt=42500">Make
-                                                                    payment</a></li>
-                                                            <li><a class="eop-pay-Cancel-link dropdown-item pmo-table-dropdown-action"
-                                                                    id="eopPayCancelSal1"
-                                                                    href="Abort_payment.html?ref=RC00000000000124&amp;ch=salary&amp;emp=18&amp;amt=42500">Cancel
-                                                                    payment</a></li>
-                                                        </ul>
+                                                    <div class="pmo-action-btn-group">
+                                                        <a class="eop-pay-action-link pmo-button pmo-button--success pmo-button--compact"
+                                                            id="eopPayActionSal1" href="payment_detail.html"><i
+                                                                class="iconoir-check"></i>
+                                                            Proceed</a>
+                                                        <a class="eop-pay-Cancel-link pmo-button pmo-button--danger-outline pmo-button--compact"
+                                                            id="eopPayCancelSal1" href="abort_payment.html"><i
+                                                                class="iconoir-xmark"></i>
+                                                            Cancel</a>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -220,25 +211,15 @@
                                                 <td class="py-3">6</td>
                                                 <td class="py-3">18,200.00</td>
                                                 <td class="pe-4 py-3 text-end">
-                                                    <div class="dropdown d-inline-block">
-                                                        <button
-                                                            class="pmo-button pmo-button--quiet pmo-button--compact dropdown-toggle-no-caret"
-                                                            type="button" id="eopPayMenuSal2" data-bs-toggle="dropdown"
-                                                            aria-expanded="false"
-                                                            aria-label="Transact menu for RC00000000000320">
-                                                            <i class="iconoir-more-vert"></i> Transact
-                                                        </button>
-                                                        <ul
-                                                            class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 p-2">
-                                                            <li><a class="eop-pay-action-link dropdown-item pmo-table-dropdown-action"
-                                                                    id="eopPayActionSal2"
-                                                                    href="payment_detail.html?ref=RC00000000000320&amp;ch=salary&amp;emp=6&amp;amt=18200">Make
-                                                                    payment</a></li>
-                                                            <li><a class="eop-pay-Cancel-link dropdown-item pmo-table-dropdown-action"
-                                                                    id="eopPayCancelSal2"
-                                                                    href="Abort_payment.html?ref=RC00000000000320&amp;ch=salary&amp;emp=6&amp;amt=18200">Cancel
-                                                                    payment</a></li>
-                                                        </ul>
+                                                    <div class="pmo-action-btn-group">
+                                                        <a class="eop-pay-action-link pmo-button pmo-button--success pmo-button--compact"
+                                                            id="eopPayActionSal2" href="payment_detail.html"><i
+                                                                class="iconoir-check"></i>
+                                                            Proceed</a>
+                                                        <a class="eop-pay-Cancel-link pmo-button pmo-button--danger-outline pmo-button--compact"
+                                                            id="eopPayCancelSal2" href="abort_payment.html"><i
+                                                                class="iconoir-xmark"></i>
+                                                            Cancel</a>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -274,25 +255,15 @@
                                                 <td class="py-3">28</td>
                                                 <td class="py-3">96,000.00</td>
                                                 <td class="pe-4 py-3 text-end">
-                                                    <div class="dropdown d-inline-block">
-                                                        <button
-                                                            class="pmo-button pmo-button--quiet pmo-button--compact dropdown-toggle-no-caret"
-                                                            type="button" id="eopPayMenuEmp1" data-bs-toggle="dropdown"
-                                                            aria-expanded="false"
-                                                            aria-label="Transact menu for RC00000000000502">
-                                                            <i class="iconoir-more-vert"></i> Transact
-                                                        </button>
-                                                        <ul
-                                                            class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 p-2">
-                                                            <li><a class="eop-pay-action-link dropdown-item pmo-table-dropdown-action"
-                                                                    id="eopPayActionEmp1"
-                                                                    href="payment_detail.html?ref=RC00000000000502&amp;ch=employer&amp;emp=28&amp;amt=96000">Make
-                                                                    payment</a></li>
-                                                            <li><a class="eop-pay-Cancel-link dropdown-item pmo-table-dropdown-action"
-                                                                    id="eopPayCancelEmp1"
-                                                                    href="Abort_payment.html?ref=RC00000000000502&amp;ch=employer&amp;emp=28&amp;amt=96000">Cancel
-                                                                    payment</a></li>
-                                                        </ul>
+                                                    <div class="pmo-action-btn-group">
+                                                        <a class="eop-pay-action-link pmo-button pmo-button--success pmo-button--compact"
+                                                            id="eopPayActionEmp1" href="payment_detail.html"><i
+                                                                class="iconoir-check"></i>
+                                                            Proceed</a>
+                                                        <a class="eop-pay-Cancel-link pmo-button pmo-button--danger-outline pmo-button--compact"
+                                                            id="eopPayCancelEmp1" href="abort_payment.html"><i
+                                                                class="iconoir-xmark"></i>
+                                                            Cancel</a>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -313,15 +284,21 @@
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -335,7 +312,7 @@
             aria-labelledby="eopSidebarUserName">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -343,17 +320,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="eopSidebarUserName"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="eopSidebarUserName">Ahmad
+                        Razak bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -466,8 +443,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -510,9 +487,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -579,8 +556,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -599,8 +576,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"

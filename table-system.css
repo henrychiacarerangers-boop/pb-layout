@@ -1,3 +1,4 @@
+@import url("design-tokens.css");
 /*
  * PMO data-table system
  * The only production source of table presentation.  Keep page CSS free of
@@ -7,10 +8,10 @@
 .table-responsive:has(> .pmo-data-table) {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #E8EEF5;
+  border: 1px solid var(--line-subtle);
   border-radius: 12px;
-  background: #FFFFFF;
-  box-shadow: 0 1px 2px rgba(15, 40, 78, 0.025);
+  background: var(--surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--accent-primary) 2.5%, transparent);
 }
 
 .pmo-table-frame.table-responsive {
@@ -23,8 +24,8 @@
   table-layout: auto;
   border-collapse: collapse;
   border-spacing: 0;
-  background: #FFFFFF;
-  color: #1f2937;
+  background: var(--surface);
+  color: var(--brand-navy);
   font-family: Montserrat, Arial, sans-serif;
 }
 
@@ -35,25 +36,37 @@
   border: 0 !important;
 }
 
+.pmo-data-table thead tr,
 .pmo-data-table thead th {
-  padding: 14px 16px;
-  background: #F8FAFC;
-  border-bottom: 1px solid #E8EEF5 !important;
-  color: #64748B !important;
+  height: 52px !important;
+}
+
+.pmo-data-table thead th {
+  padding: 8px 16px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--line-subtle) !important;
+  color: var(--ui-support) !important;
   font-size: var(--type-meta) !important;
   font-weight: 700 !important;
   line-height: 18px;
   white-space: normal;
+  vertical-align: middle !important;
+}
+
+.pmo-data-table tbody tr,
+.pmo-data-table tbody :is(td, th) {
+  height: 52px !important;
 }
 
 .pmo-data-table tbody :is(td, th) {
-  padding: 14px 16px;
-  border-bottom: 1px solid #EEF3F8 !important;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line-subtle) !important;
   background: transparent;
-  color: #1f2937 !important;
+  color: var(--brand-navy) !important;
   font-size: var(--type-table) !important;
   font-weight: 500 !important;
   line-height: 20px;
+  vertical-align: middle !important;
 }
 
 /* Page utility classes must not create a second neutral table type scale. */
@@ -66,11 +79,18 @@
   transition: background-color 160ms ease;
 }
 
+.pmo-data-table tbody tr:hover,
+.pmo-data-table tbody tr:hover > :is(td, th) {
+  background-color: rgb(243, 247, 252) !important;
+}
 
+.pmo-data-table tbody tr:hover td.pmo-col-shaded {
+  background-color: #e8eef5 !important;
+}
 
 .pmo-data-table tbody tr:focus-visible> :is(td, th) {
-  background: #EAF2FF !important;
-  box-shadow: inset 3px 0 0 #002E77;
+  background: color-mix(in srgb, var(--accent-primary) 8%, var(--surface)) !important;
+  box-shadow: inset 3px 0 0 var(--accent-primary);
 }
 
 .pmo-data-table tbody tr[role="link"] {
@@ -78,18 +98,18 @@
 }
 
 .pmo-data-table tbody tr[role="link"]:hover .pmo-table-link {
-  color: #001F52 !important;
+  color: var(--accent-primary) !important;
 }
 
 .pmo-data-table--details tbody>tr> :first-child {
   width: 38%;
-  color: #64748B !important;
+  color: var(--ui-support) !important;
   font-size: var(--type-meta) !important;
   font-weight: 700 !important;
 }
 
 .pmo-data-table--details tbody>tr> :not(:first-child) {
-  color: #1f2937 !important;
+  color: var(--brand-navy) !important;
   font-size: var(--type-table) !important;
   font-weight: 600 !important;
 }
@@ -118,14 +138,14 @@
 }
 
 .pmo-data-table .pmo-table-primary {
-  color: #002E77 !important;
+  color: var(--accent-primary) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   letter-spacing: -0.005em;
 }
 
 .pmo-data-table .pmo-table-meta {
-  color: #000000 !important;
+  color: var(--brand-navy) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   line-height: 18px;
@@ -133,7 +153,7 @@
 
 /* Dates are operational data, not secondary decoration. */
 .pmo-data-table .pmo-table-date {
-  color: #1f2937 !important;
+  color: var(--brand-navy) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   line-height: 20px;
@@ -141,7 +161,7 @@
 
 .pmo-data-table :is(.pmo-table-link, .pmo-table-action),
 .pmo-data-table a[href]:not(.pmo-table-action-button):not(.pmo-table-dropdown-action) {
-  color: #002E77 !important;
+  color: var(--accent-primary) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   text-decoration: underline !important;
@@ -151,29 +171,29 @@
 
 .pmo-data-table :is(.pmo-table-link, .pmo-table-action):hover,
 .pmo-data-table a[href]:not(.pmo-table-action-button):not(.pmo-table-dropdown-action):hover {
-  color: #001F52 !important;
+  color: var(--accent-primary) !important;
 }
 
 .pmo-data-table .pmo-table-status {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #64748B;
+  color: var(--ui-support);
   font-size: 11px;
   font-weight: 700;
   line-height: 16px;
 }
 
 .pmo-data-table .pmo-table-status--success {
-  color: #15803D;
+  color: var(--success);
 }
 
 .pmo-data-table .pmo-table-status--warning {
-  color: #A16207;
+  color: var(--warning);
 }
 
 .pmo-data-table .pmo-table-status--danger {
-  color: #B42318;
+  color: var(--danger);
 }
 
 @media (max-width: 767.98px) {

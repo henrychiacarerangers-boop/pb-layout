@@ -12,145 +12,20 @@
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="../css/iconoir.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
-    <link rel="stylesheet" href="../css/table-system.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
-    <style>
-        .back-btn-link {
-            font-size: 1.1rem;
-            color: var(--brand-navy);
-            transition: transform 0.2s ease, color 0.2s ease;
-        }
 
-        .back-btn-link:hover {
-            transform: translateX(-3px);
-            color: var(--brand-primary);
-        }
-
-        .detail-header-card {
-            background-color: white;
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: var(--shadow-sm);
-            margin-bottom: 30px;
-        }
-
-        .financial-val {
-            font-weight: 700;
-            color: var(--brand-navy);
-            font-size: 1.4rem;
-        }
-
-        .financial-label {
-            font-size: 0.78rem;
-            color: #6c757d;
-            font-weight: 600;
-        }
-
-        .bubble-indicator {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 18px;
-            height: 18px;
-            background-color: #d1e7dd;
-            color: #0f5132;
-            border-radius: 50%;
-            font-size: 0.7rem;
-            margin-left: 6px;
-        }
-
-        .bubble-info {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 18px;
-            height: 18px;
-            background-color: #e8f0fe;
-            color: var(--brand-navy);
-            border-radius: 50%;
-            font-size: 0.7rem;
-            margin-left: 6px;
-            cursor: pointer;
-        }
-
-        .accordion-body-custom {
-            padding: 24px;
-        }
-
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px dashed #dee2e6;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #495057;
-        }
-
-        .summary-row.total-returns {
-            border-bottom: 3px double var(--brand-navy);
-            font-weight: 700;
-            color: var(--brand-navy);
-            font-size: 0.95rem;
-        }
-
-        .detail-table th {
-            font-weight: 600;
-            color: #6c757d;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
-            padding: 12px;
-            background-color: #f8f9fa;
-        }
-
-        .detail-table td {
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 12px;
-            color: #212529;
-        }
-
-        .dda-banner {
-            border-left: 4px solid var(--brand-primary);
-            background-color: #fff5f5;
-            padding: 12px 16px;
-            border-radius: 4px;
-        }
-
-        .dda-title {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--brand-navy);
-            text-transform: uppercase;
-            margin-bottom: 4px;
-        }
-
-        .dda-desc {
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: #c92a2a;
-            margin: 0;
-        }
-
-        .btn-action-premium {
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 8px 16px;
-            border-radius: 8px;
-            transition: all 0.25s ease;
-        }
-    </style>
-    <link rel="stylesheet" href="../css/table-system.css">
 </head>
 
-<body class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="ut" data-pmo-base="..">
+<body data-pmo-page="unit-trust/view_account_detail" class="bg-light d-flex flex-column min-vh-100"
+    data-pmo-shell="true" data-pmo-portal="ut" data-pmo-base="..">
 
     <!-- Top Landing Section -->
     <div class="top-landing-wrapper position-relative">
@@ -172,7 +47,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0" href="dashboard.html"
                                         id="pmoShellBrandUt">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -200,18 +75,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -246,7 +121,7 @@
         </div>
 
         <!-- Header Section -->
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto">
@@ -299,17 +174,17 @@
                             type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="iconoir-flash fs-6"></i> Transact
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 fs-8 p-2"
-                            style="min-width: 140px;">
+                        <ul
+                            class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 fs-8 p-2 pmo-min-width-140px">
                             <li><a class="dropdown-item rounded-2 py-2" href="top_up.html"><i
                                         class="me-2 fs-7 align-middle"></i>Top Up</a></li>
                             <li><a class="dropdown-item rounded-2 py-2" href="redemption.html"><i
                                         class="me-2 fs-7 align-middle"></i>Redeem</a></li>
                         </ul>
                     </div>
-                    <button class="btn btn-outline-dark pmo-btn-toolbar" onclick="window.print()">
+                    <a class="btn btn-outline-dark pmo-btn-toolbar" role="link" tabindex="0" data-inert-file-action>
                         <i class="iconoir-printer"></i> Print
-                    </button>
+                    </a>
                 </div>
             </div>
 
@@ -388,7 +263,7 @@
 
 
             <!-- SECTION 1: Summary of Returns -->
-            <div class="border rounded-4 overflow-hidden mb-4 shadow-sm bg-white">
+            <div class="border rounded-3 overflow-hidden mb-4 shadow-sm bg-white">
                 <div class="accordion-header-custom" data-bs-toggle="collapse" data-bs-target="#collapseSummary"
                     aria-expanded="true" aria-controls="collapseSummary">
                     <span class="fw-bold text-dark fs-7 d-flex align-items-center gap-2">
@@ -412,7 +287,7 @@
                         </div>
                         <div class="summary-row">
                             <span>Amount Paid</span>
-                            <span id="summaryAmountPaid">(250,000.00)</span>
+                            <span id="summaryAmountPaid">(1,000.00)</span>
                         </div>
                         <div class="summary-row">
                             <span>Switch-In/Transfer-In</span>
@@ -420,15 +295,15 @@
                         </div>
                         <div class="summary-row total-returns mt-2">
                             <span>Total Returns</span>
-                            <span id="summaryTotalReturns">119,379.50</span>
+                            <span id="summaryTotalReturns">7.54</span>
                         </div>
                         <div class="summary-row border-0 mt-3 align-items-start flex-column flex-sm-row gap-2">
                             <div>
                                 <span class="fw-bold text-dark">Unrealised Returns</span>
-                                <span class="text-muted fs-8 ms-2" id="summaryUnrealisedDesc">159.17% of Investment Cost
-                                    of Holdings MYR 250,000.00</span>
+                                <span class="text-muted fs-8 ms-2" id="summaryUnrealisedDesc">0.75% of Investment Cost
+                                    of Holdings MYR 1,000.00</span>
                             </div>
-                            <span class="fw-bold text-dark fs-7" id="summaryUnrealisedReturns">119,379.50</span>
+                            <span class="fw-bold text-dark fs-7" id="summaryUnrealisedReturns">7.54</span>
                         </div>
                         <div class="summary-row border-0 pb-0">
                             <span class="fw-bold text-dark">Realised Returns</span>
@@ -439,7 +314,7 @@
             </div>
 
             <!-- SECTION 2: Account Transactions -->
-            <div class="border rounded-4 overflow-hidden mb-4 shadow-sm bg-white">
+            <div class="border rounded-3 overflow-hidden mb-4 shadow-sm bg-white">
                 <div class="accordion-header-custom" data-bs-toggle="collapse" data-bs-target="#collapseTransactions"
                     aria-expanded="true" aria-controls="collapseTransactions">
                     <span class="fw-bold text-dark fs-7">Account Transactions</span>
@@ -454,8 +329,7 @@
                     <div class="accordion-body-custom">
                         <div class="d-flex align-items-center gap-2 mb-4">
                             <select
-                                class="form-select w-auto fs-8 fw-semibold border rounded-3 py-2 ps-3 pe-5 shadow-sm"
-                                style="border-color: #dee2e6;">
+                                class="form-select w-auto fs-8 fw-semibold border rounded-3 py-2 ps-3 pe-5 shadow-sm pmo-border-dee2e6-variant">
                                 <option>Current Month</option>
                                 <option>Past 6 Months</option>
                                 <option>Past 1 Year</option>
@@ -474,74 +348,87 @@
                                     <tr>
                                         <th class="ps-4 py-3 text-start">Tran Date</th>
                                         <th class="py-3 text-start">Description</th>
-                                        <th class="py-3 text-end pmo-col-shaded">Paid/(Redeemed)<br>MYR</th>
+                                        <th class="py-3 text-end">Paid/(Redeemed)<br>MYR</th>
                                         <th class="py-3 text-end">Invested/(Received)<br>MYR</th>
                                         <th class="py-3 text-end">Total Balance Units</th>
-                                        <th class="py-3 text-end pmo-col-shaded">Price/Unit<br>MYR</th>
+                                        <th class="py-3 text-end">Price/Unit<br>MYR</th>
                                         <th class="py-3 text-end">Sales/Switch Charge<br>MYR</th>
-                                        <th class="pe-4 py-3 text-end pmo-col-shaded">GST/SST Charges<br>MYR</th>
+                                        <th class="pe-4 py-3 text-end">GST/SST Charges<br>MYR</th>
                                     </tr>
                                 </thead>
                                 <tbody id="txTableBody">
                                     <tr>
-                                        <td class="ps-4 py-3 text-start pmo-table-meta pmo-table-date">01/09/2022</td>
+                                        <td class="ps-4 py-3 text-start pmo-table-meta pmo-table-date">01/08/2026</td>
                                         <td class="py-3 text-start pmo-table-meta">
                                             <div class="d-flex align-items-center gap-1">
                                                 <span class="fw-semibold">AI</span>
                                                 <span class="bubble-info" data-bs-toggle="tooltip"
-                                                    title="Additional Investment"><i
-                                                        class="iconoir-info-circle text-primary"></i></span>
+                                                    aria-label="Additional Investment"
+                                                    data-bs-original-title="Additional Investment">
+                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                </span>
                                             </div>
                                         </td>
-                                        <td class="py-3 text-end pmo-col-shaded">74.56</td>
+                                        <td class="py-3 text-end">74.56</td>
                                         <td class="py-3 text-end">74.56</td>
                                         <td class="py-3 text-end">
                                             <div class="d-inline-flex align-items-center gap-1">
-                                                <span>70.96</span>
+                                                <span>889.02</span>
                                                 <span class="bubble-info" data-bs-toggle="tooltip"
-                                                    title="Type of Units : Loaded"><i
-                                                        class="iconoir-info-circle text-primary"></i></span>
+                                                    aria-label="Type of Units : Loaded"
+                                                    data-bs-original-title="Type of Units : Loaded">
+                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                </span>
                                             </div>
                                         </td>
-                                        <td class="py-3 text-end pmo-col-shaded">1.0337</td>
+                                        <td class="py-3 text-end">1.0337</td>
                                         <td class="py-3 text-end">
                                             <div class="d-inline-flex align-items-center gap-1">
                                                 <span>0.00</span>
-                                                <span class="bubble-info" data-bs-toggle="tooltip" title="5%"><i
-                                                        class="iconoir-info-circle text-primary"></i></span>
+                                                <span class="bubble-info" data-bs-toggle="tooltip" aria-label="0%"
+                                                    data-bs-original-title="0%">
+                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                </span>
                                             </div>
                                         </td>
-                                        <td class="pe-4 py-3 text-end pmo-col-shaded">4.50</td>
+                                        <td class="pe-4 py-3 text-end">0.00</td>
                                     </tr>
+
                                     <tr>
-                                        <td class="ps-4 py-3 text-start pmo-table-meta pmo-table-date">20/12/2021</td>
+                                        <td class="ps-4 py-3 text-start pmo-table-meta pmo-table-date">20/08/2026</td>
                                         <td class="py-3 text-start pmo-table-meta">
                                             <div class="d-flex align-items-center gap-1">
-                                                <span class="fw-semibold">II</span>
+                                                <span class="fw-semibold">AI</span>
                                                 <span class="bubble-info" data-bs-toggle="tooltip"
-                                                    title="Initial Investment"><i
-                                                        class="iconoir-info-circle text-primary"></i></span>
+                                                    aria-label="Initial Investment"
+                                                    data-bs-original-title="Initial Investment">
+                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                </span>
                                             </div>
                                         </td>
-                                        <td class="py-3 text-end pmo-col-shaded">250,000.00</td>
+                                        <td class="py-3 text-end">800.00</td>
                                         <td class="py-3 text-end">730.00</td>
                                         <td class="py-3 text-end">
                                             <div class="d-inline-flex align-items-center gap-1">
-                                                <span>184,929.04</span>
+                                                <span>45.61</span>
                                                 <span class="bubble-info" data-bs-toggle="tooltip"
-                                                    title="Type of Units : Loaded"><i
-                                                        class="iconoir-info-circle text-primary"></i></span>
+                                                    aria-label="Type of Units : Loaded"
+                                                    data-bs-original-title="Type of Units : Loaded">
+                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                </span>
                                             </div>
                                         </td>
-                                        <td class="py-3 text-end pmo-col-shaded">0.3864</td>
+                                        <td class="py-3 text-end">1.0337</td>
                                         <td class="py-3 text-end">
                                             <div class="d-inline-flex align-items-center gap-1">
-                                                <span>3,537.38</span>
-                                                <span class="bubble-info" data-bs-toggle="tooltip" title="5%"><i
-                                                        class="iconoir-info-circle text-primary"></i></span>
+                                                <span>0.00</span>
+                                                <span class="bubble-info" data-bs-toggle="tooltip" aria-label="0%"
+                                                    data-bs-original-title="0%">
+                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                </span>
                                             </div>
                                         </td>
-                                        <td class="pe-4 py-3 text-end pmo-col-shaded">0.00</td>
+                                        <td class="pe-4 py-3 text-end">0.00</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -551,7 +438,7 @@
             </div>
 
             <!-- SECTION 3: Distribution -->
-            <div class="border rounded-4 overflow-hidden mb-4 shadow-sm bg-white">
+            <div class="border rounded-3 overflow-hidden mb-4 shadow-sm bg-white">
                 <div class="accordion-header-custom" data-bs-toggle="collapse" data-bs-target="#collapseDistribution"
                     aria-expanded="true" aria-controls="collapseDistribution">
                     <span class="fw-bold text-dark fs-7">Distribution</span>
@@ -562,8 +449,7 @@
                     <div class="accordion-body-custom">
                         <div class="mb-4">
                             <select
-                                class="form-select w-auto fs-8 fw-semibold border rounded-3 py-2 ps-3 pe-5 shadow-sm"
-                                style="border-color: #dee2e6;">
+                                class="form-select w-auto fs-8 fw-semibold border rounded-3 py-2 ps-3 pe-5 shadow-sm pmo-border-dee2e6-variant">
                                 <option>Past 1 Year</option>
                                 <option>Past 2 Years</option>
                                 <option>Past 3 Years</option>
@@ -577,7 +463,7 @@
                                     <tr>
                                         <th class="ps-4 py-3 text-start">Financial Year</th>
                                         <th class="py-3 text-center">Distribution Date</th>
-                                        <th class="py-3 text-end pmo-col-shaded">Distribution<br>(sen/unit)</th>
+                                        <th class="py-3 text-end">Distribution<br>(sen/unit)</th>
                                         <th class="py-3 text-end">Distribution Amount<br>MYR</th>
                                         <th class="py-3 text-center">Distribution Instruction</th>
                                         <th class="pe-4 py-3 text-center">Type</th>
@@ -585,9 +471,9 @@
                                 </thead>
                                 <tbody id="distTableBody">
                                     <tr>
-                                        <td class="ps-4 py-3 text-start fw-bold text-dark">2022</td>
-                                        <td class="py-3 text-center pmo-table-meta pmo-table-date">30/08/2022</td>
-                                        <td class="py-3 text-end pmo-col-shaded">0.30</td>
+                                        <td class="ps-4 py-3 text-start fw-bold text-dark">2026</td>
+                                        <td class="py-3 text-center pmo-table-meta pmo-table-date">30/08/2026</td>
+                                        <td class="py-3 text-end">0.30</td>
                                         <td class="py-3 text-end fw-semibold text-dark">74.56</td>
                                         <td class="py-3 text-center">
                                             <span class="pmo-category-badge">Initial Investment</span>
@@ -608,15 +494,21 @@
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -632,7 +524,7 @@
             aria-labelledby="sidebarMenuLabel">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -640,17 +532,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="sidebarMenuLabel"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="sidebarMenuLabel">Ahmad Razak
+                        bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -763,8 +655,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -807,9 +699,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -876,8 +768,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -896,8 +788,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"
@@ -940,6 +832,7 @@
     <!-- Bootstrap Bundle with Popper -->
     <script src="../js/bootstrap.bundle.min.js"></script>
     <script defer src="../js/app/layout-active.js"></script>
+    <script defer src="../js/app/unit-trust-demo.js"></script>
     <script>
         // Timeframe switcher for Fund Price & Performance Chart
         function switchDetailTimeframe(timeframe, btnEl) {
@@ -979,229 +872,8 @@
             }
         }
 
-        // Initialize tooltips and populate account details from URL parameter
+        // Initialize interactions for the fixed sample account
         document.addEventListener('DOMContentLoaded', function () {
-            const urlParams = new URLSearchParams(window.location.search);
-            const acctParam = urlParams.get('account') || '094766567';
-
-            const accountsData = {
-                '094766567': {
-                    name: 'PB FIXED INCOME FUND',
-                    acct: '094766567',
-                    initDate: 'Initial Investment on 20/12/2021',
-                    marketValue: 'MYR 1,007.54',
-                    marketValueNum: '1,007.54',
-                    cost: '1,000.00 MYR',
-                    costNum: '1,000.00',
-                    lastPrice: 'MYR 1.0337',
-                    lastPriceNum: '1.0337',
-                    avgCost: '0.4054 MYR',
-                    totalUnits: '974.69.00',
-                    availUnits: '974.69.00',
-                    totalReturns: '7.54',
-                    returnPct: '0.75%',
-                    utc: 'WONG xxxx xxxxx 90000026',
-                    transactions: [
-                        { date: '01/08/2026', code: 'AI', name: 'Additional Investment', paid: '74.56', invested: '74.56', units: '889.02', price: '1.0337', charge: '0.00', chargeTip: '0%', gst: '0.00' },
-                        { date: '20/08/2026', code: 'AI', name: 'Initial Investment', paid: '800.00', invested: '730.00', units: '45.61', price: '1.0337', charge: '0.00', chargeTip: '0%', gst: '0.00' }
-                    ],
-                    distribution: [
-                        { year: '2026', date: '30/08/2026', sen: '0.30', amount: '74.56', instruction: 'Initial Investment', type: 'FINAL' }
-                    ]
-                },
-                '094766508': {
-                    name: 'PUBLIC e-CASH DEPOSIT FUND - CLASS B',
-                    acct: '094766508',
-                    initDate: 'Initial Investment on 15/03/2022',
-                    marketValue: 'MYR 17,901.25',
-                    marketValueNum: '17,901.25',
-                    cost: '16,000.00 MYR',
-                    costNum: '16,000.00',
-                    lastPrice: 'MYR 1.0010',
-                    lastPriceNum: '1.0010',
-                    avgCost: '0.4375 MYR',
-                    totalUnits: '17,883.37',
-                    availUnits: '17,883.37',
-                    totalReturns: '1901.25',
-                    returnPct: '11.88%',
-                    utc: 'WONG xxxx xxxxx 90000026',
-                    transactions: [
-                        { date: '01/08/2026', code: 'AI', name: 'Additional Investment', paid: '48.00', invested: '48.00', units: '47.87', price: '1.0010', charge: '0.00', chargeTip: '0%', gst: '0.00' },
-                        { date: '15/08/2026', code: 'AI', name: 'Initial Investment', paid: '7,000.00', invested: '7,000.00', units: '9,952.13', price: '1.0010', charge: '0.00', chargeTip: '0%', gst: '0.00' }
-                    ],
-                    distribution: [
-                        { year: '2026', date: '30/08/2026', sen: '0.30', amount: '48.00', instruction: 'Initial Investment', type: 'FINAL' }
-                    ]
-                },
-                '136252514': {
-                    name: 'PB CASH PLUS FUND',
-                    acct: '136252514',
-                    initDate: 'Initial Investment on 10/06/2022',
-                    marketValue: 'MYR 257,056.20',
-                    marketValueNum: '257,056.20',
-                    cost: '250,000.00 MYR',
-                    costNum: '250,000.00',
-                    lastPrice: 'MYR 1.0009',
-                    lastPriceNum: '1.0009',
-                    avgCost: '1.0000 MYR',
-                    totalUnits: '256,825.06',
-                    availUnits: '256,825.06',
-                    totalReturns: '7,056.20',
-                    returnPct: '2.82%',
-                    utc: 'WONG xxxx xxxxx 90000026',
-                    transactions: [
-                        { date: '01/09/2026', code: 'AI', name: 'Additional Investment', paid: '74.56', invested: '74.56', units: '74.28', price: '1.0009', charge: '0.00', chargeTip: '0%', gst: '4.50' },
-                        { date: '10/08/2026', code: 'AI', name: 'Initial Investment', paid: '250,000.00', invested: '250,000.00', units: '925.72', price: '1.0009', charge: '0.00', chargeTip: '0%', gst: '0.00' }
-                    ],
-                    distribution: [
-                        { year: '2026', date: '30/08/2026', sen: '0.30', amount: '74.56', instruction: 'Initial Investment', type: 'FINAL' }
-                    ]
-                },
-                '148822319': {
-                    name: 'PB CASH MANAGEMENT FUND - CLASS B',
-                    acct: '148822319',
-                    initDate: 'Initial Investment on 05/01/2023',
-                    marketValue: 'MYR 11,287.41',
-                    marketValueNum: '11,287.41',
-                    cost: '11,251.41 MYR',
-                    costNum: '11,251.41',
-                    lastPrice: 'MYR 1.0032',
-                    lastPriceNum: '1.0032',
-                    avgCost: '0.9700 MYR',
-                    totalUnits: '11,251.41',
-                    availUnits: '11,251.41',
-                    totalReturns: '36.00',
-                    returnPct: '11.76%',
-                    utc: 'WONG xxxx xxxxx 90000026',
-                    transactions: [
-                        { date: '01/09/2026', code: 'AI', name: 'Additional Investment', paid: '30.00', invested: '30.00', units: '30.01', price: '1.0032', charge: '0.00', chargeTip: '0%', gst: '0.00' },
-                        { date: '05/01/2026', code: 'AI', name: 'Initial Investment', paid: '11,251.41', invested: '11,251.41', units: '9,969.99', price: '1.0032', charge: '0.00', chargeTip: '0%', gst: '0.00' }
-                    ],
-                    distribution: [
-                        { year: '2026', date: '30/08/2026', sen: '0.30', amount: '30.00', instruction: 'Initial Investment', type: 'FINAL' }
-                    ]
-                }
-            };
-
-            const currentAccountCodes = ['094766567', '094766508', '136252514', '148822319'];
-            const data = currentAccountCodes.includes(acctParam) ? accountsData[acctParam] : accountsData['094766567'];
-
-            // Header Elements
-            const detailAcctNo = document.getElementById('detailAcctNo');
-            const detailFundName = document.getElementById('detailFundName');
-            const detailInitialDate = document.getElementById('detailInitialDate');
-            const detailMarketValue = document.getElementById('detailMarketValue');
-            const detailLastPrice = document.getElementById('detailLastPrice');
-            const detailTotalUnits = document.getElementById('detailTotalUnits');
-            const detailAvailUnits = document.getElementById('detailAvailUnits');
-            const detailUtcDisplay = document.getElementById('detailUtcDisplay');
-            const detailCostTooltip = document.getElementById('detailCostTooltip');
-            const detailPriceTooltip = document.getElementById('detailPriceTooltip');
-            const detailLoadedTooltip = document.getElementById('detailLoadedTooltip');
-
-            if (detailAcctNo) detailAcctNo.textContent = data.acct;
-            if (detailFundName) detailFundName.textContent = data.name;
-            if (detailInitialDate) detailInitialDate.textContent = data.initDate;
-            if (detailMarketValue) detailMarketValue.textContent = data.marketValue;
-            if (detailLastPrice) detailLastPrice.textContent = data.lastPrice;
-            if (detailTotalUnits) detailTotalUnits.textContent = data.totalUnits;
-            if (detailAvailUnits) detailAvailUnits.textContent = data.availUnits;
-            if (detailUtcDisplay) detailUtcDisplay.textContent = data.utc || 'WONG xxxx xxxxx 90000026';
-
-            if (detailCostTooltip) {
-                detailCostTooltip.setAttribute('data-bs-title', `Investment Cost ${data.cost}`);
-                detailCostTooltip.setAttribute('title', `Investment Cost ${data.cost}`);
-            }
-            if (detailPriceTooltip) {
-                detailPriceTooltip.setAttribute('data-bs-title', `as at 21/08/2026 Avg Cost/Unit ${data.avgCost}`);
-                detailPriceTooltip.setAttribute('title', `as at 21/08/2026 Avg Cost/Unit ${data.avgCost}`);
-            }
-            if (detailLoadedTooltip) {
-                detailLoadedTooltip.setAttribute('data-bs-title', `Loaded ${data.totalUnits}`);
-                detailLoadedTooltip.setAttribute('title', `Loaded ${data.totalUnits}`);
-            }
-
-            // Summary of Returns Binding
-            const summaryMarketValue = document.getElementById('summaryMarketValue');
-            const summaryProceeds = document.getElementById('summaryProceeds');
-            const summaryAmountPaid = document.getElementById('summaryAmountPaid');
-            const summarySwitchIn = document.getElementById('summarySwitchIn');
-            const summaryTotalReturns = document.getElementById('summaryTotalReturns');
-            const summaryUnrealisedDesc = document.getElementById('summaryUnrealisedDesc');
-            const summaryUnrealisedReturns = document.getElementById('summaryUnrealisedReturns');
-            const summaryRealisedReturns = document.getElementById('summaryRealisedReturns');
-
-            if (summaryMarketValue) summaryMarketValue.textContent = data.marketValueNum;
-            if (summaryProceeds) summaryProceeds.textContent = '0.00';
-            if (summaryAmountPaid) summaryAmountPaid.textContent = `(${data.costNum})`;
-            if (summarySwitchIn) summarySwitchIn.textContent = '(0.00)';
-            if (summaryTotalReturns) summaryTotalReturns.textContent = data.totalReturns;
-            if (summaryUnrealisedDesc) summaryUnrealisedDesc.textContent = `${data.returnPct} of Investment Cost of Holdings MYR ${data.costNum}`;
-            if (summaryUnrealisedReturns) summaryUnrealisedReturns.textContent = data.totalReturns;
-            if (summaryRealisedReturns) summaryRealisedReturns.textContent = '0.00';
-
-            // Account Transactions Binding
-            const txHeaderTotalUnits = document.getElementById('txHeaderTotalUnits');
-            if (txHeaderTotalUnits) txHeaderTotalUnits.textContent = data.totalUnits;
-
-            const txTableBody = document.getElementById('txTableBody');
-            if (txTableBody && data.transactions && data.transactions.length > 0) {
-                txTableBody.innerHTML = data.transactions.map(function (tx) {
-                    return `
-                        <tr>
-                            <td class="ps-4 py-3 text-start pmo-table-meta pmo-table-date">${tx.date}</td>
-                            <td class="py-3 text-start pmo-table-meta">
-                                <div class="d-flex align-items-center gap-1">
-                                    <span class="fw-semibold">${tx.code}</span>
-                                    <span class="bubble-info" data-bs-toggle="tooltip" title="${tx.name}">
-                                        <i class="iconoir-info-circle text-primary"></i>
-                                    </span>
-                                </div>
-                            </td>
-                            <td class="py-3 text-end pmo-col-shaded">${tx.paid}</td>
-                            <td class="py-3 text-end">${tx.invested}</td>
-                            <td class="py-3 text-end">
-                                <div class="d-inline-flex align-items-center gap-1">
-                                    <span>${tx.units}</span>
-                                    <span class="bubble-info" data-bs-toggle="tooltip" title="Type of Units : Loaded">
-                                        <i class="iconoir-info-circle text-primary"></i>
-                                    </span>
-                                </div>
-                            </td>
-                            <td class="py-3 text-end pmo-col-shaded">${tx.price}</td>
-                            <td class="py-3 text-end">
-                                <div class="d-inline-flex align-items-center gap-1">
-                                    <span>${tx.charge}</span>
-                                    <span class="bubble-info" data-bs-toggle="tooltip" title="${tx.chargeTip || '5%'}">
-                                        <i class="iconoir-info-circle text-primary"></i>
-                                    </span>
-                                </div>
-                            </td>
-                            <td class="pe-4 py-3 text-end pmo-col-shaded">${tx.gst}</td>
-                        </tr>
-                    `;
-                }).join('');
-            }
-
-            // Distribution Binding
-            const distTableBody = document.getElementById('distTableBody');
-            if (distTableBody && data.distribution && data.distribution.length > 0) {
-                distTableBody.innerHTML = data.distribution.map(function (dist) {
-                    return `
-                        <tr>
-                            <td class="ps-4 py-3 text-start fw-bold text-dark">${dist.year}</td>
-                            <td class="py-3 text-center pmo-table-meta pmo-table-date">${dist.date}</td>
-                            <td class="py-3 text-end pmo-col-shaded">${dist.sen}</td>
-                            <td class="py-3 text-end fw-semibold text-dark">${dist.amount}</td>
-                            <td class="py-3 text-center">
-                                <span class="pmo-category-badge">${dist.instruction}</span>
-                            </td>
-                            <td class="pe-4 py-3 text-center fw-semibold">${dist.type}</td>
-                        </tr>
-                    `;
-                }).join('');
-            }
-
             // Initialize all Bootstrap tooltips
             var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
             tooltipTriggerList.forEach(function (tooltipTriggerEl) {

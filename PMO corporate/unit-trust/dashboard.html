@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-css-page="unit-trust/dashboard">
 
 <head>
     <meta charset="UTF-8">
@@ -11,19 +11,17 @@
     <link href="../css/montserrat.css" rel="stylesheet">
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="../css/iconoir.css">
-    <link rel="stylesheet" href="../css/design-tokens.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css?v=table-standard-20260721">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="../images/favicon/site.webmanifest" />
-    <link rel="stylesheet" href="../css/eop-dashboard.css">
 
-    <link rel="stylesheet" href="../css/table-system.css">
-    <link rel="stylesheet" href="../css/pmo-core.css">
 </head>
 
 <body class="pmo-app-shell bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="ut"
@@ -49,7 +47,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0" href="dashboard.html"
                                         id="pmoShellBrandUt">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -77,18 +75,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -122,7 +120,7 @@
             </div>
         </div>
 
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
                 <ul class="pmo-primary-nav dashboard-tabs border-0 flex-nowrap overflow-auto">
@@ -157,7 +155,8 @@
                     <i class="iconoir-warning-triangle me-2"></i>
                     <span>Pending Approval: <strong>3 Transactions</strong></span>
                 </div>
-                <a href="authorise.html?tab=redemption" class="pmo-button pmo-button--primary">Approve now</a>
+                <a href="authorise.html?tab=redemption" class="pmo-button pmo-button--primary pmo-button--alert">Approve
+                    now</a>
             </div>
 
             <div class="row g-4 mb-4">
@@ -165,15 +164,15 @@
                 <div class="col-lg-6">
                     <div class="pmo-card card border-0 shadow-sm rounded-4 h-100 p-2">
                         <div class="pmo-card__body card-body p-4 d-flex flex-column">
-                            <div class="pb-4">
+                            <div class="mb-3">
                                 <h1 class="fw-normal mb-1 fs-4">Welcome to <span class="fw-bold">Corporate Public Mutual
                                         Online</span></h1>
-                                <p class="fs-8 mb-4">Last Login: 20 April 2026, 09:16</p>
+                                <p class="fs-8 text-muted mb-0">Last Login: 20 April 2026, 09:16</p>
                             </div>
                             <div class="d-flex justify-content-between align-items-start mb-4">
                                 <div class="d-flex align-items-center">
-                                    <div class="icon-box bg-opacity-10 text-primary rounded-3 d-flex align-items-center justify-content-center me-3"
-                                        style="width: 48px; height: 48px;">
+                                    <div
+                                        class="icon-box bg-opacity-10 text-primary rounded-3 d-flex align-items-center justify-content-center me-3 pmo-size-48px-by-48px">
                                         <img src="../images/icon/stock-market.svg" alt="Graph Up" class="img-fluid">
                                     </div>
                                     <div>
@@ -192,7 +191,7 @@
                                                 Holdings Assets as of 28 July
                                                 2026</small>
                                             <span class="bubble-info fs-8 cursor-pointer">
-                                                <i class="iconoir-info-circle text-secondary" style="cursor: pointer;"
+                                                <i class="iconoir-info-circle text-secondary pmo-cursor-pointer"
                                                     data-bs-toggle="popover" data-bs-trigger="hover focus"
                                                     data-bs-placement="top"
                                                     data-bs-content="Portfolio value is calculated based on the latest available fund prices. Pricing date may vary by funds."></i>
@@ -204,7 +203,7 @@
                                     Up</button>
                             </div>
 
-                            <div class="row g-2 mb-auto">
+                            <div class="row g-2 mt-auto">
                                 <div class="col-4">
                                     <div
                                         class="pmo-metric stat-box bg-light rounded-3 p-3 text-center h-100 d-flex flex-column justify-content-center">
@@ -273,9 +272,9 @@
                                 <a href="transactions.html"
                                     class="text-dark fw-bold text-decoration-underline fs-8">View More</a>
                             </div>
-                            <div class="table-responsive pmo-table-frame" style="max-height: 295px; overflow-y: auto;">
+                            <div class="table-responsive pmo-table-frame pmo-max-height-295px">
                                 <table class="pmo-data-table mb-0">
-                                    <thead class="sticky-top bg-light">
+                                    <thead class="sticky-top">
                                         <tr>
                                             <th class="ps-4 py-2">Tran Date<br><span>Ref No.
                                                 </span></th>
@@ -291,13 +290,15 @@
                                             <td class="ps-4 py-2 pmo-table-date">
                                                 <div class="fw-semibold text-dark fs-8">06/05/2026</div>
                                                 <div class="text-muted fs-9" data-bs-toggle="tooltip"
-                                                    data-bs-placement="top" title="Initial Investment">II</div>
+                                                    data-bs-placement="top" data-bs-original-title="Initial Investment">
+                                                    II</div>
                                                 <span class="pmo-status pmo-status--success mt-1">Successful</span>
                                             </td>
                                             <td class="pmo-table-meta py-2">
                                                 <div class="pmo-fund-code mb-0.5 fs-8">136252514</div>
                                                 <div class="pmo-fund-name fs-8" data-bs-toggle="tooltip"
-                                                    data-bs-placement="top" title="PB CASH PLUS FUND">PB CASH PLUS FUND
+                                                    data-bs-placement="top" data-bs-original-title="PB CASH PLUS FUND">
+                                                    PB CASH PLUS FUND
                                                 </div>
                                             </td>
                                             <td class="pe-4 py-2 text-end fw-semibold text-success fs-8">1,000.00</td>
@@ -307,14 +308,16 @@
                                             <td class="ps-4 py-2 pmo-table-date">
                                                 <div class="fw-semibold text-dark fs-8">06/05/2026</div>
                                                 <div class="text-muted fs-9" data-bs-toggle="tooltip"
-                                                    data-bs-placement="top" title="Additional Investment">AI</div>
+                                                    data-bs-placement="top"
+                                                    data-bs-original-title="Additional Investment">AI</div>
                                                 <span class="pmo-status pmo-status--success mt-1">Successful</span>
                                             </td>
                                             <td class="pmo-table-meta py-2">
                                                 <div class="pmo-fund-code mb-0.5 fs-8">094766508</div>
                                                 <div class="pmo-fund-name fs-8" data-bs-toggle="tooltip"
                                                     data-bs-placement="top"
-                                                    title="PUBLIC e-CASH DEPOSIT FUND - CLASS B">PUBLIC e-CASH DEPOSIT
+                                                    data-bs-original-title="PUBLIC e-CASH DEPOSIT FUND - CLASS B">PUBLIC
+                                                    e-CASH DEPOSIT
                                                     FUND - CLASS B</div>
                                             </td>
                                             <td class="pe-4 py-2 text-end fw-semibold text-success fs-8">300.00</td>
@@ -324,13 +327,14 @@
                                             <td class="ps-4 py-2 pmo-table-date">
                                                 <div class="fw-semibold text-dark fs-8">02/05/2026</div>
                                                 <div class="text-muted fs-9" data-bs-toggle="tooltip"
-                                                    data-bs-placement="top" title="Switch In">SI</div>
+                                                    data-bs-placement="top" data-bs-original-title="Switch In">SI</div>
                                                 <span class="pmo-status pmo-status--success mt-1">Successful</span>
                                             </td>
                                             <td class="pmo-table-meta py-2">
                                                 <div class="pmo-fund-code mb-0.5 fs-8">094766567</div>
                                                 <div class="pmo-fund-name fs-8" data-bs-toggle="tooltip"
-                                                    data-bs-placement="top" title="PB FIXED INCOME FUND">PB FIXED INCOME
+                                                    data-bs-placement="top"
+                                                    data-bs-original-title="PB FIXED INCOME FUND">PB FIXED INCOME
                                                     FUND</div>
                                             </td>
                                             <td class="pe-4 py-2 text-end fw-semibold text-success fs-8">5,000.00</td>
@@ -340,13 +344,15 @@
                                             <td class="ps-4 py-2 pmo-table-date">
                                                 <div class="fw-semibold text-dark fs-8">01/05/2026</div>
                                                 <div class="text-muted fs-9" data-bs-toggle="tooltip"
-                                                    data-bs-placement="top" title="Redemption / Repurchase">RP</div>
+                                                    data-bs-placement="top"
+                                                    data-bs-original-title="Redemption / Repurchase">RP</div>
                                                 <span class="pmo-status pmo-status--success mt-1">Successful</span>
                                             </td>
                                             <td class="pmo-table-meta py-2">
                                                 <div class="pmo-fund-code mb-0.5 fs-8">148822319</div>
                                                 <div class="pmo-fund-name fs-8" data-bs-toggle="tooltip"
-                                                    data-bs-placement="top" title="PB CASH MANAGEMENT FUND - CLASS B">PB
+                                                    data-bs-placement="top"
+                                                    data-bs-original-title="PB CASH MANAGEMENT FUND - CLASS B">PB
                                                     CASH MANAGEMENT FUND -
                                                     CLASS B</div>
                                             </td>
@@ -357,14 +363,16 @@
                                             <td class="ps-4 py-2 pmo-table-date">
                                                 <div class="fw-semibold text-dark fs-8">28/04/2026</div>
                                                 <div class="text-muted fs-9" data-bs-toggle="tooltip"
-                                                    data-bs-placement="top" title="Additional Investment">AI</div>
+                                                    data-bs-placement="top"
+                                                    data-bs-original-title="Additional Investment">AI</div>
                                                 <span class="pmo-status pmo-status--success mt-1">Successful</span>
                                             </td>
                                             <td class="pmo-table-meta py-2">
                                                 <div class="pmo-fund-code mb-0.5 fs-8">094766509</div>
                                                 <div class="pmo-fund-name fs-8" data-bs-toggle="tooltip"
-                                                    data-bs-placement="top" title="PUBLIC STRATEGIC GROWTH FUND">PUBLIC
-                                                    STRATEGIC GROWTH FUND</div>
+                                                    data-bs-placement="top"
+                                                    data-bs-original-title="PB FIXED INCOME FUND">PB FIXED INCOME FUND
+                                                </div>
                                             </td>
                                             <td class="pe-4 py-2 text-end fw-semibold text-success fs-8">1,500.00</td>
                                         </tr>
@@ -429,27 +437,29 @@
                                         <tr>
                                             <td class="pt-3 pb-3 pmo-table-meta">
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <div style="cursor: pointer;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="PB FIXED INCOME FUND">
+                                                    <div data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        class="pmo-cursor-pointer"
+                                                        data-bs-original-title="PB FIXED INCOME FUND">
                                                         PB FIXED INCOME FUND
                                                     </div>
                                                 </div>
                                                 <div class="mt-1 align-items-center gap-2 pmo-table-meta">
-                                                    <span class="pmo-category-badge cursor-pointer"
+                                                    <span
+                                                        class="pmo-category-badge cursor-pointer pmo-category-badge--bo"
                                                         data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        title="Bond/Fixed Income">BO</span>
+                                                        data-bs-original-title="Bond/Fixed Income">BO</span>
                                                     <img src="../images/icon/risk-level/icon_risk2.png" alt="Risk 2"
-                                                        style="height: 18px;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Risk 2 - Low"
-                                                        onerror="this.style.display='none'">
+                                                        data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        onerror="this.style.display='none'" class="pmo-height-18px"
+                                                        aria-label="Risk 2 - Low" data-bs-original-title="Risk 2 - Low">
                                                 </div>
                                             </td>
-                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">05/05/2026</td>
+                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">27/08/2026</td>
                                             <td class="pt-3 pb-3" id="perf-strategic">
                                                 <span
                                                     class="cursor-pointer d-inline-flex align-items-center justify-content-end gap-1 text-nowrap"
                                                     data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true"
-                                                    data-bs-title="as at 05/05/2026<br><span class='text-success fw-semibold'>(1.76%)</span>">
+                                                    data-bs-title="as at 05/05/2026&lt;br&gt;&lt;span class='text-success fw-semibold'&gt;(1.76%)&lt;/span&gt;">
                                                     1.0337 <i class="iconoir-nav-arrow-up-solid text-success"></i>
                                                 </span>
                                             </td>
@@ -458,184 +468,103 @@
                                         <tr>
                                             <td class="pt-3 pb-3 pmo-table-meta">
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <div style="cursor: pointer;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top"
-                                                        title="PUBLIC e-CASH DEPOSIT FUND - CLASS B">
+                                                    <div data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        class="pmo-cursor-pointer"
+                                                        data-bs-original-title="PUBLIC e-CASH DEPOSIT FUND - CLASS B">
                                                         PUBLIC e-CASH DEPOSIT FUND - CLASS B</div>
                                                 </div>
                                                 <div class="mt-1 align-items-center gap-2 pmo-table-meta">
-                                                    <span class="pmo-category-badge cursor-pointer"
+                                                    <span
+                                                        class="pmo-category-badge cursor-pointer pmo-category-badge--mm"
                                                         data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        title="Money Market">MM</span>
+                                                        data-bs-original-title="Money Market">MM</span>
                                                     <img src="../images/icon/risk-level/icon_risk1.png" alt="Risk 1"
-                                                        style="height: 18px;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Risk 1 - Very Low"
-                                                        onerror="this.style.display='none'">
+                                                        data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        onerror="this.style.display='none'" class="pmo-height-18px"
+                                                        aria-label="Risk 1 - Very Low"
+                                                        data-bs-original-title="Risk 1 - Very Low">
                                                 </div>
                                             </td>
-                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">05/05/2026</td>
+                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">27/08/2026</td>
                                             <td class="pt-3 pb-3" id="perf-global">
                                                 <span
                                                     class="cursor-pointer d-inline-flex align-items-center justify-content-end gap-1 text-nowrap"
                                                     data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true"
-                                                    data-bs-title="as at 05/05/2026<br><span class='text-success fw-semibold'>(1.14%)</span>">
-                                                    1.0028 <i class="iconoir-nav-arrow-up-solid text-success"></i>
+                                                    data-bs-title="as at 05/05/2026&lt;br&gt;&lt;span class='text-success fw-semibold'&gt;(1.14%)&lt;/span&gt;">
+                                                    1.0010 <i class="iconoir-nav-arrow-up-solid text-success"></i>
                                                 </span>
-                                                <div class="text-success" style="text-align: right;">0.18%</div>
                                             </td>
                                         </tr>
                                         <!-- Row 3: PB CASH PLUS FUND (Risk 1 - Very Low) -->
                                         <tr>
                                             <td class="pt-3 pb-3 pmo-table-meta">
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <div style="cursor: pointer;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="PB CASH PLUS FUND">
+                                                    <div data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        class="pmo-cursor-pointer"
+                                                        data-bs-original-title="PB CASH PLUS FUND">
                                                         PB CASH PLUS FUND
                                                     </div>
                                                 </div>
                                                 <div class="mt-1 align-items-center gap-2 pmo-table-meta">
-                                                    <span class="pmo-category-badge cursor-pointer"
+                                                    <span
+                                                        class="pmo-category-badge cursor-pointer pmo-category-badge--mm"
                                                         data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        title="Money Market">MM</span>
+                                                        data-bs-original-title="Money Market">MM</span>
                                                     <img src="../images/icon/risk-level/icon_risk1.png" alt="Risk 1"
-                                                        style="height: 18px;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Risk 1 - Very Low"
-                                                        onerror="this.style.display='none'">
+                                                        data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        onerror="this.style.display='none'" class="pmo-height-18px"
+                                                        aria-label="Risk 1 - Very Low"
+                                                        data-bs-original-title="Risk 1 - Very Low">
                                                 </div>
                                             </td>
-                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">05/05/2026</td>
+                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">27/08/2026</td>
                                             <td class="pt-3 pb-3" id="perf-tech">
                                                 <span
                                                     class="cursor-pointer d-inline-flex align-items-center justify-content-end gap-1 text-nowrap"
                                                     data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true"
-                                                    data-bs-title="as at 05/05/2026<br><span class='text-success fw-semibold'>(0.87%)</span>">
-                                                    1.0055 <i class="iconoir-nav-arrow-up-solid text-success"></i>
+                                                    data-bs-title="as at 05/05/2026&lt;br&gt;&lt;span class='text-success fw-semibold'&gt;(0.87%)&lt;/span&gt;">
+                                                    1.0009 <i class="iconoir-nav-arrow-up-solid text-success"></i>
                                                 </span>
-                                                <div class="text-success" style="text-align: right;">0.01</div>
                                             </td>
                                         </tr>
                                         <!-- Row 4: PUBLIC MONEY MARKET FUND - CLASS A (Risk 1 - Very Low) -->
                                         <tr>
                                             <td class="pt-3 pb-3 pmo-table-meta">
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <div style="cursor: pointer;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top"
-                                                        title="PB CASH MANAGEMENT FUND - CLASS B">
+                                                    <div data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        class="pmo-cursor-pointer"
+                                                        data-bs-original-title="PB CASH MANAGEMENT FUND - CLASS B">
                                                         PB CASH MANAGEMENT FUND - CLASS B
                                                     </div>
                                                 </div>
                                                 <div class="mt-1 align-items-center gap-2 pmo-table-meta">
-                                                    <span class="pmo-category-badge cursor-pointer"
+                                                    <span
+                                                        class="pmo-category-badge cursor-pointer pmo-category-badge--mm"
                                                         data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        title="Money Market">MM</span>
+                                                        data-bs-original-title="Money Market">MM</span>
                                                     <img src="../images/icon/risk-level/icon_risk1.png" alt="Risk 1"
-                                                        style="height: 18px;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Risk 1 - Very Low"
-                                                        onerror="this.style.display='none'">
+                                                        data-bs-toggle="tooltip" data-bs-placement="top"
+                                                        onerror="this.style.display='none'" class="pmo-height-18px"
+                                                        aria-label="Risk 1 - Very Low"
+                                                        data-bs-original-title="Risk 1 - Very Low">
                                                 </div>
                                             </td>
-                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">05/05/2026</td>
+                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">27/08/2026</td>
                                             <td class="pt-3 pb-3" id="perf-mmf">
                                                 <span
                                                     class="cursor-pointer d-inline-flex align-items-center justify-content-end gap-1 text-nowrap"
                                                     data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true"
-                                                    data-bs-title="as at 05/05/2026<br><span class='text-success fw-semibold'>(1.63%)</span>">
-                                                    0.9996 <i class="iconoir-nav-arrow-up-solid text-success"></i>
+                                                    data-bs-title="as at 05/05/2026&lt;br&gt;&lt;span class='text-success fw-semibold'&gt;(1.63%)&lt;/span&gt;">
+                                                    1.0032 <i class="iconoir-nav-arrow-up-solid text-success"></i>
                                                 </span>
-                                                <div class="text-success" style="text-align: right;">0.01%</div>
                                             </td>
                                         </tr>
                                         <!-- Row 5: PUBLIC ISLAMIC MONEY MARKET FUND (Risk 1 - Very Low) -->
-                                        <tr>
-                                            <td class="pt-3 pb-3 pmo-table-meta">
-                                                <div class="d-flex align-items-center gap-2">
-                                                    <div style="cursor: pointer;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top"
-                                                        title="PUBLIC ISLAMIC MONEY MARKET FUND">
-                                                        PUBLIC ISLAMIC MONEY MARKET FUND
-                                                    </div>
-                                                </div>
-                                                <div class="mt-1 align-items-center gap-2 pmo-table-meta">
-                                                    <span class="pmo-category-badge cursor-pointer"
-                                                        data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        title="Money Market">MM</span>
-                                                    <img src="../images/icon/risk-level/icon_risk1.png" alt="Risk 1"
-                                                        style="height: 18px;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Risk 1 - Very Low"
-                                                        onerror="this.style.display='none'">
-                                                </div>
-                                            </td>
-                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">05/05/2026</td>
-                                            <td class="pt-3 pb-3" id="perf-pimmf">
-                                                <span
-                                                    class="cursor-pointer d-inline-flex align-items-center justify-content-end gap-1 text-nowrap"
-                                                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true"
-                                                    data-bs-title="as at 05/05/2026<br><span class='text-success fw-semibold'>(1.22%)</span>">
-                                                    1.0000 <i class="iconoir-nav-arrow-up-solid text-success"></i>
-                                                </span>
-                                                <div class="text-success" style="text-align: right;">0.01%</div>
-                                            </td>
-                                        </tr>
+
                                         <!-- Row 6: PUBLIC e-CASH DEPOSIT FUND (Risk 1 - Very Low) -->
-                                        <tr>
-                                            <td class="pt-3 pb-3 pmo-table-meta">
-                                                <div class="d-flex align-items-center gap-2">
-                                                    <div style="cursor: pointer;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="PUBLIC e-CASH DEPOSIT FUND">
-                                                        PUBLIC e-CASH DEPOSIT FUND
-                                                    </div>
-                                                </div>
-                                                <div class="mt-1 align-items-center gap-2 pmo-table-meta">
-                                                    <span class="pmo-category-badge cursor-pointer"
-                                                        data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        title="Money Market">MM</span>
-                                                    <img src="../images/icon/risk-level/icon_risk1.png" alt="Risk 1"
-                                                        style="height: 18px;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Risk 1 - Very Low"
-                                                        onerror="this.style.display='none'">
-                                                </div>
-                                            </td>
-                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">05/05/2026</td>
-                                            <td class="pt-3 pb-3" id="perf-pecdf">
-                                                <span
-                                                    class="cursor-pointer d-inline-flex align-items-center justify-content-end gap-1 text-nowrap"
-                                                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true"
-                                                    data-bs-title="as at 05/05/2026<br><span class='text-success fw-semibold'>(0.91%)</span>">
-                                                    1.0000 <i class="iconoir-nav-arrow-up-solid text-success"></i>
-                                                </span>
-                                                <div class="text-success" style="text-align: right;">0.01%</div>
-                                            </td>
-                                        </tr>
+
                                         <!-- Row 7: PB CASH MANAGEMENT FUND (Risk 1 - Very Low) -->
-                                        <tr>
-                                            <td class="pt-3 pb-3 pmo-table-meta">
-                                                <div class="d-flex align-items-center gap-2">
-                                                    <div style="cursor: pointer;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="PB CASH MANAGEMENT FUND">
-                                                        PB CASH MANAGEMENT FUND
-                                                    </div>
-                                                </div>
-                                                <div class="mt-1 align-items-center gap-2 pmo-table-meta">
-                                                    <span class="pmo-category-badge cursor-pointer"
-                                                        data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        title="Money Market">MM</span>
-                                                    <img src="../images/icon/risk-level/icon_risk1.png" alt="Risk 1"
-                                                        style="height: 18px;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Risk 1 - Very Low"
-                                                        onerror="this.style.display='none'">
-                                                </div>
-                                            </td>
-                                            <td class="pt-3 pb-3 pmo-table-meta pmo-table-date">05/05/2026</td>
-                                            <td class="pt-3 pb-3" id="perf-pbcmf">
-                                                <span
-                                                    class="cursor-pointer d-inline-flex align-items-center justify-content-end gap-1 text-nowrap"
-                                                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true"
-                                                    data-bs-title="as at 05/05/2026<br><span class='text-success fw-semibold'>(1.48%)</span>">
-                                                    1.0000 <i class="iconoir-nav-arrow-up-solid text-success"></i>
-                                                </span>
-                                                <div class="text-success" style="text-align: right;">+0.01%</div>
-                                            </td>
-                                        </tr>
+
                                     </tbody>
                                 </table>
                             </div>
@@ -647,103 +576,7 @@
                 </div>
 
                 <!-- Fund Analytics Card -->
-                <!-- <div class="col-lg-6">
-                    <div class="pmo-card card border-0 shadow-sm rounded-4 h-100 p-2">
-                        <div class="pmo-card__body card-body p-4">
-                            <div class="d-flex justify-content-between align-items-center mb-4">
-                                <h5 class="fw-bold mb-0 fs-6">Fund Analytics</h5>
-                                <a href="../analytics/unit-trust.html"
-                                    class="text-dark fw-bold text-decoration-underline fs-8">View More</a>
-                            </div>
 
-                            <div class="pmo-table-frame table-responsive">
-                                <table class="pmo-data-table pmo-data-table--fund-analytics">
-                                    <thead>
-                                        <tr>
-                                            <th class="pb-2">Fund Name</th>
-                                            <th class="pb-2">3-Y Volatility</th>
-                                            <th class="pb-2">3-Y Annualised<br>Returns
-                                                (%)</th>
-                                            <th class="pb-2">Price/Unit (MYR)</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="pt-3 pb-3 pmo-table-primary">
-                                                <div>PUBLIC e-CASH DEPOSIT - CLASS B
-                                                </div>
-                                                <div class="mt-1 align-items-center gap-2 pmo-table-meta">
-                                                    <span class="pmo-category-badge cursor-pointer"
-                                                        data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        title="Money Market">MM</span>
-                                                    <img src="../images/icon/risk-level/icon_risk1.png" alt="Risk 1"
-                                                        style="height: 18px;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Risk 1 - Very Low"
-                                                        onerror="this.style.display='none'">
-                                                </div>
-                                            </td>
-                                            <td class="pt-3 pb-3">0.12 (V.Low)</td>
-                                            <td class="pt-3 pb-3">3.85%</td>
-                                            <td class="pt-3 pb-3">
-                                                <div class="d-flex align-items-center justify-content-end gap-1">
-                                                    1.0000 <i class="iconoir-nav-arrow-up-solid text-success"></i>
-                                                </div>
-                                                <div class="text-success" style="text-align: right;">+4.17%</div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="pt-3 pb-3 pmo-table-primary">
-                                                <div>PUBLIC BOND FUND</div>
-                                                <div class="mt-1 align-items-center gap-2 pmo-table-meta">
-                                                    <span class="pmo-category-badge cursor-pointer"
-                                                        data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        title="Bond/Fixed Income">BO</span>
-                                                    <img src="../images/icon/risk-level/icon_risk2.png" alt="Risk 2"
-                                                        style="height: 18px;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Risk 2 - Low"
-                                                        onerror="this.style.display='none'">
-                                                </div>
-                                            </td>
-                                            <td class="pt-3 pb-3">1.45 (Low)</td>
-                                            <td class="pt-3 pb-3">5.10%</td>
-                                            <td class="pt-3 pb-3">
-                                                <div class="d-flex align-items-center justify-content-end gap-1">
-                                                    1.0530 <i class="iconoir-nav-arrow-up-solid text-success"></i>
-                                                </div>
-                                                <div class="text-success" style="text-align: right;">+5.30%</div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td class="pt-3 pb-3 pmo-table-primary">
-                                                <div>PUBLIC SAVING FUND</div>
-                                                <div class="mt-1 align-items-center gap-2 pmo-table-meta">
-                                                    <span class="pmo-category-badge cursor-pointer"
-                                                        data-bs-toggle="tooltip" data-bs-placement="top"
-                                                        title="Equity">EQ</span>
-                                                    <img src="../images/icon/risk-level/icon_risk4.png" alt="Risk 4"
-                                                        style="height: 18px;" data-bs-toggle="tooltip"
-                                                        data-bs-placement="top" title="Risk 4 - High"
-                                                        onerror="this.style.display='none'">
-                                                </div>
-                                            </td>
-                                            <td class="pt-3 pb-3">12.80 (High)</td>
-                                            <td class="pt-3 pb-3">18.50%</td>
-                                            <td class="pt-3 pb-3">
-                                                <div class="d-flex align-items-center justify-content-end gap-1">
-                                                    0.7200 <i class="iconoir-nav-arrow-up-solid text-success"></i>
-                                                </div>
-                                                <div class="text-success" style="text-align: right;">+20.00%</div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="text-center mt-3 text-muted fs-9">
-                                Price as at 04/05/2026
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
             </div>
 
             <!-- Banners Row -->
@@ -752,7 +585,7 @@
                     <div class="pmo-promo-rail__track" id="unitTrustPromoTrack">
                         <div class="pmo-promo-rail__item">
                             <div class="card border-0 rounded-4 shadow-sm promo-card">
-                                <img src="../images/promotion/corporate-employee-investing.png" class="promo-card-img"
+                                <img src="../images/promotion/corporate-employee-investing.webp" class="promo-card-img"
                                     alt="Colleagues reviewing a workplace unit trust investment plan">
                                 <div class="promo-card-overlay"></div>
                                 <div class="promo-card-content">
@@ -765,7 +598,7 @@
                         </div>
                         <div class="pmo-promo-rail__item">
                             <div class="card border-0 rounded-4 shadow-sm promo-card">
-                                <img src="../images/promotion/corporate-cash-management.png" class="promo-card-img"
+                                <img src="../images/promotion/corporate-cash-management.webp" class="promo-card-img"
                                     alt="Corporate finance professional reviewing an investment allocation">
                                 <div class="promo-card-overlay"></div>
                                 <div class="promo-card-content">
@@ -778,7 +611,7 @@
                         </div>
                         <div class="pmo-promo-rail__item">
                             <div class="card border-0 rounded-4 shadow-sm promo-card">
-                                <img src="../images/promotion/long-term-wealth-planning.png" class="promo-card-img"
+                                <img src="../images/promotion/long-term-wealth-planning.webp" class="promo-card-img"
                                     alt="Professional couple walking toward a bright future in a landscaped garden">
                                 <div class="promo-card-overlay"></div>
                                 <div class="promo-card-content">
@@ -791,7 +624,7 @@
                         </div>
                         <div class="pmo-promo-rail__item">
                             <div class="card border-0 rounded-4 shadow-sm promo-card">
-                                <img src="../images/promotion/eop-workplace-benefits-v5.jpg" class="promo-card-img"
+                                <img src="../images/promotion/eop-workplace-benefits-v5.webp" class="promo-card-img"
                                     alt="Professionals discussing workplace investment benefits">
                                 <div class="promo-card-overlay"></div>
                                 <div class="promo-card-content">
@@ -803,7 +636,7 @@
                         </div>
                         <div class="pmo-promo-rail__item">
                             <div class="card border-0 rounded-4 shadow-sm promo-card">
-                                <img src="../images/promotion/eop-future-planning-v5.jpg" class="promo-card-img"
+                                <img src="../images/promotion/eop-future-planning-v5.webp" class="promo-card-img"
                                     alt="A family enjoying time together in a Kuala Lumpur park">
                                 <div class="promo-card-overlay"></div>
                                 <div class="promo-card-content">
@@ -832,15 +665,21 @@
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -856,7 +695,7 @@
             aria-labelledby="sidebarMenuLabel">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -864,17 +703,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="sidebarMenuLabel"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="sidebarMenuLabel">Ahmad Razak
+                        bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -984,8 +823,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -1028,9 +867,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -1097,8 +936,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -1117,8 +956,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"
@@ -1161,6 +1000,7 @@
     <!-- Bootstrap Bundle with Popper -->
     <script src="../js/bootstrap.bundle.min.js"></script>
     <script defer src="../js/app/layout-active.js"></script>
+    <script defer src="../js/app/unit-trust-demo.js"></script>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -1192,183 +1032,16 @@
                 });
             }
 
-            // Price and Performance interactive tabs
-            const performanceTabs = document.querySelectorAll('.performance-tab');
-            const pricePercentMap = {
-                strategic: '(1.76%)',
-                global: '(1.14%)',
-                tech: '(0.87%)',
-                mmf: '(1.63%)',
-                pimmf: '(1.22%)',
-                pecdf: '(0.91%)',
-                pbcmf: '(1.48%)'
-            };
-            const priceTooltipTemplate = {
-                daily: function (key, price, isPositive) {
-                    const percent = pricePercentMap[key] || '(0.00%)';
-                    const tone = isPositive ? 'text-success' : 'text-danger';
-                    return `as at 05/05/2026<br><span class='${tone} fw-semibold'>${percent}</span>`;
-                }
-            };
-            const data = {
-                'daily': {
-                    'strategic': { isPositive: true, price: '1.0337' },
-                    'global': {  isPositive: true, price: '1.0010' },
-                    'tech': { isPositive: true, price: '1.0009' },
-                    'mmf': { isPositive: true, price: '1.0032' },
-                    'pimmf': { isPositive: true, price: '1.0000' },
-                    'pecdf': { isPositive: true, price: '1.0000' },
-                    'pbcmf': { isPositive: true, price: '1.0000' }
-                },
-                '1y': {
-                    'strategic': { returnText: '0.45', isPositive: true, price: '0.5240' },
-                    'global': { returnText: '0.80', isPositive: true, price: '0.5480' },
-                    'tech': { returnText: '0.40', isPositive: true, price: '0.7485' },
-                    'mmf': { returnText: '0.15', isPositive: true, price: '1.0000' },
-                    'pimmf': { returnText: '0.09', isPositive: true, price: '1.0000' },
-                    'pecdf': { returnText: '0.94', isPositive: true, price: '1.0000' },
-                    'pbcmf': { returnText: '0.09', isPositive: true, price: '1.0000' }
-                },
-                '3y': {
-                    'strategic': { returnText: '1.20', isPositive: true, price: '0.5240' },
-                    'global': { returnText: '2.15', isPositive: true, price: '0.5480' },
-                    'tech': { returnText: '1.90', isPositive: true, price: '0.7485' },
-                    'mmf': { returnText: '1.90', isPositive: true, price: '1.0000' },
-                    'pimmf': { returnText: '1.75', isPositive: true, price: '1.0000' },
-                    'pecdf': { returnText: '1.50', isPositive: true, price: '1.0000' },
-                    'pbcmf': { returnText: '1.80', isPositive: true, price: '1.0000' }
-                },
-                '5y': {
-                    'strategic': { returnText: '2.50', isPositive: true, price: '0.5240' },
-                    'global': { returnText: '4.30', isPositive: true, price: '0.5480' },
-                    'tech': { returnText: '5.50', isPositive: true, price: '0.7485' },
-                    'mmf': { returnText: '6.40', isPositive: true, price: '1.0000' },
-                    'pimmf': { returnText: '2.10', isPositive: true, price: '1.0000' },
-                    'pecdf': { returnText: '1.90', isPositive: true, price: '1.0000' },
-                    'pbcmf': { returnText: '2.20', isPositive: true, price: '1.0000' }
-                },
-                '10y': {
-                    'strategic': { returnText: '5.40', isPositive: true, price: '0.5240' },
-                    'global': { returnText: '7.60', isPositive: true, price: '0.5480' },
-                    'tech': { returnText: '6.20', isPositive: true, price: '0.7485' },
-                    'mmf': { returnText: '2.60', isPositive: true, price: '1.0000' },
-                    'pimmf': { returnText: '4.80', isPositive: true, price: '1.0000' },
-                    'pecdf': { returnText: '2.90', isPositive: true, price: '1.0000' },
-                    'pbcmf': { returnText: '1.10', isPositive: true, price: '1.0000' }
-                }
-            };
-
-            const currentFundNames = {
-                'PUBLIC STRATEGIC GROWTH FUND': 'PB FIXED INCOME FUND',
-                'PUBLIC GLOBAL SELECT FUND': 'PUBLIC e-CASH DEPOSIT FUND - CLASS B',
-                'PB GLOBAL TECHNOLOGY & HEALTHCARE FUND': 'PB CASH PLUS FUND',
-                'PUBLIC MONEY MARKET FUND - CLASS A': 'PB CASH MANAGEMENT FUND - CLASS B'
-            };
-            const retiredFundNames = [
-                'PUBLIC ISLAMIC MONEY MARKET FUND',
-                'PUBLIC e-CASH DEPOSIT FUND',
-                'PB CASH MANAGEMENT FUND'
-            ];
-
-            function bindPriceTooltip(cell, key, price, isPositive) {
-                if (!cell) return;
-                const percentText = pricePercentMap[key] || '(0.00%)';
-                const tone = isPositive ? 'text-success' : 'text-danger';
-                const tooltipText = `as at 05/05/2026<br><span class='${tone} fw-semibold'>${percentText}</span>`;
-                const arrowClass = isPositive ? 'iconoir-nav-arrow-up-solid text-success' : 'iconoir-nav-arrow-down-solid text-danger';
-
-                cell.innerHTML = `
-                    <span class="cursor-pointer d-inline-flex align-items-center justify-content-end gap-1 text-nowrap"
-                        data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true"
-                        data-bs-title="${tooltipText}">
-                        ${price} <i class="${arrowClass}"></i>
-                    </span>
-                `;
-
-                const tooltipEl = cell.querySelector('[data-bs-toggle="tooltip"]');
-                if (tooltipEl && typeof bootstrap !== 'undefined') {
-                    new bootstrap.Tooltip(tooltipEl, { html: true, placement: 'top' });
-                }
-            }
-
-            document.querySelectorAll('tr').forEach(function (row) {
-                // Remove only rows whose fund label is an exact retired name. Using
-                // substring matching would incorrectly remove the approved "- CLASS B" funds.
-                const rowFundLabels = Array.from(row.querySelectorAll('[title]'))
-                    .map(function (element) { return element.getAttribute('title'); })
-                    .filter(Boolean);
-                if (retiredFundNames.some(function (name) { return rowFundLabels.includes(name); })) row.remove();
-            });
-            document.querySelectorAll('[title]').forEach(function (element) {
-                const replacement = currentFundNames[element.getAttribute('title')];
-                if (replacement) {
-                    element.setAttribute('title', replacement);
-                    element.textContent = replacement;
-                }
-            });
-
-            const latestPrices = {
-                strategic: { price: '1.0337', date: '27/08/2026', change: '', state: 'text-success' },
-                global: { price: '1.0010', date: '27/08/2026', change: '', state: 'text-success' },
-                tech: { price: '1.0009', date: '27/08/2026', change: '', state: 'text-success' },
-                mmf: { price: '1.0032', date: '27/08/2026', change: '', state: 'text-success' }
-            };
-            Object.entries(latestPrices).forEach(function ([key, latest]) {
-                const cell = document.getElementById('perf-' + key);
-                if (!cell) return;
-                bindPriceTooltip(cell, key, latest.price, true);
-                const row = cell.closest('tr');
-                const dateCell = row?.querySelector('.pmo-table-date');
-                if (dateCell) dateCell.textContent = latest.date;
-            });
-
-            performanceTabs.forEach(tab => {
-                tab.addEventListener('click', function () {
-                    // Update active styles on buttons
-                    performanceTabs.forEach(t => {
-                        t.classList.remove('active', 'text-dark', 'position-relative');
-                        t.classList.add('text-muted');
+            // Period controls demonstrate selection using the same fixed sample.
+            document.querySelectorAll('.performance-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.performance-tab').forEach(other => {
+                        const active = other === tab;
+                        other.classList.toggle('active', active);
+                        other.classList.toggle('text-dark', active);
+                        other.classList.toggle('text-muted', !active);
+                        other.setAttribute('aria-pressed', String(active));
                     });
-                    this.classList.add('active', 'text-dark', 'position-relative');
-                    this.classList.remove('text-muted');
-
-                    const period = this.getAttribute('data-period');
-                    const periodData = data[period];
-                    const colHeader = document.getElementById('perf-col-header');
-                    const isDaily = period === 'daily';
-
-                    // Swap column header
-                    if (colHeader) {
-                        colHeader.textContent = isDaily ? 'Price/Unit (MYR)' : 'Returns (%)';
-                    }
-
-                    if (periodData) {
-                        ['strategic', 'global', 'tech', 'mmf', 'pimmf', 'pecdf', 'pbcmf'].forEach(key => {
-                            const cell = document.getElementById('perf-' + key);
-                            if (!cell) return;
-                            cell.style.opacity = '0.2';
-                            cell.style.transition = 'opacity 0.15s ease-in-out';
-
-                            setTimeout(() => {
-                                const item = {
-                                    ...periodData[key],
-                                    price: latestPrices[key]?.price || periodData[key].price
-                                };
-                                const textClass = item.isPositive ? 'text-success' : 'text-danger';
-
-                                if (isDaily) {
-                                    bindPriceTooltip(cell, key, item.price, item.isPositive);
-                                } else {
-                                    cell.innerHTML = `
-                                        <div class="${textClass} fw-bold fs-8 d-flex align-items-center justify-content-end">
-                                            ${item.returnText}
-                                        </div>
-                                    `;
-                                }
-                                cell.style.opacity = '1';
-                            }, 150);
-                        });
-                    }
                 });
             });
 

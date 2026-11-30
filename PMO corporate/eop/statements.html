@@ -8,59 +8,20 @@
     <link href="../css/bootstrap.min.css" rel="stylesheet">
     <link href="../css/montserrat.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/iconoir.css">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
-    <link rel="stylesheet" href="../css/eop-dashboard.css">
-    <style>
-        .eop-stmt-cursor-pointer {
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
 
-        .eop-stmt-cursor-pointer:hover {
-            background-color: #f1f5f9 !important;
-        }
-
-        .eop-stmt-table-link {
-            color: #0d6efd;
-            text-decoration: underline;
-            font-weight: 700;
-            transition: color 0.15s ease;
-        }
-
-        .eop-stmt-table-link:hover {
-            color: #0a58ca;
-        }
-
-        .statement-row-downloadable tbody tr:not(.no-filter-data-row) {
-            cursor: pointer;
-        }
-
-        .statement-row-downloadable tbody tr:not(.no-filter-data-row):focus-visible {
-            outline: 2px solid #0E0D3B;
-            outline-offset: -2px;
-        }
-
-        .statement-download-date {
-            color: #0E0D3B !important;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            font-weight: 700;
-        }
-
-        .statement-row-downloadable tbody tr:hover .statement-download-date {
-            color: #001f52 !important;
-        }
-    </style>
-    <link rel="stylesheet" href="../css/table-system.css">
 </head>
 
-<body class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="eop" data-pmo-base="..">
+<body data-pmo-page="eop/statements" class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true"
+    data-pmo-portal="eop" data-pmo-base="..">
 
     <div class="top-landing-wrapper position-relative">
         <div class="pmo-shell-topnav-bleed w-100">
@@ -78,7 +39,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0"
                                         href="../unit-trust/dashboard.html" id="eopBrandLink">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -106,18 +67,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -152,7 +113,7 @@
             </div>
         </div>
 
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto" id="eopMainTabs">
@@ -186,16 +147,16 @@
                     <div
                         class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 pb-3 mb-4 border-bottom">
                         <div class="d-flex align-items-center gap-4 flex-wrap" id="eopStmtViewTabs">
-                            <a href="#" class="view-tab active d-flex align-items-center gap-2"
+                            <!--<a href="#" class="view-tab active d-flex align-items-center gap-2"
                                 data-panel="eopStmtPanelPrs" id="eopStmtTabPrs" role="button" aria-current="page">
                                 Contribution Statements
                             </a>
                             <a href="#" class="view-tab d-flex align-items-center gap-2" data-panel="eopStmtPanelAnnual"
                                 id="eopStmtTabAnnual">
                                 Annual Statement
-                            </a>
-                            <a href="#" class="view-tab d-flex align-items-center gap-2" data-panel="eopStmtPanelEinv"
-                                id="eopStmtTabEinv" role="button">
+                            </a>-->
+                            <a href="#" class="view-tab d-flex align-items-center gap-2 active"
+                                data-panel="eopStmtPanelEinv" id="eopStmtTabEinv" role="button">
                                 e-Invoice
                             </a>
 
@@ -208,9 +169,7 @@
                         <div class="d-none" aria-hidden="true">
                             <span class="fs-8 fw-semibold text-muted text-nowrap"><i
                                     class="iconoir-filter-list me-1"></i>Filter:</span>
-                            <select
-                                class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                style="width: 130px; height: 36px;" id="eopStmtFilterMonth">
+                            <select class="form-select form-select-sm pmo-filter-control-wide" id="eopStmtFilterMonth">
                                 <option value="all" selected>All Months</option>
                                 <option value="Jan">January</option>
                                 <option value="Feb">February</option>
@@ -225,9 +184,8 @@
                                 <option value="Nov">November</option>
                                 <option value="Dec">December</option>
                             </select>
-                            <select
-                                class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                style="width: 110px; height: 36px;" id="eopStmtFilterYear">
+                            <select class="form-select form-select-sm pmo-filter-control-compact"
+                                id="eopStmtFilterYear">
                                 <option value="all" selected>All Years</option>
                                 <option value="2026">2026</option>
                                 <option value="2025">2025</option>
@@ -241,7 +199,7 @@
                     <div class="tab-content pt-2">
 
                         <!-- PRS contribution statements -->
-                        <div id="eopStmtPanelPrs" class="eop-stmt-panel">
+                        <!-- <div id="eopStmtPanelPrs" class="eop-stmt-panel">
                             <div class="pmo-statement-section">
                                 <div class="accordion-header-custom" data-bs-toggle="collapse"
                                     data-bs-target="#eopStmtCollapsePrsTxn" aria-expanded="true"
@@ -310,10 +268,10 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div>-- >
 
                         <!-- Annual / interim -->
-                        <div id="eopStmtPanelAnnual" class="eop-stmt-panel d-none">
+                        <!-- <div id="eopStmtPanelAnnual" class="eop-stmt-panel d-none">
                             <div class="pmo-statement-section">
                                 <div
                                     class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-3 pb-2 border-bottom">
@@ -324,8 +282,8 @@
                                         <span class="fs-8 fw-semibold text-muted text-nowrap"><i
                                                 class="iconoir-filter-list me-1"></i>Filter:</span>
                                         <select
-                                            class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                            style="width: 130px; height: 36px;" id="eopStmtFilterMonthEinv">
+                                            class="form-select form-select-sm pmo-filter-control-wide"
+                                             id="eopStmtFilterYearAnnual">
                                             <option value="all" selected>All Years</option>
                                             <option value="Jan">2026</option>
                                             <option value="Feb">2025</option>
@@ -383,18 +341,9 @@
                             </div>
                         </div>
 
-                        <!-- PRS fund notices -->
-                        <div id="eopStmtPanelFund" class="eop-stmt-panel d-none">
-                            <div class="pmo-statement-empty">
-                                <i class="iconoir-page-search fs-1 text-muted mb-3 d-block" aria-hidden="true"></i>
-                                <p class="text-muted mb-0 fw-medium fs-8" id="eopStmtFundEmpty">No new PRS fund
-                                    prospectus
-                                    or employer notice packs for your default fund list.</p>
-                            </div>
-                        </div>
-
+                       
                         <!-- e-Invoice -->
-                        <div id="eopStmtPanelEinv" class="eop-stmt-panel d-none">
+                        <div id="eopStmtPanelEinv" class="eop-stmt-panel">
                             <div class="pmo-statement-section">
                                 <div
                                     class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-3 pb-2 border-bottom">
@@ -404,9 +353,8 @@
                                     <div class="d-flex align-items-center gap-2 me-md-2 mb-2">
                                         <span class="fs-8 fw-semibold text-muted text-nowrap"><i
                                                 class="iconoir-filter-list me-1"></i>Filter:</span>
-                                        <select
-                                            class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                            style="width: 130px; height: 36px;" id="eopStmtFilterMonthEinv">
+                                        <select class="form-select form-select-sm pmo-filter-control-wide"
+                                            id="eopStmtFilterMonthEinv">
                                             <option value="all" selected>All Months</option>
                                             <option value="Jan">January</option>
                                             <option value="Feb">February</option>
@@ -421,9 +369,8 @@
                                             <option value="Nov">November</option>
                                             <option value="Dec">December</option>
                                         </select>
-                                        <select
-                                            class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                            style="width: 110px; height: 36px;" id="eopStmtFilterYearEinv">
+                                        <select class="form-select form-select-sm pmo-filter-control-compact"
+                                            id="eopStmtFilterYearEinv">
                                             <option value="all" selected>All Years</option>
                                             <option value="2026">2026</option>
                                             <option value="2025">2025</option>
@@ -450,15 +397,17 @@
                                                 <td class="ps-4 py-1"><span class="d-block">TR2600004083678</span></td>
                                                 <td class="py-3 pmo-table-meta pmo-table-date">12 Apr 2026</td>
                                                 <td class="py-3">e-Invoice</td>
-                                                <td class="pe-4 py-3"><a href="#" class="pmo-table-link"
-                                                        id="eopEinvPdf1"><i class="iconoir-download"></i> PDF</a></td>
+                                                <td class="pe-4 py-3"><a class="pmo-table-link" id="eopEinvPdf1"
+                                                        role="link" tabindex="0" data-inert-file-action><i
+                                                            class="iconoir-download"></i> PDF</a></td>
                                             </tr>
                                             <tr data-month="Apr" data-year="2026">
                                                 <td class="ps-4 py-1"><span class="d-block">TR2600004083679</span></td>
                                                 <td class="py-3 pmo-table-meta pmo-table-date">05 Apr 2026</td>
                                                 <td class="py-3">Self-billed e-Invoice</td>
-                                                <td class="pe-4 py-3"><a href="#" class="pmo-table-link"
-                                                        id="eopEinvPdf2"><i class="iconoir-download"></i> PDF</a></td>
+                                                <td class="pe-4 py-3"><a class="pmo-table-link" id="eopEinvPdf2"
+                                                        role="link" tabindex="0" data-inert-file-action><i
+                                                            class="iconoir-download"></i> PDF</a></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -477,9 +426,8 @@
                                     <div class="d-flex align-items-center gap-2 me-md-2 mb-2">
                                         <span class="fs-8 fw-semibold text-muted text-nowrap"><i
                                                 class="iconoir-filter-list me-1"></i>Filter:</span>
-                                        <select
-                                            class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                            style="width: 130px; height: 36px;" id="eopStmtFilterMonthInv">
+                                        <select class="form-select form-select-sm pmo-filter-control-wide"
+                                            id="eopStmtFilterMonthInv">
                                             <option value="all" selected>All Months</option>
                                             <option value="Jan">January</option>
                                             <option value="Feb">February</option>
@@ -494,9 +442,8 @@
                                             <option value="Nov">November</option>
                                             <option value="Dec">December</option>
                                         </select>
-                                        <select
-                                            class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                            style="width: 110px; height: 36px;" id="eopStmtFilterYearInv">
+                                        <select class="form-select form-select-sm pmo-filter-control-compact"
+                                            id="eopStmtFilterYearInv">
                                             <option value="all" selected>All Years</option>
                                             <option value="2026">2026</option>
                                             <option value="2025">2025</option>
@@ -525,8 +472,8 @@
                                                 <td class="py-3 pmo-table-meta pmo-table-date">11 Apr 2026</td>
                                                 <td class="py-3">Invoice</td>
                                                 <td class="pe-4 py-3">
-                                                    <a href="#" class="pmo-table-link" id="eopInvPdf1"><i
-                                                            class="iconoir-download"></i> PDF</a>
+                                                    <a class="pmo-table-link" id="eopInvPdf1" role="link" tabindex="0"
+                                                        data-inert-file-action><i class="iconoir-download"></i> PDF</a>
                                                 </td>
                                             </tr>
                                             <tr data-month="Apr" data-year="2026">
@@ -534,8 +481,8 @@
                                                 <td class="py-3 pmo-table-meta pmo-table-date">01 Apr 2026</td>
                                                 <td class="py-3">Credit Note</td>
                                                 <td class="pe-4 py-3">
-                                                    <a href="#" class="pmo-table-link" id="eopInvPdf2"><i
-                                                            class="iconoir-download"></i> PDF</a>
+                                                    <a class="pmo-table-link" id="eopInvPdf2" role="link" tabindex="0"
+                                                        data-inert-file-action><i class="iconoir-download"></i> PDF</a>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -552,15 +499,21 @@
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -574,7 +527,7 @@
             aria-labelledby="eopSidebarUserName">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -582,17 +535,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="eopSidebarUserName"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="eopSidebarUserName">Ahmad
+                        Razak bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -705,8 +658,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -749,9 +702,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -818,8 +771,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -838,8 +791,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"
@@ -1004,7 +957,7 @@
             setupLocalFilters('eopStmtFilterMonthEinv', 'eopStmtFilterYearEinv', 'eopStmtPanelEinv');
             setupLocalFilters('eopStmtFilterMonthInv', 'eopStmtFilterYearInv', 'eopStmtPanelInv');
 
-            function enableStatementRowDownloads() {
+            function styleStatementRows() {
                 document.querySelectorAll('.tab-content table').forEach(function (table) {
                     Array.from(table.querySelectorAll('thead th')).forEach(function (header, index) {
                         if (/download|\(pdf\)/i.test(header.textContent)) {
@@ -1020,25 +973,13 @@
                         row.setAttribute('role', 'link');
                         row.setAttribute('aria-label', 'Download statement PDF');
                         row.querySelector('td:first-child')?.classList.add('pmo-table-link');
-                        function downloadStatement(event) {
-                            if (event) event.preventDefault();
-                            var title = Array.from(row.querySelectorAll('td')).slice(0, 3).map(function (cell) { return cell.textContent.trim(); }).filter(Boolean).join(' — ');
-                            var blob = new Blob(['Public Mutual statement\n\n' + title + '\n'], { type: 'application/pdf' });
-                            var link = document.createElement('a');
-                            link.href = URL.createObjectURL(blob);
-                            link.download = (title || 'public-mutual-statement').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() + '.pdf';
-                            link.click();
-                            URL.revokeObjectURL(link.href);
-                        }
                         Array.from(row.querySelectorAll('td')).forEach(function (cell) {
                             if (/\b\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{4}\b/.test(cell.textContent)) cell.classList.add('statement-download-date');
                         });
-                        row.addEventListener('click', downloadStatement);
-                        row.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ' ') downloadStatement(event); });
                     });
                 });
             }
-            enableStatementRowDownloads();
+            styleStatementRows();
 
             document.querySelectorAll('#eopStmtCollapsePrsTxn, #eopStmtCollapseMonthly').forEach(function (collapseEl) {
                 var headerButton = document.querySelector('[data-bs-target="#' + collapseEl.id + '"]');

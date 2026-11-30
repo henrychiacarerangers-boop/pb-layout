@@ -9,7 +9,7 @@ The PMO and PMO Corporate portal experiences, including their dashboard, account
 _Avoid_: Whole-site redesign, all Public Mutual products
 
 **Deferred shells**:
-UTC, Corporate Website, and PMO Plus. They are not part of the first migration, although they may later consume shared foundation tokens.
+UTC, PMO Plus, and Corporate Website adopted the same CSS layer structure on 2026-11-02 at the user's request, with independent local design.css and core.css files. The original first-wave journey and accessibility acceptance scope stays focused on PMO and PMO Corporate.
 _Avoid_: Phase-one targets, portal variants
 
 **Shared core**:
@@ -29,7 +29,7 @@ The six shared components that establish the first migration foundation: applica
 _Avoid_: Page-specific feature, complete page redesign
 
 **Component source of truth**:
-The shared `design-tokens.css` and `pmo-core.css` files that define the first-wave components for both PMO and PMO Corporate. Shell stylesheets may contain only layout and approved product modifiers.
+Each website independently owns its `css/design.css` and `css/core.css`. PMO Corporate, PMO, UTC, PMO Plus, and Corporate Website load their own vendors, design, before-login or after-login layout, then core. Do not reference another website's CSS directory. Initial design/core content follows PMO Corporate; later edits affect only the owning website and do not synchronize automatically. This explicit user requirement supersedes cross-folder CSS sharing in ADR 0001. Root-level token/core files remain compatibility sources for older previews. See `docs/agents/portal-css-audit.md`.
 _Avoid_: Shell-level component fork, inline component override
 
 **Reference migration**:

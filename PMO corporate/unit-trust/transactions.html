@@ -12,66 +12,20 @@
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="../css/iconoir.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
 
-    <style>
-        /* CSS to hide non-printable elements and format printable content */
-        @media print {
-            body {
-                background: white !important;
-                color: black !important;
-            }
-
-            .top-landing-wrapper,
-            .custom-sidebar,
-            .offcanvas,
-            #pmoShellFooterMount,
-            #pmoShellSidebarMount,
-            .bottom-footer,
-            .navbar,
-            .dashboard-header,
-            aside,
-            .filter-sidebar-card,
-            .card.border-0.shadow-sm.rounded-4.bg-white.p-4.mb-4,
-            /* hides the tab card selectors */
-            .btn,
-            .print-hidden {
-                display: none !important;
-            }
-
-            main {
-                padding-top: 0 !important;
-                margin-top: 0 !important;
-                padding-bottom: 0 !important;
-            }
-
-            .col-lg-9 {
-                width: 100% !important;
-                flex: 0 0 100% !important;
-                max-width: 100% !important;
-            }
-
-            .card {
-                border: 1px solid #dee2e6 !important;
-                box-shadow: none !important;
-                margin-bottom: 20px !important;
-            }
-
-            .print-header {
-                display: flex !important;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="../css/table-system.css">
 </head>
 
-<body class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="ut" data-pmo-base="..">
+<body data-pmo-page="unit-trust/transactions" class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true"
+    data-pmo-portal="ut" data-pmo-base="..">
 
     <!-- Top Landing Section -->
     <div class="top-landing-wrapper position-relative">
@@ -93,7 +47,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0" href="dashboard.html"
                                         id="pmoShellBrandUt">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -121,18 +75,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -167,7 +121,7 @@
         </div>
 
         <!-- Header Section -->
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto">
                     <li class="nav-item">
@@ -177,7 +131,7 @@
                         <a class="nav-link" href="view_account.html">View Account</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="authorise.html">Authorise </a>
+                        <a class="nav-link" href="authorise.html">Authorise</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link active" href="transactions.html">Transactions</a>
@@ -201,8 +155,8 @@
 
                 <!-- LEFT SIDEBAR: Filters Column (col-lg-3) -->
                 <aside id="transactionFilterAside" class="col-lg-3 pmo-transaction-filter-sidebar d-none">
-                    <div class="card filter-sidebar-card border-0 shadow-sm rounded-4 bg-white p-4 sticky-top"
-                        style="top: 20px;">
+                    <div
+                        class="card filter-sidebar-card border-0 shadow-sm rounded-4 bg-white p-4 sticky-top pmo-top-20px">
                         <!-- Sidebar Header -->
                         <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">
                             <div>
@@ -210,18 +164,16 @@
                                 <div class="text-muted fs-9">Past Transactions only</div>
                             </div>
                             <button type="button" id="utTxnFilterCollapseBtn"
-                                class="btn btn-outline-secondary btn-sm rounded-2 d-flex align-items-center justify-content-center p-0"
-                                style="width: 32px; height: 32px; border-color: #dee2e6;" aria-label="Collapse filters"
-                                title="Collapse filters">
+                                class="btn btn-outline-secondary btn-sm rounded-2 d-flex align-items-center justify-content-center p-0 pmo-size-32px-by-32px"
+                                aria-label="Collapse filters" title="Collapse filters">
                                 <i class="iconoir-nav-arrow-left fs-5 text-dark" aria-hidden="true"></i>
                             </button>
                         </div>
 
                         <!-- Fund Account Selector -->
                         <div class="mb-4">
-                            <label class="form-label text-muted fs-8 fw-semibold mb-1">Fund Account</label>
-                            <select class="form-select rounded-3 fs-8 py-2 text-dark border-secondary border-opacity-25"
-                                style="font-weight: 500;">
+                            <label class="form-label mb-2">Fund Account</label>
+                            <select class="form-select text-dark fw-medium">
                                 <option selected>All Accounts</option>
                                 <option>094766567 - PB FIXED INCOME FUND</option>
                                 <option>094766508 - PUBLIC e-CASH DEPOSIT FUND - CLASS B</option>
@@ -232,14 +184,12 @@
 
                         <!-- Transaction Period -->
                         <div class="mb-4">
-                            <label class="form-label text-muted fs-8 fw-semibold mb-1">Transaction Period</label>
+                            <label class="form-label mb-2">Transaction Period</label>
                             <div class="input-group mb-2">
-                                <input type="date" class="form-control fs-8 py-2 border-secondary border-opacity-25"
-                                    value="2026-04-01">
+                                <input type="date" class="form-control" value="2026-04-01">
                             </div>
                             <div class="input-group">
-                                <input type="date" class="form-control fs-8 py-2 border-secondary border-opacity-25"
-                                    value="2026-05-07">
+                                <input type="date" class="form-control" value="2026-05-07">
                             </div>
                         </div>
 
@@ -333,8 +283,8 @@
                             class="print-header d-none align-items-center justify-content-between mb-4 pb-3 border-bottom">
                             <div class="d-flex align-items-center">
                                 <img src="../images/logo.png" alt="Public Mutual" height="35">
-                                <div class="ms-3 ps-3 border-start border-2 h-100 d-flex align-items-center"
-                                    style="border-color: #dee2e6 !important; height: 30px !important;">
+                                <div
+                                    class="ms-3 ps-3 border-start border-2 h-100 d-flex align-items-center pmo-border-dee2e6">
                                     <img src="../images/pmo-logo-corporate.png" alt="PMO Logo" height="25">
                                 </div>
                             </div>
@@ -356,10 +306,10 @@
                                         class="btn btn-outline-dark pmo-btn-toolbar">
                                         <i class="iconoir-filter"></i> Filters
                                     </button>
-                                    <button type="button" class="btn btn-outline-dark pmo-btn-toolbar"
-                                        onclick="window.print()">
+                                    <a class="btn btn-outline-dark pmo-btn-toolbar" role="link" tabindex="0"
+                                        data-inert-file-action>
                                         <i class="iconoir-printer"></i> Print
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                             <div class="border rounded-4 overflow-hidden mb-4">
@@ -371,11 +321,11 @@
                                                 <th class="py-3 text-start">Desc</th>
                                                 <th class="py-3 text-start">Account</th>
                                                 <th class="py-3 text-start">Fund</th>
-                                                <th class="py-3 text-end pmo-col-shaded">Paid/(Redeemed)<br>MYR</th>
+                                                <th class="py-3 text-end">Paid/(Redeemed)<br>MYR</th>
                                                 <th class="py-3 text-end">Invested/(Received)<br>MYR</th>
                                                 <th class="py-3 text-end">Total Balance Units</th>
                                                 <th class="py-3 text-end">Sales/Switch<br>Charge<br>MYR</th>
-                                                <th class="pe-4 py-3 text-end pmo-col-shaded">GST/SST Charges<br>MYR
+                                                <th class="pe-4 py-3 text-end">GST/SST Charges<br>MYR
                                                 </th>
                                             </tr>
                                         </thead>
@@ -389,12 +339,12 @@
                                                                 class="iconoir-info-circle"></i></span></div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary"><a
-                                                        href="view_account_detail.html?account=136252514"
+                                                        href="view_account_detail.html"
                                                         class="pmo-fund-code">136252514</a></td>
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="pmo-fund-name">PB CASH PLUS FUND</div>
                                                 </td>
-                                                <td class="py-3 text-end pmo-col-shaded">1,449.28</td>
+                                                <td class="py-3 text-end">1,449.28</td>
                                                 <td class="py-3 text-end fw-semibold text-success">1,000.00</td>
                                                 <td class="py-3 text-end">
                                                     <div class="d-inline-flex align-items-center gap-1">
@@ -411,7 +361,7 @@
                                                                 class="iconoir-info-circle"></i></span>
                                                     </div>
                                                 </td>
-                                                <td class="pe-4 py-3 text-end pmo-col-shaded">0.00</td>
+                                                <td class="pe-4 py-3 text-end">0.00</td>
                                             </tr>
                                             <tr>
                                                 <td class="ps-4 py-3 text-start pmo-table-date">02/05/2026</td>
@@ -422,12 +372,12 @@
                                                                 class="iconoir-info-circle"></i></span></div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary"><a
-                                                        href="view_account_detail.html?account=094766567"
+                                                        href="view_account_detail.html"
                                                         class="pmo-fund-code">094766567</a></td>
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="pmo-fund-name">PB FIXED INCOME FUND</div>
                                                 </td>
-                                                <td class="py-3 text-end pmo-col-shaded">5,000.00</td>
+                                                <td class="py-3 text-end">5,000.00</td>
                                                 <td class="py-3 text-end fw-semibold text-success">5,000.00</td>
                                                 <td class="py-3 text-end">
                                                     <div class="d-inline-flex align-items-center gap-1">
@@ -444,7 +394,7 @@
                                                                 class="iconoir-info-circle"></i></span>
                                                     </div>
                                                 </td>
-                                                <td class="pe-4 py-3 text-end pmo-col-shaded">0.00</td>
+                                                <td class="pe-4 py-3 text-end">0.00</td>
                                             </tr>
                                             <tr>
                                                 <td class="ps-4 py-3 text-start pmo-table-date">28/04/2026</td>
@@ -456,13 +406,13 @@
                                                                 class="iconoir-info-circle"></i></span></div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary"><a
-                                                        href="view_account_detail.html?account=094766508"
+                                                        href="view_account_detail.html"
                                                         class="pmo-fund-code">094766508</a></td>
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="pmo-fund-name">PUBLIC e-CASH DEPOSIT FUND - CLASS B
                                                     </div>
                                                 </td>
-                                                <td class="py-3 text-end pmo-col-shaded">1,200.00</td>
+                                                <td class="py-3 text-end">1,200.00</td>
                                                 <td class="py-3 text-end fw-semibold text-success">912.78</td>
                                                 <td class="py-3 text-end">
                                                     <div class="d-inline-flex align-items-center gap-1">
@@ -479,7 +429,7 @@
                                                                 class="iconoir-info-circle"></i></span>
                                                     </div>
                                                 </td>
-                                                <td class="pe-4 py-3 text-end pmo-col-shaded">1.13</td>
+                                                <td class="pe-4 py-3 text-end">1.13</td>
                                             </tr>
                                             <tr>
                                                 <td class="ps-4 py-3 text-start pmo-table-date">15/04/2026</td>
@@ -490,12 +440,12 @@
                                                                 class="iconoir-info-circle"></i></span></div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary"><a
-                                                        href="view_account_detail.html?account=148822319"
+                                                        href="view_account_detail.html"
                                                         class="pmo-fund-code">148822319</a></td>
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="pmo-fund-name">PB CASH MANAGEMENT FUND - CLASS B</div>
                                                 </td>
-                                                <td class="py-3 text-end pmo-col-shaded">20,000.00</td>
+                                                <td class="py-3 text-end">20,000.00</td>
                                                 <td class="py-3 text-end fw-semibold text-success">20,000.00</td>
                                                 <td class="py-3 text-end">
                                                     <div class="d-inline-flex align-items-center gap-1">
@@ -512,23 +462,23 @@
                                                                 class="iconoir-info-circle"></i></span>
                                                     </div>
                                                 </td>
-                                                <td class="pe-4 py-3 text-end pmo-col-shaded">0.00</td>
+                                                <td class="pe-4 py-3 text-end">0.00</td>
                                             </tr>
                                             <tr>
                                                 <td class="ps-4 py-3 text-start pmo-table-date">07/05/2026</td>
                                                 <td class="py-3 text-start pmo-table-meta">
                                                     <div class="d-inline-flex align-items-center gap-1"><span
-                                                            class="fw-semibold">II</span><span class="bubble-info"
+                                                            class="fw-semibold">AI</span><span class="bubble-info"
                                                             data-bs-toggle="tooltip" title="Initial Investment"><i
                                                                 class="iconoir-info-circle"></i></span></div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary"><a
-                                                        href="view_account_detail.html?account=094766567"
+                                                        href="view_account_detail.html"
                                                         class="pmo-fund-code">094766567</a></td>
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="pmo-fund-name">PB FIXED INCOME FUND</div>
                                                 </td>
-                                                <td class="py-3 text-end pmo-col-shaded">12,500.00</td>
+                                                <td class="py-3 text-end">12,500.00</td>
                                                 <td class="py-3 text-end fw-semibold text-success">12,500.00</td>
                                                 <td class="py-3 text-end">
                                                     <div class="d-inline-flex align-items-center gap-1">
@@ -545,7 +495,7 @@
                                                                 class="iconoir-info-circle"></i></span>
                                                     </div>
                                                 </td>
-                                                <td class="pe-4 py-3 text-end pmo-col-shaded">0.00</td>
+                                                <td class="pe-4 py-3 text-end">0.00</td>
                                             </tr>
                                             <tr>
                                                 <td class="ps-4 py-3 text-start pmo-table-date">04/05/2026</td>
@@ -557,13 +507,13 @@
                                                                 class="iconoir-info-circle"></i></span></div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary"><a
-                                                        href="view_account_detail.html?account=094766508"
+                                                        href="view_account_detail.html"
                                                         class="pmo-fund-code">094766508</a></td>
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="pmo-fund-name">PUBLIC e-CASH DEPOSIT FUND - CLASS B
                                                     </div>
                                                 </td>
-                                                <td class="py-3 text-end pmo-col-shaded">(8,250.00)</td>
+                                                <td class="py-3 text-end">(8,250.00)</td>
                                                 <td class="py-3 text-end fw-semibold text-danger">(8,250.00)</td>
                                                 <td class="py-3 text-end">
                                                     <div class="d-inline-flex align-items-center gap-1">
@@ -580,7 +530,7 @@
                                                                 class="iconoir-info-circle"></i></span>
                                                     </div>
                                                 </td>
-                                                <td class="pe-4 py-3 text-end pmo-col-shaded">0.00</td>
+                                                <td class="pe-4 py-3 text-end">0.00</td>
                                             </tr>
                                             <tr>
                                                 <td class="ps-4 py-3 text-start pmo-table-date">30/04/2026</td>
@@ -591,12 +541,12 @@
                                                                 class="iconoir-info-circle"></i></span></div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary"><a
-                                                        href="view_account_detail.html?account=148822319"
+                                                        href="view_account_detail.html"
                                                         class="pmo-fund-code">148822319</a></td>
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="pmo-fund-name">PB CASH MANAGEMENT FUND - CLASS B</div>
                                                 </td>
-                                                <td class="py-3 text-end pmo-col-shaded">35,000.00</td>
+                                                <td class="py-3 text-end">35,000.00</td>
                                                 <td class="py-3 text-end fw-semibold text-success">35,000.00</td>
                                                 <td class="py-3 text-end">
                                                     <div class="d-inline-flex align-items-center gap-1">
@@ -613,7 +563,7 @@
                                                                 class="iconoir-info-circle"></i></span>
                                                     </div>
                                                 </td>
-                                                <td class="pe-4 py-3 text-end pmo-col-shaded">0.00</td>
+                                                <td class="pe-4 py-3 text-end">0.00</td>
                                             </tr>
                                             <tr>
                                                 <td class="ps-4 py-3 text-start pmo-table-date">22/04/2026</td>
@@ -625,12 +575,12 @@
                                                                 class="iconoir-info-circle"></i></span></div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary"><a
-                                                        href="view_account_detail.html?account=094766567"
+                                                        href="view_account_detail.html"
                                                         class="pmo-fund-code">094766567</a></td>
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="pmo-fund-name">PB FIXED INCOME FUND</div>
                                                 </td>
-                                                <td class="py-3 text-end pmo-col-shaded">(6,750.00)</td>
+                                                <td class="py-3 text-end">(6,750.00)</td>
                                                 <td class="py-3 text-end fw-semibold text-danger">(6,750.00)</td>
                                                 <td class="py-3 text-end">
                                                     <div class="d-inline-flex align-items-center gap-1">
@@ -647,11 +597,16 @@
                                                                 class="iconoir-info-circle"></i></span>
                                                     </div>
                                                 </td>
-                                                <td class="pe-4 py-3 text-end pmo-col-shaded">0.00</td>
+                                                <td class="pe-4 py-3 text-end">0.00</td>
                                             </tr>
                                         </tbody>
                                     </table>
                                 </div>
+                            </div>
+                            <div class="text-muted fs-9 ps-1 mt-2">
+                                *Transactions reflected are those processed within the selected period.<br>
+                                *Investments or requests made but not processed within the selected period will not be
+                                reflected.
                             </div>
                         </div>
 
@@ -661,9 +616,10 @@
                             <div class="d-flex justify-content-between align-items-center mb-3 print-hidden">
                                 <h5 class="fw-bold mb-0 text-dark fs-6 ps-2">Online Activities</h5>
                                 <div class="d-flex gap-2">
-                                    <button class="btn btn-outline-dark pmo-btn-toolbar" onclick="window.print()">
+                                    <a class="btn btn-outline-dark pmo-btn-toolbar" role="link" tabindex="0"
+                                        data-inert-file-action>
                                         <i class="iconoir-printer"></i> Print
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                             <div class="border rounded-4 overflow-hidden mb-4">
@@ -675,7 +631,7 @@
                                                         class="text-muted fw-normal fs-9">Reference ID</span></th>
                                                 <th class="py-3 text-start">Transaction Detail<br><span
                                                         class="text-muted fw-normal fs-9">Account</span></th>
-                                                <th class="py-3 text-end pmo-col-shaded">Amount (MYR)</th>
+                                                <th class="py-3 text-end">Amount (MYR)</th>
                                                 <th class="py-3 text-end">Units Transacted</th>
                                                 <th class="py-3 text-start">User Name</th>
                                                 <th class="pe-4 py-3 text-center pmo-status-column">Status</th>
@@ -691,13 +647,13 @@
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="fw-semibold text-dark">Top-Up Request</div>
                                                     <div class="fs-8 mt-1">
-                                                        <a href="view_account_detail.html?account=094766567"
+                                                        <a href="view_account_detail.html"
                                                             class="pmo-fund-code">094766567</a>
                                                         <span class="text-muted mx-1">-</span>
                                                         <span class="text-dark fw-semibold">PB FIXED INCOME FUND</span>
                                                     </div>
                                                 </td>
-                                                <td class="py-3 text-end fw-semibold text-dark pmo-col-shaded">50,000.00
+                                                <td class="py-3 text-end fw-semibold text-dark">50,000.00
                                                 </td>
                                                 <td class="py-3 text-end fw-semibold text-dark">47,587.32</td>
                                                 <td class="py-3 text-start pmo-table-meta">Ahmad Razak</td>
@@ -716,14 +672,14 @@
                                                     <div class="fw-semibold text-dark">Authorise Redemption Request
                                                     </div>
                                                     <div class="fs-8 mt-1">
-                                                        <a href="view_account_detail.html?account=148822319"
+                                                        <a href="view_account_detail.html"
                                                             class="pmo-fund-code">148822319</a>
                                                         <span class="text-muted mx-1">-</span>
                                                         <span class="text-dark fw-semibold">PB CASH MANAGEMENT FUND -
                                                             CLASS B</span>
                                                     </div>
                                                 </td>
-                                                <td class="py-3 text-end fw-semibold text-dark pmo-col-shaded">
+                                                <td class="py-3 text-end fw-semibold text-dark">
                                                     15,000.00</td>
                                                 <td class="py-3 text-end fw-semibold text-dark">15,006.00</td>
                                                 <td class="py-3 text-start pmo-table-meta">Sarah Lee</td>
@@ -740,14 +696,14 @@
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="fw-semibold text-dark">Reject Redemption Request</div>
                                                     <div class="fs-8 mt-1">
-                                                        <a href="view_account_detail.html?account=094766508"
+                                                        <a href="view_account_detail.html"
                                                             class="pmo-fund-code">094766508</a>
                                                         <span class="text-muted mx-1">-</span>
                                                         <span class="text-dark fw-semibold">PUBLIC e-CASH DEPOSIT FUND -
                                                             CLASS B</span>
                                                     </div>
                                                 </td>
-                                                <td class="py-3 text-end fw-semibold text-dark pmo-col-shaded">
+                                                <td class="py-3 text-end fw-semibold text-dark">
                                                     20,000.00</td>
                                                 <td class="py-3 text-end fw-semibold text-dark">19,944.16</td>
                                                 <td class="py-3 text-start pmo-table-meta">Sarah Lee</td>
@@ -764,13 +720,13 @@
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="fw-semibold text-dark">Authorise Top-Up Request</div>
                                                     <div class="fs-8 mt-1">
-                                                        <a href="view_account_detail.html?account=094766567"
+                                                        <a href="view_account_detail.html"
                                                             class="pmo-fund-code">094766567</a>
                                                         <span class="text-muted mx-1">-</span>
                                                         <span class="text-dark fw-semibold">PB FIXED INCOME FUND</span>
                                                     </div>
                                                 </td>
-                                                <td class="py-3 text-end fw-semibold text-dark pmo-col-shaded">25,000.00
+                                                <td class="py-3 text-end fw-semibold text-dark">25,000.00
                                                 </td>
                                                 <td class="py-3 text-end fw-semibold text-dark">23,793.66</td>
                                                 <td class="py-3 text-start pmo-table-meta">Sarah Lee</td>
@@ -787,14 +743,14 @@
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="fw-semibold text-dark">Redemption Request</div>
                                                     <div class="fs-8 mt-1">
-                                                        <a href="view_account_detail.html?account=094766508"
+                                                        <a href="view_account_detail.html"
                                                             class="pmo-fund-code">094766508</a>
                                                         <span class="text-muted mx-1">-</span>
                                                         <span class="text-dark fw-semibold">PUBLIC e-CASH DEPOSIT FUND -
                                                             CLASS B</span>
                                                     </div>
                                                 </td>
-                                                <td class="py-3 text-end fw-semibold text-dark pmo-col-shaded">
+                                                <td class="py-3 text-end fw-semibold text-dark">
                                                     8,250.00</td>
                                                 <td class="py-3 text-end fw-semibold text-dark">8,226.96</td>
                                                 <td class="py-3 text-start pmo-table-meta">Ahmad Razak</td>
@@ -812,14 +768,14 @@
                                                 <td class="py-3 text-start pmo-table-primary">
                                                     <div class="fw-semibold text-dark">Top-Up Request</div>
                                                     <div class="fs-8 mt-1">
-                                                        <a href="view_account_detail.html?account=148822319"
+                                                        <a href="view_account_detail.html"
                                                             class="pmo-fund-code">148822319</a>
                                                         <span class="text-muted mx-1">-</span>
                                                         <span class="text-dark fw-semibold">PB CASH MANAGEMENT FUND -
                                                             CLASS B</span>
                                                     </div>
                                                 </td>
-                                                <td class="py-3 text-end fw-semibold text-dark pmo-col-shaded">35,000.00
+                                                <td class="py-3 text-end fw-semibold text-dark">35,000.00
                                                 </td>
                                                 <td class="py-3 text-end fw-semibold text-dark">35,014.01</td>
                                                 <td class="py-3 text-start pmo-table-meta">Ahmad Razak</td>
@@ -832,13 +788,15 @@
                                     </table>
                                 </div>
                             </div>
+                            <div class="text-muted fs-9 ps-1 mt-2">
+                                * Note: Only transactions for last 30 days will be reflected.
+                            </div>
                         </div>
 
                         <!-- ===== PANEL: Pending Requests ===== -->
                         <div id="panel-pending" class="txn-panel d-none">
                             <!-- Alert Banner -->
-                            <div class="d-flex align-items-start gap-3 p-3 rounded-3 mb-4 border"
-                                style="background:#fffbeb;border-color:#fcd34d !important;">
+                            <div class="d-flex align-items-start gap-3 p-3 rounded-3 mb-4 border pmo-background-fffbeb">
                                 <i class="iconoir-warning-circle text-warning fs-5 flex-shrink-0 mt-1"></i>
                                 <div>
                                     <div class="fw-bold text-dark fs-8 mb-1">Action Required — Pending Requests</div>
@@ -851,9 +809,10 @@
                             <div class="d-flex justify-content-between align-items-center mb-3 print-hidden">
                                 <h5 class="fw-bold mb-0 text-dark fs-6 ps-2">Pending Requests Details</h5>
                                 <div class="d-flex gap-2">
-                                    <button class="btn btn-outline-dark pmo-btn-toolbar" onclick="window.print()">
+                                    <a class="btn btn-outline-dark pmo-btn-toolbar" role="link" tabindex="0"
+                                        data-inert-file-action>
                                         <i class="iconoir-printer"></i> Print
-                                    </button>
+                                    </a>
                                 </div>
                             </div>
                             <div class="border rounded-4 overflow-hidden mb-4">
@@ -864,7 +823,7 @@
                                                 <th class="ps-4 py-3 text-start">Request Date/Time<br><span
                                                         class="text-muted fw-normal fs-9">Desc. Ref.</span></th>
                                                 <th class="py-3 text-start">Account / Fund</th>
-                                                <th class="py-3 text-end pmo-col-shaded">Amount Transacted (MYR)</th>
+                                                <th class="py-3 text-end">Amount Transacted (MYR)</th>
                                                 <th class="py-3 text-end">Units Transacted</th>
                                                 <th class="pe-4 py-3 text-center pmo-status-column">Status</th>
                                             </tr>
@@ -873,14 +832,14 @@
                                             <tr>
                                                 <td class="ps-4 py-3 text-start pmo-table-date">
                                                     <div class="fw-semibold text-dark">15 Apr 2026</div>
-                                                    <div class="text-muted fs-8">II</div>
+                                                    <div class="text-muted fs-8">AI</div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary">
-                                                    <a href="view_account_detail.html?account=094766567"
+                                                    <a href="view_account_detail.html"
                                                         class="pmo-fund-code">094766567</a>
                                                     <div class="pmo-fund-name">PB FIXED INCOME FUND</div>
                                                 </td>
-                                                <td class="py-3 text-end fw-semibold text-dark pmo-col-shaded">
+                                                <td class="py-3 text-end fw-semibold text-dark">
                                                     100,000.00</td>
                                                 <td class="py-3 text-end fw-semibold text-dark">95,174.65</td>
                                                 <td class="pe-4 py-3 text-center">
@@ -890,15 +849,15 @@
                                             <tr>
                                                 <td class="ps-4 py-3 text-start pmo-table-date">
                                                     <div class="fw-semibold text-dark">10 Apr 2026</div>
-                                                    <div class="text-muted fs-8">II</div>
+                                                    <div class="text-muted fs-8">RP</div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary">
-                                                    <a href="view_account_detail.html?account=094766508"
+                                                    <a href="view_account_detail.html"
                                                         class="pmo-fund-code">094766508</a>
                                                     <div class="pmo-fund-name">PUBLIC e-CASH DEPOSIT FUND - CLASS B
                                                     </div>
                                                 </td>
-                                                <td class="py-3 text-end fw-semibold text-dark pmo-col-shaded">50,000.00
+                                                <td class="py-3 text-end fw-semibold text-dark">50,000.00
                                                 </td>
                                                 <td class="py-3 text-end fw-semibold text-dark">49,860.39</td>
                                                 <td class="pe-4 py-3 text-center">
@@ -909,14 +868,14 @@
                                             <tr>
                                                 <td class="ps-4 py-3 text-start pmo-table-date">
                                                     <div class="fw-semibold text-dark">08 Apr 2026</div>
-                                                    <div class="text-muted fs-8">II</div>
+                                                    <div class="text-muted fs-8">AI</div>
                                                 </td>
                                                 <td class="py-3 text-start pmo-table-primary">
-                                                    <a href="view_account_detail.html?account=148822319"
+                                                    <a href="view_account_detail.html"
                                                         class="pmo-fund-code">148822319</a>
                                                     <div class="pmo-fund-name">PB CASH MANAGEMENT FUND - CLASS B</div>
                                                 </td>
-                                                <td class="py-3 text-end fw-semibold text-dark pmo-col-shaded">20,000.00
+                                                <td class="py-3 text-end fw-semibold text-dark">20,000.00
                                                 </td>
                                                 <td class="py-3 text-end fw-semibold text-dark">20,008.00</td>
                                                 <td class="pe-4 py-3 text-center">
@@ -927,6 +886,9 @@
                                         </tbody>
                                     </table>
                                 </div>
+                            </div>
+                            <div class="text-muted fs-9 ps-1 mt-2">
+                                *Investments or transaction requests made but not processed will be reflected.
                             </div>
                         </div>
 
@@ -941,7 +903,7 @@
                                     <div class="row g-3">
                                         <div class="col-md-6">
                                             <label class="form-label fs-8 fw-semibold text-muted">Fund Account</label>
-                                            <select class="form-select fs-8 border-secondary border-opacity-25">
+                                            <select class="form-select">
                                                 <option selected>Select Account</option>
                                                 <option>094766567 - PB FIXED INCOME FUND</option>
                                                 <option>094766508 - PUBLIC e-CASH DEPOSIT FUND - CLASS B</option>
@@ -952,8 +914,7 @@
                                         <div class="col-md-6">
                                             <label class="form-label fs-8 fw-semibold text-muted">Transaction
                                                 Type</label>
-                                            <select class="form-select fs-8 border-secondary border-opacity-25"
-                                                id="txnTypeSelect">
+                                            <select class="form-select" id="txnTypeSelect">
                                                 <option selected>Select Type</option>
                                                 <option value="topup">Top-Up Investment</option>
                                                 <option value="redeem">Redemption</option>
@@ -962,7 +923,7 @@
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label fs-8 fw-semibold text-muted">Fund Name</label>
-                                            <select class="form-select fs-8 border-secondary border-opacity-25">
+                                            <select class="form-select">
                                                 <option selected>Select Fund</option>
                                                 <option>PB FIXED INCOME FUND</option>
                                                 <option>PUBLIC e-CASH DEPOSIT FUND - CLASS B</option>
@@ -970,9 +931,9 @@
                                                 <option>PB CASH MANAGEMENT FUND - CLASS B</option>
                                             </select>
                                         </div>
-                                        <div class="col-md-6" id="switchToFundRow" style="display:none;">
+                                        <div class="col-md-6 pmo-initially-hidden" id="switchToFundRow">
                                             <label class="form-label fs-8 fw-semibold text-muted">Switch To Fund</label>
-                                            <select class="form-select fs-8 border-secondary border-opacity-25">
+                                            <select class="form-select">
                                                 <option selected>Select Target Fund</option>
                                                 <option>PB FIXED INCOME FUND</option>
                                                 <option>PUBLIC e-CASH DEPOSIT FUND - CLASS B</option>
@@ -982,13 +943,12 @@
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label fs-8 fw-semibold text-muted">Amount (MYR)</label>
-                                            <input type="number"
-                                                class="form-control fs-8 border-secondary border-opacity-25"
-                                                placeholder="e.g. 10,000.00" min="1000">
+                                            <input type="number" class="form-control" placeholder="e.g. 10,000.00"
+                                                min="1000">
                                         </div>
                                         <div class="col-md-6">
                                             <label class="form-label fs-8 fw-semibold text-muted">Payment Method</label>
-                                            <select class="form-select fs-8 border-secondary border-opacity-25">
+                                            <select class="form-select">
                                                 <option selected>Select Method</option>
                                                 <option>FPX Online Banking</option>
                                                 <option>Cheque</option>
@@ -998,8 +958,8 @@
                                         <div class="col-12">
                                             <label class="form-label fs-8 fw-semibold text-muted">Remarks
                                                 (Optional)</label>
-                                            <textarea class="form-control fs-8 border-secondary border-opacity-25"
-                                                rows="2" placeholder="Add any notes for your authoriser..."></textarea>
+                                            <textarea class="form-control" rows="2"
+                                                placeholder="Add any notes for your authoriser..."></textarea>
                                         </div>
                                     </div>
                                     <!-- Authoriser Notice -->
@@ -1025,15 +985,21 @@
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -1048,7 +1014,7 @@
             aria-labelledby="sidebarMenuLabel">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -1056,17 +1022,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="sidebarMenuLabel"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="sidebarMenuLabel">Ahmad Razak
+                        bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -1179,8 +1145,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -1223,9 +1189,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -1292,8 +1258,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -1312,8 +1278,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"
@@ -1356,6 +1322,7 @@
     <!-- Bootstrap Bundle with Popper -->
     <script src="../js/bootstrap.bundle.min.js"></script>
     <script defer src="../js/app/layout-active.js"></script>
+    <script defer src="../js/app/unit-trust-demo.js"></script>
     <script>
         // Tab panel switcher function
         function activateTab(panelId) {
@@ -1473,7 +1440,7 @@
 
         // Switch-to-fund field toggle
         document.getElementById('txnTypeSelect')?.addEventListener('change', function () {
-            document.getElementById('switchToFundRow').style.display = this.value === 'switch' ? '' : 'none';
+            document.getElementById('switchToFundRow').classList.toggle('pmo-initially-hidden', this.value !== 'switch');
         });
         // Transaction request form
         document.getElementById('txnRequestForm')?.addEventListener('submit', function (e) {
@@ -1481,21 +1448,6 @@
             alert('Transaction request submitted! It has been sent to your Authoriser for approval.');
         });
 
-        // Populate print date time and correct header title
-        window.addEventListener('beforeprint', function () {
-            const printDateTimeEl = document.getElementById('printDateTime');
-            if (printDateTimeEl) {
-                printDateTimeEl.textContent = new Date().toLocaleString();
-            }
-            const printDocTitleEl = document.getElementById('printDocTitle');
-            if (printDocTitleEl) {
-                // Find currently active tab
-                const activeTab = document.querySelector('#txnTabLinks .view-tab.active');
-                if (activeTab) {
-                    printDocTitleEl.textContent = 'Transaction Enquiry - ' + activeTab.textContent.trim();
-                }
-            }
-        });
     </script>
 </body>
 

@@ -43,7 +43,7 @@ The codebase repeatedly uses these core colors:
 | `--bg-container` | `#FCFCFC` | Surface background |
 | `--bg-main` | `#FCFCFC` / `#f8fafc` | Page background |
 | `--ui-support` | `#8e9ab0` | Muted labels, helper text |
-| `--text-primary` | `#1f2937` | Main body text |
+| `--text-primary` | `#1b2a4a` | Main body text |
 | `--text-secondary` | `#6b7280` | Secondary body text |
 
 Semantic colors in the UI:
@@ -619,8 +619,9 @@ If you only want the shortest possible map:
 
 ## 10. Source Files Worth Looking At
 
-- [`PMO corporate/css/styles.css`](/Users/henrychia/Desktop/PB%20design/Public%20Mutual/PMO%20corporate/css/styles.css)
-- [`PMO corporate/css/dashboard-styles.css`](/Users/henrychia/Desktop/PB%20design/Public%20Mutual/PMO%20corporate/css/dashboard-styles.css)
+- [`Corporate PMO CSS directory guide`](<PMO corporate/css/README.md>)
+- [`Corporate PMO before login`](<PMO corporate/css/before-login.css>)
+- [`Corporate PMO after login`](<PMO corporate/css/after-login.css>)
 - [`Corporate Website/css/styles.css`](/Users/henrychia/Desktop/PB%20design/Public%20Mutual/Corporate%20Website/css/styles.css)
 - [`PMO corporate/index.html`](/Users/henrychia/Desktop/PB%20design/Public%20Mutual/PMO%20corporate/index.html)
 - [`PMO corporate/unit-trust/dashboard.html`](/Users/henrychia/Desktop/PB%20design/Public%20Mutual/PMO%20corporate/unit-trust/dashboard.html)

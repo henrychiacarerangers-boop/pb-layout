@@ -7,8 +7,8 @@ import test from 'node:test';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const core = readFileSync(join(root, 'pmo-core.css'), 'utf8');
 const corporateTableSystem = readFileSync(join(root, 'PMO corporate/css/table-system.css'), 'utf8');
-const corporateEopStyles = readFileSync(join(root, 'PMO corporate/css/eop-dashboard.css'), 'utf8');
-const corporateDashboardStyles = readFileSync(join(root, 'PMO corporate/css/dashboard-styles.css'), 'utf8');
+const corporateEopStyles = readFileSync(join(root, 'PMO corporate/css/after-login.css'), 'utf8');
+const corporateDashboardStyles = readFileSync(join(root, 'PMO corporate/css/after-login.css'), 'utf8');
 const corporateDashboard = readFileSync(join(root, 'PMO corporate/unit-trust/dashboard.html'), 'utf8');
 const pmoDashboard = readFileSync(join(root, 'PMO/unit-trust/dashboard.html'), 'utf8');
 const corporateAuthorise = readFileSync(join(root, 'PMO corporate/unit-trust/authorise.html'), 'utf8');
@@ -199,7 +199,7 @@ test('Top-Up and EOP payment use the shared compact payment account guidance', (
 });
 
 test('local shell styles do not redeclare first-wave shared contracts', () => {
-    for (const file of ['PMO/css/styles.css', 'PMO corporate/css/styles.css', 'UTC/css/styles.css', 'Corporate Website/css/styles.css']) {
+    for (const file of ['PMO/css/styles.css', 'UTC/css/styles.css', 'Corporate Website/css/styles.css']) {
         const stylesheet = readFileSync(join(root, file), 'utf8');
         assert.doesNotMatch(stylesheet, /^\.pmo-(?:app-shell|primary-nav|button|alert|card|metric|field|status)\b/m, file);
     }

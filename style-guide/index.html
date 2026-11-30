@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +9,8 @@
     <!-- Google Fonts Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Framework & Icons -->
     <link rel="stylesheet" href="css/bootstrap.min.css">
@@ -24,7 +26,7 @@
         body {
             margin: 0;
             padding: 40px 20px;
-            color: #1f2937;
+            color: #1b2a4a;
             background: #f4f7fb;
             font-family: 'Montserrat', sans-serif;
             line-height: 1.6;
@@ -322,12 +324,12 @@
             justify-content: center !important;
         }
 
-        /* Primary Action Buttons (Brand Red #d3112b) */
+        /* Primary Action Buttons (Brand Navy #1b2a4a -> Hover Brand Primary #d3112b) */
         .btn-primary,
         .btn-log-in,
         .btn-log-in-inline {
-            background-color: #d3112b !important;
-            border-color: #d3112b !important;
+            background-color: var(--brand-navy, #1b2a4a) !important;
+            border-color: var(--brand-navy, #1b2a4a) !important;
             color: #ffffff !important;
         }
 
@@ -335,8 +337,8 @@
         .btn-primary:focus,
         .btn-log-in:hover,
         .btn-log-in-inline:hover {
-            background-color: #c41219 !important;
-            border-color: #c41219 !important;
+            background-color: var(--brand-primary, #d3112b) !important;
+            border-color: var(--brand-primary, #d3112b) !important;
             color: #ffffff !important;
             transform: translateY(-1px) !important;
             box-shadow: 0 4px 12px rgba(211, 17, 43, 0.3) !important;
@@ -635,9 +637,17 @@
             font-weight: 600;
         }
 
-        .elevation-sample--sm { box-shadow: 0 4px 12px rgba(15, 40, 78, 0.04); }
-        .elevation-sample--md { box-shadow: 0 8px 24px rgba(15, 40, 78, 0.08); }
-        .elevation-sample--card { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
+        .elevation-sample--sm {
+            box-shadow: 0 4px 12px rgba(15, 40, 78, 0.04);
+        }
+
+        .elevation-sample--md {
+            box-shadow: 0 8px 24px rgba(15, 40, 78, 0.08);
+        }
+
+        .elevation-sample--card {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
 
         /* Rule Grid */
         .rule-grid {
@@ -670,7 +680,10 @@
         }
 
         @media (max-width: 768px) {
-            .help-demo, .elevation-grid, .rule-grid {
+
+            .help-demo,
+            .elevation-grid,
+            .rule-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -685,7 +698,9 @@
             <p class="guide-kicker">Corporate PMO · Design System</p>
             <h1 class="guide-title">Portal &amp; Component Style Guide</h1>
             <p class="guide-lead">
-                The single-source canonical reference for the <strong>Corporate Public Mutual Online (CPMO)</strong> portal — covering global brand tokens, iconography, navigation architectures, tabular data displays, forms, workflow steppers, and interaction surfaces.
+                The single-source canonical reference for the <strong>Corporate Public Mutual Online (CPMO)</strong>
+                portal — covering global brand tokens, iconography, navigation architectures, tabular data displays,
+                forms, workflow steppers, and interaction surfaces.
             </p>
         </header>
 
@@ -725,7 +740,8 @@
                 <div class="col-md-4">
                     <div class="visual-card h-100 p-4">
                         <div class="d-flex align-items-center gap-3 mb-3">
-                            <div class="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold" style="width: 44px; height: 44px; background: #7952b3; font-size: 1.25rem;">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold"
+                                style="width: 44px; height: 44px; background: #7952b3; font-size: 1.25rem;">
                                 B
                             </div>
                             <div>
@@ -733,14 +749,16 @@
                                 <span class="fs-9 text-muted">CSS Grid &amp; Layout Scaffolding</span>
                             </div>
                         </div>
-                        <p class="fs-8 text-secondary mb-0">Responsive 12-column grid system, baseline container viewports (540px to 1320px), flexible auto-layout, and interactive modals.</p>
+                        <p class="fs-8 text-secondary mb-0">Responsive 12-column grid system, baseline container
+                            viewports (540px to 1320px), flexible auto-layout, and interactive modals.</p>
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="visual-card h-100 p-4">
                         <div class="d-flex align-items-center gap-3 mb-3">
-                            <div class="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold" style="width: 44px; height: 44px; background: #0E0D3B; font-size: 1.1rem;">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold"
+                                style="width: 44px; height: 44px; background: #0E0D3B; font-size: 1.1rem;">
                                 Aa
                             </div>
                             <div>
@@ -748,14 +766,16 @@
                                 <span class="fs-9 text-muted">Google Fonts Sans-Serif</span>
                             </div>
                         </div>
-                        <p class="fs-8 text-secondary mb-0">Standardized across all PMO Corporate portals. Weights loaded: 300 (Light), 400 (Regular), 500 (Medium), 600 (Semi-bold), 700 (Bold).</p>
+                        <p class="fs-8 text-secondary mb-0">Standardized across all PMO Corporate portals. Weights
+                            loaded: 300 (Light), 400 (Regular), 500 (Medium), 600 (Semi-bold), 700 (Bold).</p>
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="visual-card h-100 p-4">
                         <div class="d-flex align-items-center gap-3 mb-3">
-                            <div class="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold" style="width: 44px; height: 44px; background: #d3112b; font-size: 1.1rem;">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold"
+                                style="width: 44px; height: 44px; background: #d3112b; font-size: 1.1rem;">
                                 <i class="iconoir-box-iso"></i>
                             </div>
                             <div>
@@ -763,39 +783,106 @@
                                 <span class="fs-9 text-muted">Minimalist SVG Line Icons</span>
                             </div>
                         </div>
-                        <p class="fs-8 text-secondary mb-0">Consistent 1.5px to 2px stroke width outline icons representing banking actions, financial securities, navigation, and feedback states.</p>
+                        <p class="fs-8 text-secondary mb-0">Consistent 1.5px to 2px stroke width outline icons
+                            representing banking actions, financial securities, navigation, and feedback states.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Icon Showcase Matrix -->
             <div class="visual-card">
-                <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3" style="letter-spacing: 0.05em;">Curated Corporate Iconoir System (24 Essential Portal Glyphs)</span>
+                <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3"
+                    style="letter-spacing: 0.05em;">Curated Corporate Iconoir System (24 Essential Portal Glyphs)</span>
                 <div class="row row-cols-3 row-cols-sm-4 row-cols-md-6 g-3">
-                    <div class="col"><div class="icon-tile"><i class="iconoir-home"></i><span class="icon-label">home</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-user"></i><span class="icon-label">user</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-lock"></i><span class="icon-label">lock</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-search"></i><span class="icon-label">search</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-bell"></i><span class="icon-label">bell</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-eye"></i><span class="icon-label">eye</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-eye-closed"></i><span class="icon-label">eye-closed</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-check-circle"></i><span class="icon-label">check-circle</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-xmark-circle"></i><span class="icon-label">xmark-circle</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-warning-triangle"></i><span class="icon-label">warning-triangle</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-info-circle"></i><span class="icon-label">info-circle</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-shield-alert"></i><span class="icon-label">shield-alert</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-arrow-left"></i><span class="icon-label">arrow-left</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-arrow-right"></i><span class="icon-label">arrow-right</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-nav-arrow-down"></i><span class="icon-label">nav-arrow-down</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-refresh"></i><span class="icon-label">refresh</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-download"></i><span class="icon-label">download</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-page"></i><span class="icon-label">page</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-multiple-pages"></i><span class="icon-label">multiple-pages</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-filter-alt"></i><span class="icon-label">filter-alt</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-wallet"></i><span class="icon-label">wallet</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-dollar"></i><span class="icon-label">dollar</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-phone"></i><span class="icon-label">phone</span></div></div>
-                    <div class="col"><div class="icon-tile"><i class="iconoir-log-out"></i><span class="icon-label">log-out</span></div></div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-home"></i><span class="icon-label">home</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-user"></i><span class="icon-label">user</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-lock"></i><span class="icon-label">lock</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-search"></i><span class="icon-label">search</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-bell"></i><span class="icon-label">bell</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-eye"></i><span class="icon-label">eye</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-eye-closed"></i><span
+                                class="icon-label">eye-closed</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-check-circle"></i><span
+                                class="icon-label">check-circle</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-xmark-circle"></i><span
+                                class="icon-label">xmark-circle</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-warning-triangle"></i><span
+                                class="icon-label">warning-triangle</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-info-circle"></i><span
+                                class="icon-label">info-circle</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-shield-alert"></i><span
+                                class="icon-label">shield-alert</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-arrow-left"></i><span
+                                class="icon-label">arrow-left</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-arrow-right"></i><span
+                                class="icon-label">arrow-right</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-nav-arrow-down"></i><span
+                                class="icon-label">nav-arrow-down</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-refresh"></i><span class="icon-label">refresh</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-download"></i><span class="icon-label">download</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-page"></i><span class="icon-label">page</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-multiple-pages"></i><span
+                                class="icon-label">multiple-pages</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-filter-alt"></i><span
+                                class="icon-label">filter-alt</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-wallet"></i><span class="icon-label">wallet</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-dollar"></i><span class="icon-label">dollar</span>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-phone"></i><span class="icon-label">phone</span></div>
+                    </div>
+                    <div class="col">
+                        <div class="icon-tile"><i class="iconoir-log-out"></i><span class="icon-label">log-out</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -808,12 +895,15 @@
             </div>
 
             <!-- Alphabet Specimen Showcase -->
-            <div class="visual-card mb-4" style="background: linear-gradient(135deg, #0E0D3B 0%, #1b2a4a 100%); color: #ffffff;">
+            <div class="visual-card mb-4"
+                style="background: linear-gradient(135deg, #0E0D3B 0%, #1b2a4a 100%); color: #ffffff;">
                 <div class="row align-items-center">
                     <div class="col-lg-7">
-                        <span class="text-uppercase text-danger fw-bold fs-8" style="letter-spacing: 0.12em;">Primary Portal Typeface</span>
+                        <span class="text-uppercase text-danger fw-bold fs-8" style="letter-spacing: 0.12em;">Primary
+                            Portal Typeface</span>
                         <h3 class="display-6 fw-bold mb-2 text-white">Montserrat</h3>
-                        <p class="fs-6 text-white text-opacity-75 mb-3">Geometric sans-serif with strong corporate presence, high legibility on financial tables, and crisp geometric numerals.</p>
+                        <p class="fs-6 text-white text-opacity-75 mb-3">Geometric sans-serif with strong corporate
+                            presence, high legibility on financial tables, and crisp geometric numerals.</p>
                         <div class="fs-7 font-monospace text-white text-opacity-50">
                             ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
                             abcdefghijklmnopqrstuvwxyz<br>
@@ -821,13 +911,19 @@
                         </div>
                     </div>
                     <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
-                        <div class="d-inline-flex flex-column align-items-start gap-1 p-3 rounded-3" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);">
+                        <div class="d-inline-flex flex-column align-items-start gap-1 p-3 rounded-3"
+                            style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);">
                             <span class="fs-8 fw-bold text-white">Loaded Weight Spectrum</span>
-                            <span class="fs-9 text-white text-opacity-75"><strong class="fw-light">300 Light:</strong> Auxiliary captions</span>
-                            <span class="fs-9 text-white text-opacity-75"><strong class="fw-normal">400 Regular:</strong> Table &amp; paragraph copy</span>
-                            <span class="fs-9 text-white text-opacity-75"><strong class="fw-medium">500 Medium:</strong> Subtitle descriptions</span>
-                            <span class="fs-9 text-white text-opacity-75"><strong class="fw-semibold">600 Semi-Bold:</strong> Button &amp; form labels</span>
-                            <span class="fs-9 text-white text-opacity-75"><strong class="fw-bold">700 Bold:</strong> Section &amp; hero headers</span>
+                            <span class="fs-9 text-white text-opacity-75"><strong class="fw-light">300 Light:</strong>
+                                Auxiliary captions</span>
+                            <span class="fs-9 text-white text-opacity-75"><strong class="fw-normal">400
+                                    Regular:</strong> Table &amp; paragraph copy</span>
+                            <span class="fs-9 text-white text-opacity-75"><strong class="fw-medium">500 Medium:</strong>
+                                Subtitle descriptions</span>
+                            <span class="fs-9 text-white text-opacity-75"><strong class="fw-semibold">600
+                                    Semi-Bold:</strong> Button &amp; form labels</span>
+                            <span class="fs-9 text-white text-opacity-75"><strong class="fw-bold">700 Bold:</strong>
+                                Section &amp; hero headers</span>
                         </div>
                     </div>
                 </div>
@@ -842,7 +938,7 @@
                     </div>
                     <div class="type-sample-content">
                         <div style="font-size: 2.25rem; font-weight: 700; color: #0E0D3B; line-height: 1.2;">
-                            Welcome to Corporate PMO Portal
+                            Welcome to PMO Portal
                         </div>
                     </div>
                 </div>
@@ -878,7 +974,8 @@
                     </div>
                     <div class="type-sample-content">
                         <div style="font-size: 0.95rem; font-weight: 400; color: #4b5563; line-height: 1.6;">
-                            Transactions submitted after 4:00 PM (MYT) will be processed on the next business day based on the next determined net asset value.
+                            Transactions submitted after 4:00 PM (MYT) will be processed on the next business day based
+                            on the next determined net asset value.
                         </div>
                     </div>
                 </div>
@@ -889,7 +986,8 @@
                         <span>0.85rem (13.5px) · Semi-Bold 600</span>
                     </div>
                     <div class="type-sample-content">
-                        <div style="font-size: 0.85rem; font-weight: 600; color: #58595b; text-transform: uppercase; letter-spacing: 0.04em;">
+                        <div
+                            style="font-size: 0.85rem; font-weight: 600; color: #58595b; text-transform: uppercase; letter-spacing: 0.04em;">
                             Total Holding Value (MYR) · Authorized Checker
                         </div>
                     </div>
@@ -901,7 +999,8 @@
                         <span>0.95rem (15px) · Bold 700</span>
                     </div>
                     <div class="type-sample-content">
-                        <div style="font-size: 0.95rem; font-weight: 700; color: #0E0D3B; font-variant-numeric: tabular-nums;">
+                        <div
+                            style="font-size: 0.95rem; font-weight: 700; color: #0E0D3B; font-variant-numeric: tabular-nums;">
                             MYR 1,489,250.00 <span class="badge bg-success ms-2">+4.35% YTD</span>
                         </div>
                     </div>
@@ -930,7 +1029,8 @@
 
             <!-- Primary Swatches -->
             <div class="mb-4">
-                <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3" style="letter-spacing: 0.05em;">Brand &amp; Core Structural Tones</span>
+                <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3" style="letter-spacing: 0.05em;">Brand
+                    &amp; Core Structural Tones</span>
                 <div class="row row-cols-2 row-cols-md-4 g-3">
                     <div class="col">
                         <div class="color-card">
@@ -980,7 +1080,8 @@
 
             <!-- Support Surfaces & Backgrounds -->
             <div class="mb-4">
-                <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3" style="letter-spacing: 0.05em;">Portal Surfaces &amp; Analytical Greys</span>
+                <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3" style="letter-spacing: 0.05em;">Portal
+                    Surfaces &amp; Analytical Greys</span>
                 <div class="row row-cols-2 row-cols-md-4 g-3">
                     <div class="col">
                         <div class="color-card">
@@ -1030,7 +1131,8 @@
 
             <!-- Semantic Intent Scales -->
             <div>
-                <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3" style="letter-spacing: 0.05em;">Financial State &amp; Semantic Status Tokens</span>
+                <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3"
+                    style="letter-spacing: 0.05em;">Financial State &amp; Semantic Status Tokens</span>
                 <div class="row row-cols-2 row-cols-md-4 g-3">
                     <div class="col">
                         <div class="color-card">
@@ -1093,12 +1195,15 @@
                         <span class="tile-title">Primary Brand CTA</span>
                         <div class="d-flex flex-wrap gap-2 align-items-center">
                             <button type="button" class="btn btn-primary rounded-pill px-4">Submit Order</button>
-                            <button type="button" class="btn btn-primary rounded-pill px-4 d-inline-flex align-items-center gap-2">
+                            <button type="button"
+                                class="btn btn-primary rounded-pill px-4 d-inline-flex align-items-center gap-2">
                                 <span>Next Step</span> <i class="iconoir-arrow-right fs-6"></i>
                             </button>
                             <button type="button" class="btn btn-primary rounded-pill px-4" disabled>Disabled</button>
                         </div>
-                        <p class="fs-9 text-muted mb-0"><code>.btn-primary</code> Solid Brand Red (<code>#d3112b</code>) with 25px border-radius, smooth elevation hover (<code>#c41219</code>), and soft red glow.</p>
+                        <p class="fs-9 text-muted mb-0"><code>.btn-primary</code> Solid Brand Red (<code>#d3112b</code>)
+                            with 25px border-radius, smooth elevation hover (<code>#c41219</code>), and soft red glow.
+                        </p>
                     </div>
                 </div>
 
@@ -1108,10 +1213,13 @@
                         <span class="tile-title">Secondary &amp; Reset</span>
                         <div class="d-flex flex-wrap gap-2 align-items-center">
                             <button type="button" class="btn btn-clear-inline rounded-pill px-4">Clear Fields</button>
-                            <button type="button" class="btn btn-outline-secondary rounded-pill px-4">Save as Draft</button>
+                            <button type="button" class="btn btn-outline-secondary rounded-pill px-4">Save as
+                                Draft</button>
                             <button type="button" class="btn btn-light rounded-pill px-4">Cancel</button>
                         </div>
-                        <p class="fs-9 text-muted mb-0"><code>.btn-clear-inline</code> white pill with subtle border (<code>#dee2e6</code>). <code>.btn-outline-secondary</code> subtle slate outline for secondary actions.</p>
+                        <p class="fs-9 text-muted mb-0"><code>.btn-clear-inline</code> white pill with subtle border
+                            (<code>#dee2e6</code>). <code>.btn-outline-secondary</code> subtle slate outline for
+                            secondary actions.</p>
                     </div>
                 </div>
 
@@ -1124,7 +1232,8 @@
                             <button type="button" class="btn btn-navy rounded-pill px-4">Authorise All</button>
                             <button type="button" class="btn btn-outline-navy rounded-pill px-4">Outline Navy</button>
                         </div>
-                        <p class="fs-9 text-muted mb-0">Solid Midnight Navy (<code>#0E0D3B</code>) &amp; outline pills for administrative triggers and header solution actions.</p>
+                        <p class="fs-9 text-muted mb-0">Solid Midnight Navy (<code>#0E0D3B</code>) &amp; outline pills
+                            for administrative triggers and header solution actions.</p>
                     </div>
                 </div>
 
@@ -1133,14 +1242,17 @@
                     <div class="btn-display-tile h-100">
                         <span class="tile-title">Destructive &amp; Security Alert Actions</span>
                         <div class="d-flex flex-wrap gap-2 align-items-center">
-                            <button type="button" class="btn btn-danger rounded-pill px-4 d-inline-flex align-items-center gap-2">
+                            <button type="button"
+                                class="btn btn-danger rounded-pill px-4 d-inline-flex align-items-center gap-2">
                                 <i class="iconoir-trash"></i> Delete Order
                             </button>
-                            <button type="button" class="btn btn-outline-danger rounded-pill px-4 d-inline-flex align-items-center gap-2">
+                            <button type="button"
+                                class="btn btn-outline-danger rounded-pill px-4 d-inline-flex align-items-center gap-2">
                                 <i class="iconoir-warning-triangle"></i> Activate Kill Switch
                             </button>
                         </div>
-                        <p class="fs-9 text-muted mb-0">High-priority alerts &amp; irreversible operations use Brand Red solid (<code>.btn-danger</code>) and outline (<code>.btn-outline-danger</code>).</p>
+                        <p class="fs-9 text-muted mb-0">High-priority alerts &amp; irreversible operations use Brand Red
+                            solid (<code>.btn-danger</code>) and outline (<code>.btn-outline-danger</code>).</p>
                     </div>
                 </div>
 
@@ -1152,24 +1264,30 @@
                             <button type="button" class="btn-back-circle" title="Back">
                                 <i class="iconoir-arrow-left"></i>
                             </button>
-                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-circle d-inline-flex align-items-center justify-content-center p-0" style="width: 38px; height: 38px;" title="Print">
+                            <button type="button"
+                                class="btn btn-sm btn-outline-secondary rounded-circle d-inline-flex align-items-center justify-content-center p-0"
+                                style="width: 38px; height: 38px;" title="Print">
                                 <i class="iconoir-page"></i>
                             </button>
-                            <button type="button" class="btn btn-outline-danger rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 fs-8">
+                            <button type="button"
+                                class="btn btn-outline-danger rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 fs-8">
                                 <i class="iconoir-refresh"></i> Reset
                             </button>
-                            <button type="button" class="btn btn-primary rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 fs-8">
+                            <button type="button"
+                                class="btn btn-primary rounded-pill px-3 py-1.5 d-inline-flex align-items-center gap-1.5 fs-8">
                                 <i class="iconoir-download"></i> Download
                             </button>
                         </div>
-                        <p class="fs-9 text-muted mb-0">Minimalist outline circle buttons (<code>.btn-back-circle</code>) and compact icon action triggers.</p>
+                        <p class="fs-9 text-muted mb-0">Minimalist outline circle buttons
+                            (<code>.btn-back-circle</code>) and compact icon action triggers.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Button Sizing Scale -->
             <div class="visual-card">
-                <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3" style="letter-spacing: 0.05em;">Button Sizing Scale</span>
+                <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3" style="letter-spacing: 0.05em;">Button
+                    Sizing Scale</span>
                 <div class="d-flex flex-wrap gap-4 align-items-center">
                     <div>
                         <button type="button" class="btn btn-primary btn-lg rounded-pill fw-semibold">
@@ -1202,32 +1320,45 @@
 
             <div class="visual-card p-0 overflow-hidden border mb-4">
                 <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
-                    <span class="fs-8 fw-bold text-muted text-uppercase" style="letter-spacing: 0.05em;">CPMO Widescreen Header (Live Preview)</span>
+                    <span class="fs-8 fw-bold text-muted text-uppercase" style="letter-spacing: 0.05em;">CPMO Widescreen
+                        Header (Live Preview)</span>
                     <span class="badge bg-white text-secondary border">Fixed Top Navigation</span>
                 </div>
-                <div class="widescreen-header" style="height: auto; min-height: 80px; padding: 16px 28px; background: #ffffff;">
+                <div class="widescreen-header"
+                    style="height: auto; min-height: 80px; padding: 16px 28px; background: #ffffff;">
                     <div class="d-flex align-items-center gap-3">
                         <div class="logo-box d-flex align-items-center gap-3">
-                            <a href="#" onclick="return false;"><img src="images/logo.png" alt="Public Mutual Logo" height="42"></a>
+                            <a href="#" onclick="return false;"><img src="images/logo.png" alt="Public Mutual Logo"
+                                    height="42"></a>
                             <div style="width: 1px; height: 38px; background-color: #dee2e6;"></div>
-                            <img src="images/pmo-logo-corporate.png" alt="PMO Corporate Logo" height="42" style="margin-top: 2px;">
+                            <img src="images/pmo-logo-corporate.png" alt="PMO Corporate Logo" height="42"
+                                style="margin-top: 2px;">
                         </div>
                     </div>
 
                     <div class="widescreen-header-links d-flex align-items-center gap-3">
-                        <a href="#" onclick="return false;" class="header-cta-btn" style="background:#0E0D3B !important; color:#ffffff !important; padding: 8px 20px; border-radius: 25px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">Corporate Solutions</a>
+                        <a href="#" onclick="return false;" class="header-cta-btn"
+                            style="background:#0E0D3B !important; color:#ffffff !important; padding: 8px 20px; border-radius: 25px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">Corporate
+                            Solutions</a>
 
-                        <a href="#" onclick="return false;" class="header-utility-icon position-relative d-inline-flex align-items-center justify-content-center text-dark" title="Notifications" style="font-size: 1.25rem;">
+                        <a href="#" onclick="return false;"
+                            class="header-utility-icon position-relative d-inline-flex align-items-center justify-content-center text-dark"
+                            title="Notifications" style="font-size: 1.25rem;">
                             <i class="iconoir-bell"></i>
-                            <span style="position: absolute; top: 0px; right: 0px; width: 7px; height: 7px; background-color: #d3112b; border-radius: 50%;"></span>
+                            <span
+                                style="position: absolute; top: 0px; right: 0px; width: 7px; height: 7px; background-color: #d3112b; border-radius: 50%;"></span>
                         </a>
 
-                        <a href="#" onclick="return false;" class="header-utility-icon d-inline-flex align-items-center justify-content-center text-dark" title="Search" style="font-size: 1.25rem;">
+                        <a href="#" onclick="return false;"
+                            class="header-utility-icon d-inline-flex align-items-center justify-content-center text-dark"
+                            title="Search" style="font-size: 1.25rem;">
                             <i class="iconoir-search"></i>
                         </a>
 
                         <div class="dropdown">
-                            <div class="language-dropdown dropdown-toggle d-flex align-items-center gap-1.5 px-2.5 py-1 rounded-pill border" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer; font-size: 0.8rem; font-weight: 600;">
+                            <div class="language-dropdown dropdown-toggle d-flex align-items-center gap-1.5 px-2.5 py-1 rounded-pill border"
+                                data-bs-toggle="dropdown" aria-expanded="false"
+                                style="cursor: pointer; font-size: 0.8rem; font-weight: 600;">
                                 <img src="images/my.png" alt="Malaysia Flag" width="16">
                                 <span class="ms-1">English</span>
                             </div>
@@ -1242,13 +1373,16 @@
             </div>
 
             <!-- Primary Portal Tabs -->
-            <div class="visual-card mb-4" style="background: linear-gradient(135deg, #101c36 0%, #1b2a4a 58%, #263a62 100%);">
+            <div class="visual-card mb-4"
+                style="background: linear-gradient(135deg, #101c36 0%, #1b2a4a 58%, #263a62 100%);">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="fs-8 fw-bold text-white text-opacity-75 text-uppercase" style="letter-spacing: 0.05em;">Portal Primary Tabs (.pmo-primary-nav)</span>
+                    <span class="fs-8 fw-bold text-white text-opacity-75 text-uppercase"
+                        style="letter-spacing: 0.05em;">Portal Primary Tabs (.pmo-primary-nav)</span>
                 </div>
                 <nav aria-label="Primary portal navigation sample">
                     <ul class="pmo-primary-nav d-flex gap-4 list-unstyled mb-0 flex-nowrap overflow-auto">
-                        <li><a class="pmo-primary-nav__link active" href="#" onclick="return false;" aria-current="page">Dashboard</a></li>
+                        <li><a class="pmo-primary-nav__link active" href="#" onclick="return false;"
+                                aria-current="page">Dashboard</a></li>
                         <li><a class="pmo-primary-nav__link" href="#" onclick="return false;">View Account</a></li>
                         <li><a class="pmo-primary-nav__link" href="#" onclick="return false;">Authorise</a></li>
                         <li><a class="pmo-primary-nav__link" href="#" onclick="return false;">Transactions</a></li>
@@ -1262,11 +1396,14 @@
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
                         <h4 class="h6 fw-bold mb-1 text-dark">Account Table View Switcher</h4>
-                        <span class="fs-8 text-muted">Used above registers to toggle between financial metrics and metadata density:</span>
+                        <span class="fs-8 text-muted">Used above registers to toggle between financial metrics and
+                            metadata density:</span>
                     </div>
                     <div class="pmo-view-switcher">
-                        <button type="button" class="pmo-view-btn active" id="btn-returns-view"><span class="fw-bold">$</span> Returns View</button>
-                        <button type="button" class="pmo-view-btn" id="btn-info-view"><i class="iconoir-info-circle fs-6 me-1" aria-hidden="true"></i> Info View</button>
+                        <button type="button" class="pmo-view-btn active" id="btn-returns-view"><span
+                                class="fw-bold">$</span> Returns View</button>
+                        <button type="button" class="pmo-view-btn" id="btn-info-view"><i
+                                class="iconoir-info-circle fs-6 me-1" aria-hidden="true"></i> Info View</button>
                     </div>
                 </div>
             </div>
@@ -1282,13 +1419,21 @@
             <div class="visual-card">
                 <div class="d-grid gap-3 mb-4">
                     <div class="pmo-alert pmo-alert--success">
-                        <div class="pmo-alert__content"><i class="iconoir-check-circle" aria-hidden="true"></i><span>Your corporate changes have been successfully saved.</span></div>
+                        <div class="pmo-alert__content"><i class="iconoir-check-circle"
+                                aria-hidden="true"></i><span>Your corporate changes have been successfully saved.</span>
+                        </div>
                     </div>
                     <div class="pmo-alert pmo-alert--attention">
-                        <div class="pmo-alert__content"><i class="iconoir-warning-triangle" aria-hidden="true"></i><span>Pending Approval: <strong>3 Transactions</strong> awaiting Authoriser sign-off.</span></div>
+                        <div class="pmo-alert__content"><i class="iconoir-warning-triangle"
+                                aria-hidden="true"></i><span>Pending Approval: <strong>3 Transactions</strong> awaiting
+                                Authoriser sign-off.</span></div>
+                        <a href="#" class="pmo-button pmo-button--primary pmo-button--alert"
+                            onclick="return false;">Approve now</a>
                     </div>
                     <div class="pmo-alert pmo-alert--info">
-                        <div class="pmo-alert__content"><i class="iconoir-info-circle" aria-hidden="true"></i><span>Please ensure the receiving bank account is registered under your company mandate.</span></div>
+                        <div class="pmo-alert__content"><i class="iconoir-info-circle"
+                                aria-hidden="true"></i><span>Please ensure the receiving bank account is registered
+                                under your company mandate.</span></div>
                     </div>
                 </div>
 
@@ -1322,25 +1467,42 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="pmo-table-primary"><a href="#" class="pmo-fund-code" onclick="return false;">PM-24081 · PB BOND FUND</a></td>
+                                <td class="pmo-table-primary"><a href="#" class="pmo-fund-code"
+                                        onclick="return false;">PM-24081 · PB BOND FUND</a></td>
                                 <td>Top-Up Investment</td>
                                 <td class="fw-bold">10,000.00</td>
-                                <td class="pmo-status-column"><span class="pmo-status pmo-status--success">Successful</span></td>
-                                <td><span class="pmo-button pmo-button--quiet pmo-button--compact" style="cursor: pointer;">View</span></td>
+                                <td class="pmo-status-column"><span
+                                        class="pmo-status pmo-status--success">Successful</span></td>
+                                <td><span class="pmo-button pmo-button--quiet pmo-button--compact"
+                                        style="cursor: pointer;">View</span></td>
                             </tr>
                             <tr>
-                                <td class="pmo-table-primary"><a href="#" class="pmo-fund-code" onclick="return false;">PM-24082 · PB CASH MANAGEMENT</a></td>
+                                <td class="pmo-table-primary"><a href="#" class="pmo-fund-code"
+                                        onclick="return false;">PM-24082 · PB CASH MANAGEMENT</a></td>
                                 <td>Top-Up Investment</td>
                                 <td class="fw-bold">500.00</td>
-                                <td class="pmo-status-column"><span class="pmo-status pmo-status--pending">Pending</span></td>
-                                <td><span class="pmo-button pmo-button--quiet pmo-button--compact" style="cursor: pointer;">View</span></td>
+                                <td class="pmo-status-column"><span
+                                        class="pmo-status pmo-status--pending">Pending</span></td>
+                                <td><span class="pmo-button pmo-button--quiet pmo-button--compact"
+                                        style="cursor: pointer;">View</span></td>
                             </tr>
                             <tr>
-                                <td class="pmo-table-primary"><a href="#" class="pmo-fund-code" onclick="return false;">PM-24083 · PUBLIC ISLAMIC BALANCED</a></td>
+                                <td class="pmo-table-primary"><a href="#" class="pmo-fund-code"
+                                        onclick="return false;">PM-24083 · PUBLIC ISLAMIC BALANCED</a></td>
                                 <td>Redemption</td>
                                 <td class="fw-bold">4,250.00</td>
-                                <td class="pmo-status-column"><span class="pmo-status pmo-status--danger">Rejected</span></td>
-                                <td><span class="pmo-button pmo-button--quiet pmo-button--compact" style="cursor: pointer;">View</span></td>
+                                <td class="pmo-status-column"><span
+                                        class="pmo-status pmo-status--danger">Rejected</span></td>
+                                <td><span class="pmo-button pmo-button--quiet pmo-button--compact"
+                                        style="cursor: pointer;">View</span></td>
+                            </tr>
+                            <tr class="pmo-row--dark">
+                                <td class="pmo-table-primary"><strong>Total Portfolio Value (Important)</strong></td>
+                                <td>Summary</td>
+                                <td class="fw-bold">14,750.00</td>
+                                <td class="pmo-status-column"><span class="badge bg-light text-dark">Active</span></td>
+                                <td><span class="pmo-button pmo-button--compact pmo-button--alert"
+                                        style="cursor: pointer;">Details</span></td>
                             </tr>
                         </tbody>
                     </table>
@@ -1356,14 +1518,19 @@
             </div>
 
             <div class="visual-card">
-                <p id="pagination-result" class="fs-8 fw-semibold text-muted mb-3" aria-live="polite">Showing records 1–5 of 15</p>
+                <p id="pagination-result" class="fs-8 fw-semibold text-muted mb-3" aria-live="polite">Showing records
+                    1–5 of 15</p>
                 <nav aria-label="Example record pages">
-                    <ul class="pagination flex-wrap mb-4" id="demo-pages" style="--bs-pagination-color: #0E0D3B; --bs-pagination-hover-color: #d3112b; --bs-pagination-active-bg: #d3112b; --bs-pagination-active-border-color: #d3112b; --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(211, 17, 43, 0.25);">
-                        <li class="page-item disabled"><button class="page-link" type="button" data-page="previous" disabled>Previous</button></li>
-                        <li class="page-item active"><button class="page-link" type="button" data-page="1" aria-current="page">1</button></li>
+                    <ul class="pagination flex-wrap mb-4" id="demo-pages"
+                        style="--bs-pagination-color: #0E0D3B; --bs-pagination-hover-color: #d3112b; --bs-pagination-active-bg: #d3112b; --bs-pagination-active-border-color: #d3112b; --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(211, 17, 43, 0.25);">
+                        <li class="page-item disabled"><button class="page-link" type="button" data-page="previous"
+                                disabled>Previous</button></li>
+                        <li class="page-item active"><button class="page-link" type="button" data-page="1"
+                                aria-current="page">1</button></li>
                         <li class="page-item"><button class="page-link" type="button" data-page="2">2</button></li>
                         <li class="page-item"><button class="page-link" type="button" data-page="3">3</button></li>
-                        <li class="page-item"><button class="page-link" type="button" data-page="next">Next</button></li>
+                        <li class="page-item"><button class="page-link" type="button" data-page="next">Next</button>
+                        </li>
                     </ul>
                 </nav>
                 <ul id="demo-records" class="list-group rounded-3" style="max-width: 480px;">
@@ -1407,7 +1574,8 @@
                     </div>
                 </div>
                 <div class="col-md-5">
-                    <div class="pmo-card h-100 d-flex flex-column align-items-center justify-content-center text-center p-4 border rounded-4 bg-white shadow-sm">
+                    <div
+                        class="pmo-card h-100 d-flex flex-column align-items-center justify-content-center text-center p-4 border rounded-4 bg-white shadow-sm">
                         <div class="pmo-empty-state">
                             <i class="iconoir-multiple-pages fs-2 text-muted mb-2"></i>
                             <div class="fw-bold fs-7 text-dark">No Documents Available</div>
@@ -1426,14 +1594,18 @@
             </div>
 
             <div class="visual-card">
-                <ul class="list-group" style="--bs-list-group-active-bg: #0E0D3B; --bs-list-group-active-border-color: #0E0D3B; border-radius: 12px; overflow: hidden; max-width: 600px;">
-                    <li class="list-group-item active fw-semibold fs-8 py-3"><i class="iconoir-multiple-pages me-2"></i> Account documents &amp; mandate forms</li>
+                <ul class="list-group"
+                    style="--bs-list-group-active-bg: #0E0D3B; --bs-list-group-active-border-color: #0E0D3B; border-radius: 12px; overflow: hidden; max-width: 600px;">
+                    <li class="list-group-item active fw-semibold fs-8 py-3"><i class="iconoir-multiple-pages me-2"></i>
+                        Account documents &amp; mandate forms</li>
                     <li class="list-group-item d-flex justify-content-between align-items-center fs-8 py-3">
                         <span><i class="iconoir-page me-2 text-muted"></i> Monthly Financial Statements</span>
                         <span class="pmo-status pmo-status--neutral">4 files</span>
                     </li>
-                    <li class="list-group-item fs-8 py-3"><i class="iconoir-page me-2 text-muted"></i> Annual Audited Fund Report 2025</li>
-                    <li class="list-group-item disabled fs-8 py-3 text-muted" aria-disabled="true"><i class="iconoir-lock me-2"></i> Archived tax vouchers (Restricted to Signatories)</li>
+                    <li class="list-group-item fs-8 py-3"><i class="iconoir-page me-2 text-muted"></i> Annual Audited
+                        Fund Report 2025</li>
+                    <li class="list-group-item disabled fs-8 py-3 text-muted" aria-disabled="true"><i
+                            class="iconoir-lock me-2"></i> Archived tax vouchers (Restricted to Signatories)</li>
                 </ul>
             </div>
         </section>
@@ -1449,7 +1621,8 @@
                 <form class="pmo-transaction-form" onsubmit="return false">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label for="name" class="form-label fs-8 fw-semibold text-secondary">Authorised Full Name</label>
+                            <label for="name" class="form-label fs-8 fw-semibold text-secondary">Authorised Full
+                                Name</label>
                             <input id="name" class="form-control" value="Jane Tan" style="border-radius: 8px;">
                         </div>
                         <div class="col-md-6">
@@ -1463,44 +1636,58 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <label for="amount" class="form-label fs-8 fw-semibold text-secondary">Investment Amount (MYR)</label>
+                            <label for="amount" class="form-label fs-8 fw-semibold text-secondary">Investment Amount
+                                (MYR)</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light border-end-0 fw-bold">MYR</span>
                                 <input id="amount" class="form-control" value="10,000.00" style="border-radius: 8px;">
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <label for="password" class="form-label fs-8 fw-semibold text-secondary">Password Field (Interactive Show/Hide)</label>
+                            <label for="password" class="form-label fs-8 fw-semibold text-secondary">Password Field
+                                (Interactive Show/Hide)</label>
                             <div class="input-group">
-                                <input id="password" type="password" class="form-control" value="SecurePmo@2026" style="border-radius: 8px 0 0 8px;">
-                                <button class="btn btn-outline-secondary" id="toggle" type="button" aria-controls="password" aria-pressed="false" style="border-radius: 0 8px 8px 0; font-size: 0.8rem; font-weight: 600;">Show</button>
+                                <input id="password" type="password" class="form-control" value="SecurePmo@2026"
+                                    style="border-radius: 8px 0 0 8px;">
+                                <button class="btn btn-outline-secondary" id="toggle" type="button"
+                                    aria-controls="password" aria-pressed="false"
+                                    style="border-radius: 0 8px 8px 0; font-size: 0.8rem; font-weight: 600;">Show</button>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <label for="email" class="form-label fs-8 fw-semibold text-secondary">Email (Error State Validation)</label>
-                            <input id="email" type="email" class="form-control is-invalid" value="jane@" style="border-radius: 8px;">
+                            <label for="email" class="form-label fs-8 fw-semibold text-secondary">Email (Error State
+                                Validation)</label>
+                            <input id="email" type="email" class="form-control is-invalid" value="jane@"
+                                style="border-radius: 8px;">
                             <div class="invalid-feedback">Please enter a valid corporate email address.</div>
                         </div>
                         <div class="col-md-6">
-                            <label for="ref" class="form-label fs-8 fw-semibold text-secondary">Reference Code (Read-Only)</label>
-                            <input id="ref" class="form-control bg-light" value="PM-24081-CORP" readonly style="border-radius: 8px;">
+                            <label for="ref" class="form-label fs-8 fw-semibold text-secondary">Reference Code
+                                (Read-Only)</label>
+                            <input id="ref" class="form-control bg-light" value="PM-24081-CORP" readonly
+                                style="border-radius: 8px;">
                         </div>
                     </div>
 
                     <!-- Search Input Demonstration -->
                     <div class="mt-4 pt-3 border-top">
-                        <label for="demo-search" class="form-label fs-8 fw-semibold text-secondary">Quick Document Search Filter</label>
+                        <label for="demo-search" class="form-label fs-8 fw-semibold text-secondary">Quick Document
+                            Search Filter</label>
                         <div class="input-group" style="max-width: 600px;">
-                            <input id="demo-search" class="form-control" type="search" placeholder="Type 'statement' or 'report'..." style="border-radius: 8px 0 0 8px;">
-                            <button id="demo-search-button" class="btn btn-primary px-4 fw-semibold" type="button" style="background-color: #d3112b; border-color: #d3112b; border-radius: 0 8px 8px 0;">Search</button>
+                            <input id="demo-search" class="form-control" type="search"
+                                placeholder="Type 'statement' or 'report'..." style="border-radius: 8px 0 0 8px;">
+                            <button id="demo-search-button" class="btn btn-primary px-4 fw-semibold" type="button"
+                                style="background-color: #d3112b; border-color: #d3112b; border-radius: 0 8px 8px 0;">Search</button>
                         </div>
-                        <p class="fs-8 text-muted mt-2" id="search-result" aria-live="polite">Search this demo repository.</p>
+                        <p class="fs-8 text-muted mt-2" id="search-result" aria-live="polite">Search this demo
+                            repository.</p>
                     </div>
 
                     <div class="d-flex flex-wrap gap-4 mt-4 pt-3 border-top">
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="demoCheck1" checked>
-                            <label class="form-check-label fs-8" for="demoCheck1">Agree to Terms &amp; Conditions</label>
+                            <label class="form-check-label fs-8" for="demoCheck1">Agree to Terms &amp;
+                                Conditions</label>
                         </div>
                         <div class="form-check form-switch">
                             <input class="form-check-input" type="checkbox" role="switch" id="demoSwitch1" checked>
@@ -1520,7 +1707,8 @@
 
             <div class="visual-card">
                 <div class="pmo-wizard-stepper mb-3" role="list" aria-label="Investment transaction progress">
-                    <div class="pmo-wizard-step active" role="listitem" aria-current="step" aria-label="Step 1: Investment Details, current">
+                    <div class="pmo-wizard-step active" role="listitem" aria-current="step"
+                        aria-label="Step 1: Investment Details, current">
                         <div class="pmo-wizard-circle">1</div>
                         <div class="pmo-wizard-label">Investment Details</div>
                     </div>
@@ -1538,11 +1726,13 @@
                 <div class="rule-grid">
                     <div class="rule-card">
                         <strong>Active State</strong>
-                        <span>Current step utilizes Brand Red solid circle (<code>#d3112b</code>) with bold label to denote immediate user focus.</span>
+                        <span>Current step utilizes Brand Red solid circle (<code>#d3112b</code>) with bold label to
+                            denote immediate user focus.</span>
                     </div>
                     <div class="rule-card">
                         <strong>Completion State</strong>
-                        <span>Subsequent completed stages shift to CPMO Success Green (<code>#12a833</code>) with an icon checkmark.</span>
+                        <span>Subsequent completed stages shift to CPMO Success Green (<code>#12a833</code>) with an
+                            icon checkmark.</span>
                     </div>
                 </div>
             </div>
@@ -1563,7 +1753,8 @@
                         <h4 class="help-demo__title">Back Button Tooltip</h4>
                         <p class="help-demo__copy">Best for a short explanation of an icon or action button.</p>
                         <div class="help-demo__action">
-                            <button type="button" class="btn-back-circle border" data-bs-toggle="tooltip" data-bs-placement="top" title="Back to View Account" aria-label="Back to View Account">
+                            <button type="button" class="btn-back-circle border" data-bs-toggle="tooltip"
+                                data-bs-placement="top" title="Back to View Account" aria-label="Back to View Account">
                                 <i class="iconoir-arrow-left" aria-hidden="true"></i>
                             </button>
                             <span class="fw-semibold text-secondary">Hover or press Tab on the circle icon</span>
@@ -1574,9 +1765,13 @@
                     <section class="help-demo__card" aria-label="Popover example">
                         <span class="help-demo__eyebrow">POPOVER (INTERACTIVE CLICK)</span>
                         <h4 class="help-demo__title">Financial Guidance Popover</h4>
-                        <p class="help-demo__copy">Use when the user needs financial definitions or contextual mandate guidance.</p>
+                        <p class="help-demo__copy">Use when the user needs financial definitions or contextual mandate
+                            guidance.</p>
                         <div class="help-demo__action">
-                            <button type="button" class="help-demo__popover" id="fee-help" data-bs-toggle="popover" data-bs-trigger="click focus" data-bs-placement="top" data-bs-content="Portfolio value is calculated based on the latest available fund prices. Pricing date may vary by funds." aria-expanded="false" aria-label="Portfolio value information">
+                            <button type="button" class="help-demo__popover" id="fee-help" data-bs-toggle="popover"
+                                data-bs-trigger="click focus" data-bs-placement="top"
+                                data-bs-content="Portfolio value is calculated based on the latest available fund prices. Pricing date may vary by funds."
+                                aria-expanded="false" aria-label="Portfolio value information">
                                 <i class="iconoir-info-circle fs-5" aria-hidden="true"></i>
                             </button>
                             <span class="fw-semibold text-secondary">Click the info circle to toggle definition</span>
@@ -1594,7 +1789,8 @@
             </div>
 
             <div class="visual-card">
-                <p class="fs-8 text-secondary mb-3">Elevation establishes visual hierarchy across corporate dashboards using soft, navy-tinted elevation profiles rather than harsh black drop-shadows.</p>
+                <p class="fs-8 text-secondary mb-3">Elevation establishes visual hierarchy across corporate dashboards
+                    using soft, navy-tinted elevation profiles rather than harsh black drop-shadows.</p>
                 <div class="elevation-grid">
                     <div class="elevation-sample elevation-sample--sm">
                         <strong>Subtle Shadow</strong>
@@ -1604,7 +1800,8 @@
                     <div class="elevation-sample elevation-sample--md">
                         <strong>Medium Elevation</strong>
                         <code>0 8px 24px rgba(15, 40, 78, 0.08)</code>
-                        <span>Standard standalone dashboard summary cards, fund metric widgets, and preview panels.</span>
+                        <span>Standard standalone dashboard summary cards, fund metric widgets, and preview
+                            panels.</span>
                     </div>
                     <div class="elevation-sample elevation-sample--card">
                         <strong>Floating Profile</strong>
@@ -1626,19 +1823,25 @@
                 <!-- User Profile Dropdown -->
                 <div class="col-lg-5 col-md-6">
                     <div class="visual-card h-100">
-                        <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3" style="letter-spacing: 0.05em;">User Profile Dropdown (.pmo-user-dropdown-menu)</span>
-                        <div class="dropdown-menu show position-static d-inline-block border-0 shadow-lg rounded-4 p-2 pmo-user-dropdown-menu w-100" style="max-width: 320px;">
-                            <div class="dropdown-header text-muted fw-bold text-uppercase px-3 py-2 border-bottom" style="font-size: 0.65rem; letter-spacing: 0.8px;">
+                        <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3"
+                            style="letter-spacing: 0.05em;">User Profile Dropdown (.pmo-user-dropdown-menu)</span>
+                        <div class="dropdown-menu show position-static d-inline-block border-0 shadow-lg rounded-4 p-2 pmo-user-dropdown-menu w-100"
+                            style="max-width: 320px;">
+                            <div class="dropdown-header text-muted fw-bold text-uppercase px-3 py-2 border-bottom"
+                                style="font-size: 0.65rem; letter-spacing: 0.8px;">
                                 Account Settings
                             </div>
-                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 px-3 py-2 mt-1 pmo-user-dropdown-item text-dark" href="#" onclick="return false;">
+                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 px-3 py-2 mt-1 pmo-user-dropdown-item text-dark"
+                                href="#" onclick="return false;">
                                 <i class="iconoir-user fs-6"></i> User Profile Details
                             </a>
-                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 px-3 py-2 pmo-user-dropdown-item text-dark" href="#" onclick="return false;">
+                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 px-3 py-2 pmo-user-dropdown-item text-dark"
+                                href="#" onclick="return false;">
                                 <i class="iconoir-lock fs-6"></i> Change Password
                             </a>
                             <hr class="dropdown-divider my-1">
-                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 text-danger px-3 py-2 pmo-user-dropdown-item" href="#" onclick="return false;">
+                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 text-danger px-3 py-2 pmo-user-dropdown-item"
+                                href="#" onclick="return false;">
                                 <i class="iconoir-log-out fs-6"></i> Log Out
                             </a>
                         </div>
@@ -1648,7 +1851,8 @@
                 <!-- PAC Modal Dialog -->
                 <div class="col-lg-7 col-md-6">
                     <div class="visual-card h-100">
-                        <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3" style="letter-spacing: 0.05em;">Secure PAC Verification Modal (#pacModal)</span>
+                        <span class="fs-8 fw-bold text-muted text-uppercase d-block mb-3"
+                            style="letter-spacing: 0.05em;">Secure PAC Verification Modal (#pacModal)</span>
                         <div class="modal-dialog m-0 w-100" style="max-width: 100%;">
                             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
                                 <div class="modal-header bg-white border-bottom-0 pt-4 px-4 pb-0">
@@ -1660,20 +1864,27 @@
                                 <div class="modal-body p-4">
                                     <div class="mb-3">
                                         <label class="form-label text-dark fw-semibold fs-8">Verification Method</label>
-                                        <select class="form-select border-secondary rounded-2 px-3 py-2 fs-8 fw-semibold text-dark">
+                                        <select
+                                            class="form-select border-secondary rounded-2 px-3 py-2 fs-8 fw-semibold text-dark">
                                             <option selected>SMS Personal Authentication Code (PAC)</option>
-                                            <option>SecureSign (PMO PLUS Mobile App)</option>
                                         </select>
                                     </div>
-                                    <div class="d-flex align-items-center gap-2 mb-2">
-                                        <input type="password" class="form-control border-secondary rounded-2 px-3 py-2 fs-7" value="12345678" style="max-width: 200px;" readonly>
-                                        <button type="button" class="btn btn-outline-secondary rounded-pill px-3 fs-8 fw-bold" style="white-space: nowrap;">Request PAC</button>
+                                    <div class="pac-group mb-2">
+                                        <input type="password"
+                                            class="form-control border-secondary fs-7"
+                                            value="12345678" readonly>
+                                        <button type="button"
+                                            class="btn-request-pac">REQUEST PAC</button>
                                     </div>
-                                    <p class="text-secondary fs-8 mb-0">An 8-digit PAC will be sent to registered mobile number <strong>XXX46XXXXX8</strong>.</p>
+                                    <p class="text-secondary fs-8 mb-0">An 8-digit PAC will be sent to registered mobile
+                                        number <strong>XXX46XXXXX8</strong>.</p>
                                 </div>
                                 <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
-                                    <button type="button" class="btn btn-outline-dark rounded-pill px-4 fs-8 fw-bold">Cancel</button>
-                                    <button type="button" class="btn btn-primary rounded-pill px-4 fs-8 fw-bold" style="background-color: #d3112b; border-color: #d3112b;">Verify &amp; Submit</button>
+                                    <button type="button"
+                                        class="btn btn-outline-dark rounded-pill px-4 fs-8 fw-bold">Cancel</button>
+                                    <button type="button" class="btn btn-primary rounded-pill px-4 fs-8 fw-bold"
+                                        style="background-color: #d3112b; border-color: #d3112b;">Verify &amp;
+                                        Submit</button>
                                 </div>
                             </div>
                         </div>
@@ -1693,25 +1904,29 @@
                 <div class="accordion pmo-accordion" id="accordion-demo">
                     <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
                         <h4 class="accordion-header" id="accordion-demo-heading-one">
-                            <button class="accordion-button fs-8 fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-demo-one" aria-expanded="true">
+                            <button class="accordion-button fs-8 fw-bold text-dark" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#accordion-demo-one" aria-expanded="true">
                                 What happens after transaction submission?
                             </button>
                         </h4>
                         <div id="accordion-demo-one" class="accordion-collapse collapse show">
                             <div class="accordion-body fs-8 text-secondary">
-                                Once submitted by a Maker, the request moves to the pending authorisation queue. An authorised Corporate Checker must approve before 4:00 PM for same-day pricing.
+                                Once submitted by a Maker, the request moves to the pending authorisation queue. An
+                                authorised Corporate Checker must approve before 4:00 PM for same-day pricing.
                             </div>
                         </div>
                     </div>
                     <div class="accordion-item border rounded-3 overflow-hidden">
                         <h4 class="accordion-header" id="accordion-demo-heading-two">
-                            <button class="accordion-button collapsed fs-8 fw-bold text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-demo-two" aria-expanded="false">
+                            <button class="accordion-button collapsed fs-8 fw-bold text-dark" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#accordion-demo-two" aria-expanded="false">
                                 Where can I download fund financial statements?
                             </button>
                         </h4>
                         <div id="accordion-demo-two" class="accordion-collapse collapse">
                             <div class="accordion-body fs-8 text-secondary">
-                                Open the Statements tab from the primary navigation to access monthly statements, e-invoices, and annual tax vouchers.
+                                Open the Statements tab from the primary navigation to access monthly statements,
+                                e-invoices, and annual tax vouchers.
                             </div>
                         </div>
                     </div>
@@ -1728,29 +1943,34 @@
 
             <div class="visual-card">
                 <!-- 1. Gateway Segmented Tabs -->
-                <label class="form-label d-block mb-2 fs-8 fw-bold text-dark text-uppercase" style="letter-spacing: 0.05em;">1. Gateway Segmented Tabs (Login / Activation)</label>
+                <label class="form-label d-block mb-2 fs-8 fw-bold text-dark text-uppercase"
+                    style="letter-spacing: 0.05em;">1. Gateway Segmented Tabs (Login / Activation)</label>
                 <div class="gateway-tabs mb-4" style="max-width: 400px;">
                     <button type="button" class="gateway-tab-btn active" id="tab-login">Login</button>
                     <button type="button" class="gateway-tab-btn" id="tab-activate">First-Time Activation</button>
                 </div>
 
                 <!-- 2. Security Alert Popover Badge -->
-                <label class="form-label d-block mb-2 fs-8 fw-bold text-dark text-uppercase" style="letter-spacing: 0.05em;">2. Security Alert Popover Badge</label>
+                <label class="form-label d-block mb-2 fs-8 fw-bold text-dark text-uppercase"
+                    style="letter-spacing: 0.05em;">2. Security Alert Popover Badge</label>
                 <div class="d-flex align-items-center gap-3 mb-4">
-                    <div class="security-alert-badge d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill" style="cursor: pointer;">
+                    <div class="security-alert-badge d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill"
+                        style="cursor: pointer;">
                         <i class="iconoir-warning-triangle text-danger pulse-warning" aria-hidden="true"></i>
                         <span class="fs-8 fw-semibold">Security Advisory: Protect your corporate credentials</span>
                     </div>
                 </div>
 
                 <!-- 3. Footer-Safe Action Region -->
-                <label class="form-label d-block mb-2 fs-8 fw-bold text-dark text-uppercase" style="letter-spacing: 0.05em;">3. Footer-Safe Action Region</label>
+                <label class="form-label d-block mb-2 fs-8 fw-bold text-dark text-uppercase"
+                    style="letter-spacing: 0.05em;">3. Footer-Safe Action Region</label>
                 <div class="pmo-action-region p-3 rounded-3" style="background: #f8fafc; border: 1px solid #e2e8f0;">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                         <button type="button" class="pmo-button pmo-button--secondary">Save as Draft</button>
                         <div class="d-flex gap-2">
                             <button type="button" class="pmo-button pmo-button--quiet">Previous</button>
-                            <button type="button" class="pmo-button pmo-button--primary">Proceed to Authorization</button>
+                            <button type="button" class="pmo-button pmo-button--primary">Proceed to
+                                Authorization</button>
                         </div>
                     </div>
                 </div>
@@ -1758,11 +1978,14 @@
                 <div class="rule-grid">
                     <div class="rule-card">
                         <strong>Gateway Segmented Tabs</strong>
-                        <span>Pill-shaped segmented controls (<code>.gateway-tabs</code> and <code>.gateway-tab-btn</code>) used for Login/Activation switching with elevated white active pill.</span>
+                        <span>Pill-shaped segmented controls (<code>.gateway-tabs</code> and
+                            <code>.gateway-tab-btn</code>) used for Login/Activation switching with elevated white
+                            active pill.</span>
                     </div>
                     <div class="rule-card">
                         <strong>Footer-Safe Action Region</strong>
-                        <span>Multi-step flows standardize on <code>.pmo-action-region</code> with full-width stacked buttons on mobile and aligned buttons on desktop.</span>
+                        <span>Multi-step flows standardize on <code>.pmo-action-region</code> with full-width stacked
+                            buttons on mobile and aligned buttons on desktop.</span>
                     </div>
                 </div>
             </div>
@@ -1780,19 +2003,22 @@
                     <div class="col-md-4">
                         <div class="rule-card h-100">
                             <strong>Spacing Scale</strong>
-                            <span>Standard increments: 4, 8, 12, 16, 24, 32, 48px (<code>0.25–3rem</code>). Use 16px between form fields, 24px–40px card padding, and 32px between module sections.</span>
+                            <span>Standard increments: 4, 8, 12, 16, 24, 32, 48px (<code>0.25–3rem</code>). Use 16px
+                                between form fields, 24px–40px card padding, and 32px between module sections.</span>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="rule-card h-100">
                             <strong>Responsive Containers</strong>
-                            <span>Standard Bootstrap breakpoints (540, 720, 960, 1140, 1320px). Fluid containers (<code>.container-fluid</code>) for high-density financial tables.</span>
+                            <span>Standard Bootstrap breakpoints (540, 720, 960, 1140, 1320px). Fluid containers
+                                (<code>.container-fluid</code>) for high-density financial tables.</span>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="rule-card h-100">
                             <strong>Mobile Baseline</strong>
-                            <span>16px page gutters, vertical field stacking, full-width button actions, and horizontal scroll containment for complex matrices.</span>
+                            <span>16px page gutters, vertical field stacking, full-width button actions, and horizontal
+                                scroll containment for complex matrices.</span>
                         </div>
                     </div>
                 </div>
@@ -1817,10 +2043,10 @@
         }
 
         // Initialize Tooltip & Popover
-        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el, {trigger: 'hover focus'}));
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el, { trigger: 'hover focus' }));
         const popoverEl = document.getElementById('fee-help');
         if (popoverEl) {
-            new bootstrap.Popover(popoverEl, {trigger: 'click focus'});
+            new bootstrap.Popover(popoverEl, { trigger: 'click focus' });
         }
 
         // Search documents demo filter
@@ -1846,7 +2072,7 @@
                 if (!btn || btn.disabled) return;
                 const val = btn.dataset.page;
                 currentPage = Math.max(1, Math.min(3, val === 'previous' ? currentPage - 1 : val === 'next' ? currentPage + 1 : Number(val)));
-                
+
                 pager.querySelectorAll('button').forEach(b => {
                     const isActive = Number(b.dataset.page) === currentPage;
                     b.parentElement.classList.toggle('active', isActive);
@@ -1854,7 +2080,7 @@
                     b.disabled = (b.dataset.page === 'previous' && currentPage === 1) || (b.dataset.page === 'next' && currentPage === 3);
                     b.parentElement.classList.toggle('disabled', b.disabled);
                 });
-                
+
                 const resEl = document.getElementById('pagination-result');
                 if (resEl) {
                     resEl.textContent = `Showing records ${(currentPage - 1) * 5 + 1}–${currentPage * 5} of 15`;
@@ -1868,7 +2094,7 @@
                         'Public Enhanced Bond', 'PB Global Technology', 'Public Mutual Select',
                         'PB Dynamic Allocation', 'Public Regional Sector', 'PB Sustainable Future'
                     ];
-                    recordsList.innerHTML = Array.from({length: 5}, (_, i) => {
+                    recordsList.innerHTML = Array.from({ length: 5 }, (_, i) => {
                         const idx = (currentPage - 1) * 5 + i;
                         return `<li class="list-group-item fs-8">Example record ${idx + 1} (PM-${24081 + idx} · ${sampleFunds[idx] || 'PB Fund'})</li>`;
                     }).join('');
@@ -1905,4 +2131,5 @@
         }
     </script>
 </body>
+
 </html>

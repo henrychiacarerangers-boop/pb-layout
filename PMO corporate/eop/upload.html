@@ -8,14 +8,16 @@
     <link href="../css/bootstrap.min.css" rel="stylesheet">
     <link href="../css/montserrat.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/iconoir.css">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
-    <link rel="stylesheet" href="../css/eop-dashboard.css">
+
 </head>
 
 <body class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="eop" data-pmo-base="..">
@@ -36,7 +38,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0"
                                         href="../unit-trust/dashboard.html" id="eopBrandLink">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -64,18 +66,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -110,7 +112,7 @@
             </div>
         </div>
 
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto" id="eopMainTabs">
@@ -131,11 +133,39 @@
         </header>
     </div>
 
-    <main class="dashboard-content py-4 flex-grow-1">
-        <div class="container">
-            <div class="mb-4">
+    <main class="dashboard-content py-4 flex-grow-1 d-flex flex-column">
+        <div class="container flex-grow-1 d-flex flex-column">
+            <div class="mb-4" id="eopUploadInitialHeader">
                 <h2 class="fw-bold text-dark fs-3 mb-1 pmo-card-inline-title">Upload Contribution</h2>
             </div>
+            <div id="eopUploadPageHeader"
+                class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4 print-hidden d-none">
+                <div class="d-flex align-items-center gap-3">
+                    <a href="upload.html" class="btn-back-circle" id="eopUploadOverviewBack" data-bs-toggle="tooltip"
+                        data-bs-placement="top" aria-label="Back to upload contribution"
+                        title="Back to upload contribution">
+                        <i class="iconoir-nav-arrow-left fs-5 text-dark" aria-hidden="true"></i>
+                    </a>
+                    <div>
+                        <h2 class="fw-bold text-dark fs-3 m-0" id="eopUploadPageTitle">Upload Contribution</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="print-header d-none align-items-center justify-content-between mb-4 pb-3 border-bottom">
+                <div class="d-flex align-items-center">
+                    <img src="../images/logo.png" alt="Public Mutual" height="35">
+                    <div class="ms-3 ps-3 border-start border-2 d-flex align-items-center pmo-border-dee2e6-height">
+                        <img src="../images/pmo-logo-corporate.png" alt="PMO" height="25">
+                    </div>
+                </div>
+                <div class="text-end">
+                    <div class="fw-bold fs-7 text-dark" id="eopUploadPrintTitle">EOP upload contribution</div>
+                    <div class="text-muted fs-9" id="eopUploadPrintDateTime">08 May 2026, 09:15:00</div>
+                </div>
+            </div>
+
+
 
             <div class="card border-0 shadow-sm rounded-4 bg-white p-4 p-md-5" id="eopUploadFormCard">
 
@@ -151,79 +181,263 @@
                     </div>
                 </div>
 
-                <div class="border border-2 border-dashed rounded-3 p-5 text-center mb-4 eop-upload-dropzone"
-                    id="eopUploadDropZone"
-                    style="border-color: #dddddd !important; background: #f8fafc; border-radius: 12px !important; transition: all 0.3s ease;">
+                <div class="border border-2 border-dashed rounded-3 p-5 text-center mb-4 eop-upload-dropzone pmo-border-dddddd"
+                    id="eopUploadDropZone">
                     <i class="iconoir-cloud-upload fs-1 text-muted mb-2" aria-hidden="true"></i>
                     <p class="fw-semibold text-dark mb-1">Drag &amp; drop CSV here</p>
                     <p class="fs-8 text-muted mb-2">or choose a file</p>
                     <p class="fs-8 fw-semibold text-dark mb-0" id="eopUploadSelectedName"><span
                             class="text-muted fw-normal">No file selected</span></p>
-                    <input type="file" class="d-none" id="eopUploadFileInput" accept=".csv,text/csv">
-                    <button type="button" class="btn btn-dark rounded-pill mt-3 fs-8 fw-semibold"
-                        style="transition: all 0.3s ease;" id="eopUploadPickBtn">Choose CSV</button>
+
+                    <a class="btn btn-dark rounded-pill mt-3 fs-8 fw-semibold pmo-transition-all-0-3s-ease"
+                        id="eopUploadPickBtn" role="link" tabindex="0" data-inert-file-action>Choose CSV</a>
                 </div>
 
-                <div class="d-flex flex-wrap gap-2 align-items-center">
-                    <button type="button"
-                        class="btn btn-danger rounded-pill fs-8 fw-semibold d-inline-flex align-items-center gap-2"
-                        style="transition: all 0.3s ease;" id="eopUploadSubmitBtn">
-                        <span class="spinner-border spinner-border-sm d-none" id="eopUploadSubmitSpinner" role="status"
-                            aria-hidden="true"></span>
-                        <span id="eopUploadSubmitLabel">Upload &amp; Validate</span>
+
+            </div>
+            <div class="col-12 pmo-action-region print-hidden" id="eopUploadFormActions">
+                <div class="pmo-action-bar">
+
+                    <button type="button" class="pmo-button pmo-button--primary" id="eopUploadSubmitBtn">
+                        Upload <i class="iconoir-nav-arrow-right" aria-hidden="true"></i>
                     </button>
-                    <button type="button"
-                        class="btn btn-outline-secondary rounded-pill fs-8 fw-semibold d-inline-flex align-items-center gap-2"
-                        style="transition: all 0.3s ease;" id="eopUploadResetBtn">Clear</button>
                 </div>
             </div>
 
-            <div class="card border-0 shadow-sm rounded-4 bg-white p-4 p-md-5 mt-4 d-none" id="eopUploadResultCard"
-                aria-live="polite">
-                <div class="d-flex align-items-center gap-2 mb-4">
-                    <span class="badge rounded-pill fs-8 fw-semibold px-3 py-2 eop-upload-status-badge"
-                        id="eopUploadResultStatusBadge">Completed</span>
-                    <h3 class="fw-bold text-dark fs-5 mb-0">Upload Result</h3>
+            <section id="eopUploadReviewCard" class="row g-4 flex-grow-1 d-none" aria-labelledby="eopUploadReviewTitle">
+                <div class="col-lg-12">
+                    <div class="card border-0 shadow-sm rounded-4 bg-white mb-4">
+                        <div class="card-body p-4">
+                            <!-- Section 1: Request Overview -->
+                            <h5
+                                class="fw-bold text-dark mb-3 pb-2 border-bottom d-flex align-items-center justify-content-between">
+                                <span>Request Overview</span>
+                            </h5>
+                            <div class="table-responsive mb-4 pmo-table-frame">
+                                <table class="pmo-data-table pmo-data-table--details">
+                                    <tbody>
+                                        <tr>
+                                            <td>Reference No.</td>
+                                            <td id="eopUploadReviewRef">EOP-UP-DEMO-001</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Request Date &amp; Time</td>
+                                            <td id="eopUploadReviewPreparedDt">2026/05/08 09:12:44</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Prepared By</td>
+                                            <td id="eopUploadReviewPreparer">Siti Aminah</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h5 class="fw-bold text-dark mb-3 pb-2 border-bottom mt-4">Contribution &amp; Amount Details
+                            </h5>
+                            <div class="table-responsive mb-4 pmo-table-frame">
+                                <table class="pmo-data-table pmo-data-table--details">
+                                    <tbody>
+
+                                        <tr>
+                                            <td>Contribution type</td>
+                                            <td>Salary Deduction (IND)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>No. of Employees</td>
+                                            <td>3</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Total Amount (MYR)</td>
+                                            <td class="text-success">MYR 1,050.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <h5 id="eopUploadReviewTitle" tabindex="-1"
+                                class="fw-bold text-dark mb-3 pb-2 border-bottom mt-4 d-flex align-items-center justify-content-between">
+                                <span>Employee Contributions List</span>
+                                <span class="badge bg-secondary bg-opacity-10 text-dark rounded-pill fs-8 fw-semibold">3
+                                    Employees</span>
+                            </h5>
+                            <div class="table-responsive mb-4 pmo-table-frame pmo-max-height-380px">
+                                <table class="pmo-data-table">
+                                    <thead class="sticky-top">
+                                        <tr>
+                                            <th class="ps-3 py-3" scope="col">Name</th>
+                                            <th class="py-3" scope="col">NRIC No.</th>
+                                            <th class="py-3" scope="col">Fund Name</th>
+                                            <th class="py-3" scope="col">Contribution Type</th>
+                                            <th class="pe-3 py-3" scope="col">Amount (MYR)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Ahmad bin Ridzuan</td>
+                                            <td class="py-3 text-secondary font-monospace">860512-14-5531</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-SR</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 350.00</td>
+                                        </tr>
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Tan Kah Sheng</td>
+                                            <td class="py-3 text-secondary font-monospace">891104-08-6623</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-EQF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 350.00</td>
+                                        </tr>
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Priyah a/p Ganesan</td>
+                                            <td class="py-3 text-secondary font-monospace">920215-10-5884</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-GRF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 350.00</td>
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <dl class="row mb-0 fs-8">
-                    <dt class="col-sm-4 col-md-3 text-muted fw-semibold py-2">Status</dt>
-                    <dd class="col-sm-8 col-md-9 fw-bold text-dark py-2 mb-0" id="eopUploadResultStatus">Completed</dd>
-                    <dt class="col-sm-4 col-md-3 text-muted fw-semibold py-2 border-top">Reference no.</dt>
-                    <dd class="col-sm-8 col-md-9 fw-semibold text-dark py-2 mb-0 border-top" id="eopUploadResultRef">—
-                    </dd>
-                    <dt class="col-sm-4 col-md-3 text-muted fw-semibold py-2 border-top">Date / time</dt>
-                    <dd class="col-sm-8 col-md-9 text-dark py-2 mb-0 border-top" id="eopUploadResultDateTime">—</dd>
-                    <dt class="col-sm-4 col-md-3 text-muted fw-semibold py-2 border-top">Scheme type</dt>
-                    <dd class="col-sm-8 col-md-9 text-dark py-2 mb-0 border-top" id="eopUploadResultscheme">—</dd>
-                    <dt class="col-sm-4 col-md-3 text-muted fw-semibold py-2 border-top">Contribution type</dt>
-                    <dd class="col-sm-8 col-md-9 text-dark py-2 mb-0 border-top" id="eopUploadResultContribution">—</dd>
-                    <dt class="col-sm-4 col-md-3 text-muted fw-semibold py-2 border-top">No. of employee(s)</dt>
-                    <dd class="col-sm-8 col-md-9 text-dark py-2 mb-0 border-top" id="eopUploadResultEmpCount">—</dd>
-                    <dt class="col-sm-4 col-md-3 text-muted fw-semibold py-2 border-top">Amount total (MYR)</dt>
-                    <dd class="col-sm-8 col-md-9 fw-bold text-dark py-2 mb-0 border-top" id="eopUploadResultAmount">—
-                    </dd>
-                </dl>
-                <p class="fs-8 text-muted mt-4 mb-0 pt-3 border-top" id="eopUploadResultDisclaimer">
-                    * The request is not complete until payment is received by Public Mutual.
-                </p>
-                <button type="button" class="btn btn-outline-dark rounded-pill mt-4 fs-8 fw-semibold"
-                    style="transition: all 0.3s ease;" id="eopUploadAnotherBtn">Upload another file</button>
+                <div class="col-12 pmo-action-region print-hidden">
+                    <div class="pmo-action-bar">
+                        <button type="button" class="pmo-button pmo-button--secondary"
+                            id="eopUploadBackBtn">Back</button>
+                        <button type="button" class="pmo-button pmo-button--primary"
+                            id="eopUploadProceedBtn">Proceed</button>
+                    </div>
+                </div>
+            </section>
+
+            <div id="eopUploadResultCard" class="d-none py-3 my-2">
+                <div class="mx-auto pmo-max-width-820px">
+                    <div class="card pmo-card border-0 shadow-sm rounded-4 bg-white overflow-hidden mb-4">
+                        <div class="card-body pmo-card__body p-4">
+
+                            <div class="pmo-outcome-header">
+                                <div class="pmo-outcome-icon pmo-outcome-icon--success pmo-background-12a833"
+                                    id="eopUploadDoneIconWrap">
+                                    <i class="iconoir-check" id="eopUploadDoneIcon" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <h4 class="pmo-outcome-title" id="eopUploadSuccessTitle" tabindex="-1">Upload
+                                        Contribution Successful</h4>
+                                    <p class="pmo-outcome-copy" id="eopUploadResultDisclaimer">This request is not
+                                        complete
+                                        until payment is received by Public Mutual.</p>
+                                </div>
+                            </div>
+
+                            <!-- Structured Receipt Details Table -->
+                            <div class="pmo-table-frame rounded-3 border overflow-hidden mb-2">
+                                <!-- Section 1 Header -->
+                                <div
+                                    class="bg-light px-2 py-2 border-bottom d-flex align-items-center justify-content-between">
+                                    <span class="fw-bold fs-8 text-dark text-uppercase letter-spacing-1">Request
+                                        Details</span>
+
+                                </div>
+                                <table class="pmo-data-table pmo-data-table--details mb-0">
+                                    <tbody>
+                                        <tr>
+                                            <td class="pmo-width-40pct">Reference No.</td>
+                                            <td class="fw-bold text-dark" id="eopUploadResultRef">EOP-UP-DEMO-001</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Date &amp; Time</td>
+                                            <td class="pmo-table-date text-dark" id="eopUploadRequestDateTime">
+                                                2026/05/08 09:12:44
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Contribution Type</td>
+                                            <td class="text-dark" id="eopUploadResultContribution">Salary Deduction
+                                                (IND)
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>No. of Employees</td>
+                                            <td class="text-dark" id="eopUploadResultEmpCount">3</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Total Amount (MYR)</td>
+                                            <td class="fw-bold text-success" id="eopUploadResultAmount">MYR 1,050.00
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <!-- Section 2 Header -->
+                                <div class="bg-light px-3 py-2 border-top border-bottom">
+                                    <span class="fw-bold fs-8 text-dark text-uppercase letter-spacing-1">Upload
+                                        Details</span>
+                                </div>
+                                <table class="pmo-data-table pmo-data-table--details mb-0">
+                                    <tbody>
+                                        <tr>
+                                            <td class="pmo-width-40pct">Status</td>
+                                            <td>
+                                                <span class="pmo-status pmo-status--success"
+                                                    id="eopUploadResultStatus">Successful</span>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Uploaded Date/Time</td>
+                                            <td class="pmo-table-date text-dark" id="eopUploadResultDateTime">08 May
+                                                2026,
+                                                09:15:00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="pmo-action-bar print-hidden">
+                        <a class="pmo-button pmo-button--secondary" id="eopUploadDonePrintBtn" role="link" tabindex="0"
+                            data-inert-file-action>
+                            <i class="iconoir-printer" aria-hidden="true"></i> Print
+                        </a>
+                        <button type="button" class="pmo-button pmo-button--secondary"
+                            onclick="location.href='dashboard.html'">Back
+                            to Dashboard</button>
+                        <button type="button" class="pmo-button pmo-button--danger" id="eopUploadAnotherBtn">Upload
+                            another file</button>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
 
     <div id="pmoShellFooterMount">
-        <footer class="bottom-footer mt-auto">
+        <footer class="bottom-footer mt-auto print-hidden">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -237,7 +451,7 @@
             aria-labelledby="eopSidebarUserName">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -245,17 +459,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="eopSidebarUserName"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="eopSidebarUserName">Ahmad
+                        Razak bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -368,8 +582,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -412,9 +626,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -481,8 +695,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -501,8 +715,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"
@@ -546,6 +760,38 @@
     <script defer src="../js/app/layout-active.js"></script>
     <script defer src="../js/app/eop-nav-active.js"></script>
     <script src="../js/app/eop-pages.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const byId = id => document.getElementById(id);
+            document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(element => {
+                if (window.bootstrap?.Tooltip) new bootstrap.Tooltip(element);
+            });
+            const cards = ['eopUploadFormCard', 'eopUploadReviewCard', 'eopUploadResultCard'];
+            function showStep(index, focusId) {
+                cards.forEach((id, step) => byId(id).classList.toggle('d-none', step !== index));
+                byId('eopUploadFormActions').classList.toggle('d-none', index !== 0);
+                byId('eopUploadPageHeader').classList.toggle('d-none', index !== 1);
+                byId('eopUploadInitialHeader').classList.toggle('d-none', index !== 0);
+                byId('eopUploadPageTitle').textContent = index === 1 ? 'Upload Info' : 'Upload Contribution';
+                byId(focusId).focus({ preventScroll: true });
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+            byId('eopUploadSubmitBtn').addEventListener('click', () => showStep(1, 'eopUploadReviewTitle'));
+            byId('eopUploadOverviewBack').addEventListener('click', event => {
+                event.preventDefault();
+                showStep(0, 'eopUploadSubmitBtn');
+            });
+            byId('eopUploadBackBtn').addEventListener('click', () => showStep(0, 'eopUploadSubmitBtn'));
+            byId('eopUploadProceedBtn').addEventListener('click', () => {
+                const wrap = byId('eopUploadDoneIconWrap');
+                wrap.style.backgroundColor = '#12a833';
+                wrap.style.boxShadow = '0 6px 16px rgba(18, 168, 51, 0.25)';
+                byId('eopUploadDoneIcon').className = 'iconoir-check text-white';
+                showStep(2, 'eopUploadSuccessTitle');
+            });
+            byId('eopUploadAnotherBtn').addEventListener('click', () => showStep(0, 'eopUploadSubmitBtn'));
+        });
+    </script>
 </body>
 
 </html>

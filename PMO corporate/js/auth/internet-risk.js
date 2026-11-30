@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const btnSpinner = document.getElementById('btnSpinner');
 
     const btnRequestPac = document.getElementById('btn-request-pac');
+    const pacMessage = document.getElementById('pac-message');
     const pacInput = document.getElementById('pacInput');
     const pacError = document.getElementById('pac-error');
     const pacSuccess = document.getElementById('pac-success');
@@ -111,6 +112,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     smsToast.classList.add('d-none');
                 }, 500);
             }, 8000);
+
+            // Update text inside pac-message box
+            if (pacMessage) {
+                pacMessage.innerHTML = 'PAC Sent to XXX12XXXXX3<br>Security Number: QD5788156';
+            }
 
             // Trigger input event to run validation instantly
             pacInput.dispatchEvent(new Event('input'));

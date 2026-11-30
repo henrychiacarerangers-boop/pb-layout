@@ -8,64 +8,20 @@
     <link href="../css/bootstrap.min.css" rel="stylesheet">
     <link href="../css/montserrat.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/iconoir.css">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
-    <link rel="stylesheet" href="../css/eop-dashboard.css">
-    <style>
-        /* Custom risk range slider thumb styles */
-        .custom-risk-range {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 8px;
-            border-radius: 4px;
-            background: linear-gradient(to right, #00e676, #ffd600, #ff9100, #d50000);
-            outline: none;
-        }
 
-        .custom-risk-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #0d6efd;
-            /* Premium blue handle */
-            border: 2px solid #fff;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-            cursor: pointer;
-            transition: transform 0.1s ease;
-        }
-
-        .custom-risk-range::-webkit-slider-thumb:hover {
-            transform: scale(1.15);
-        }
-
-        .custom-risk-range::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #0d6efd;
-            border: 2px solid #fff;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-            cursor: pointer;
-            transition: transform 0.1s ease;
-        }
-
-        .custom-risk-range::-moz-range-thumb:hover {
-            transform: scale(1.15);
-        }
-    </style>
-    <link rel="stylesheet" href="../css/table-system.css">
 </head>
 
-<body class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="analytics"
-    data-pmo-base="..">
+<body data-pmo-page="analytics/eop" class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true"
+    data-pmo-portal="analytics" data-pmo-base="..">
 
     <div class="top-landing-wrapper position-relative">
         <div class="pmo-shell-topnav-bleed w-100">
@@ -84,7 +40,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0"
                                         href="../unit-trust/dashboard.html" id="analyticsBrandLink">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -112,19 +68,19 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
                                         <span class="fs-8 fw-semibold d-none d-sm-inline"
                                             id="analyticsNavUserLabel"></span>
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -160,7 +116,7 @@
         </div>
 
 
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto">
@@ -188,20 +144,15 @@
                         <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">
                             <h5 class="fw-bold text-dark fs-6 mb-0">Further filter by </h5>
                             <button
-                                class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center"
-                                style="width: 28px; height: 28px; border-color: #dee2e6;">
+                                class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center pmo-size-28px-by-28px">
                                 <i class="iconoir-nav-arrow-left fs-6 text-dark"></i>
                             </button>
                         </div>
 
                         <!-- Show Funds Selector -->
-                        <div class="mb-4 position-relative pt-1">
-                            <label class="form-label text-muted fs-8 fw-semibold mb-0"
-                                style="background: white; padding: 0 6px; position: absolute; top: -5px; left: 12px; z-index: 5;">Show
-                                Funds</label>
-                            <select
-                                class="form-select rounded-3 fs-8 py-2.5 text-dark border-secondary border-opacity-50 fw-medium"
-                                style="font-weight: 500;">
+                        <div class="mb-4">
+                            <label class="form-label mb-2">Show Funds</label>
+                            <select class="form-select text-dark fw-medium">
                                 <option selected>All Funds</option>
                                 <option>My Favourites Only</option>
                                 <option>Islamic Funds</option>
@@ -212,12 +163,10 @@
                         <!-- Search Bar -->
                         <div class="mb-4">
                             <div class="input-group">
-                                <input type="text" class="form-control fs-8 py-2.5 border-secondary border-opacity-50"
-                                    placeholder="Fund Name or Abbreviation" aria-label="Search funds">
-                                <button
-                                    class="btn btn-secondary px-3 d-flex align-items-center border-secondary border-opacity-50"
-                                    type="button"
-                                    style="background-color: #5d678e; border-color: #5d678e; color: white;">
+                                <input type="search" class="form-control" placeholder="Fund Name or Abbreviation"
+                                    aria-label="Search funds">
+                                <button class="btn btn-primary px-3 d-flex align-items-center" type="button"
+                                    aria-label="Search">
                                     <i class="iconoir-search fs-6"></i>
                                 </button>
                             </div>
@@ -249,9 +198,7 @@
 
                         <!-- Geographical Exposure Dropdown -->
                         <div class="mb-3">
-                            <select
-                                class="form-select rounded-3 fs-8 py-2.5 text-dark border-secondary border-opacity-50 fw-medium"
-                                style="font-weight: 500;">
+                            <select class="form-select text-dark fw-medium">
                                 <option value="Local" selected>Local</option>
                                 <option value="Local with Foreign">Local with Foreign
                                 </option>
@@ -287,16 +234,15 @@
                         <!-- Risk Level Section -->
                         <div class="mb-4">
                             <div class="fw-bold text-dark fs-8 mb-2">Risk Level Up to</div>
-                            <div class="position-relative px-1" style="height: 50px;">
+                            <div class="position-relative px-1 pmo-height-50px">
                                 <input type="range" class="form-range custom-risk-range w-100" min="1" max="5" step="1"
                                     value="5" id="riskRange">
-                                <div class="position-absolute translate-middle-x mt-2 text-center" id="riskBubble"
-                                    style="left: 100%; top: 12px; transition: left 0.1s ease-out;">
-                                    <div class="px-2 py-0.5 bg-white border border-dark rounded-3 fw-bold fs-8 position-relative shadow-sm"
-                                        style="min-width: 28px;">
+                                <div class="position-absolute translate-middle-x mt-2 text-center pmo-left-100pct"
+                                    id="riskBubble">
+                                    <div
+                                        class="px-2 py-0.5 bg-white border border-dark rounded-3 fw-bold fs-8 position-relative shadow-sm pmo-min-width-28px">
                                         <span id="riskBubbleValue">5</span>
-                                        <div class="position-absolute start-50 translate-middle-x"
-                                            style="width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 5px solid #000; top: -6px;">
+                                        <div class="position-absolute start-50 translate-middle-x pmo-width-0">
                                         </div>
                                     </div>
                                 </div>
@@ -305,8 +251,9 @@
 
                         <!-- Reset Button -->
                         <div class="mt-2">
-                            <button class="btn btn-outline-secondary w-100 rounded-pill py-2 fs-8 fw-semibold"
-                                style="border-color: #dee2e6; color: #333;" id="btnResetFilters">
+                            <button
+                                class="btn btn-outline-secondary w-100 rounded-pill py-2 fs-8 fw-semibold pmo-border-dee2e6-color"
+                                id="btnResetFilters">
                                 Reset
                             </button>
                         </div>
@@ -340,17 +287,10 @@
 
                         <!-- Subtabs Row (Unit Trust / Private Retirement Scheme) -->
                         <!-- <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between g-3 mt-3">
-                            
+
 
                            Interactive Buttons on Same Row -->
-                        <!-- <div class="d-flex align-items-center gap-2">
-                                <button class="btn d-flex align-items-center gap-2 rounded-pill px-3 py-1.5 fs-8 text-white fw-bold transition-all" style="background-color: #0E0D3B; border: none;" id="btnFavourites">
-                                    <i class="iconoir-star-solid text-warning fs-6"></i> My Favourites
-                                </button>
-                                <button class="btn d-flex align-items-center gap-2 rounded-pill px-3 py-1.5 fs-8 text-muted border bg-light transition-all" id="btnCompare">
-                                    Compare Funds <span class="badge bg-secondary rounded-circle px-2 py-1 fs-9 ms-1 text-white">0</span>
-                                </button>
-                            </div> -->
+
                         <!-- </div> -->
                         <!-- Performance Table Card -->
                         <div class="border rounded-4 overflow-hidden mb-4">
@@ -395,8 +335,7 @@
                                                         <a href="../eop/prs_fund_detail.html?code=PRS-ISEQF"
                                                             class="text-uppercase mb-1 pmo-table-link">PRS
                                                             ISLAMIC STRATEGIC EQUITY</a>
-                                                        <span class="d-block"
-                                                            style="font-size: 0.7rem;">PRS-ISEQF</span>
+                                                        <span class="d-block pmo-text-size-0-7rem">PRS-ISEQF</span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -425,7 +364,7 @@
                                                         <a href="../eop/prs_fund_detail.html?code=PRS-IGRF"
                                                             class="text-uppercase mb-1 pmo-table-link">PRS
                                                             ISLAMIC GROWTH</a>
-                                                        <span class="d-block" style="font-size: 0.7rem;">PRS-IGRF</span>
+                                                        <span class="d-block pmo-text-size-0-7rem">PRS-IGRF</span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -454,7 +393,7 @@
                                                         <a href="../eop/prs_fund_detail.html?code=PRS-MDF"
                                                             class="text-uppercase mb-1 pmo-table-link">PRS
                                                             MODERATE</a>
-                                                        <span class="d-block" style="font-size: 0.7rem;">PRS-MDF</span>
+                                                        <span class="d-block pmo-text-size-0-7rem">PRS-MDF</span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -483,7 +422,7 @@
                                                         <a href="../eop/prs_fund_detail.html?code=PRS-GRF"
                                                             class="text-uppercase mb-1 pmo-table-link">PRS
                                                             GROWTH</a>
-                                                        <span class="d-block" style="font-size: 0.7rem;">PRS-GRF</span>
+                                                        <span class="d-block pmo-text-size-0-7rem">PRS-GRF</span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -512,7 +451,7 @@
                                                         <a href="../eop/prs_fund_detail.html?code=PRS-SEQF"
                                                             class="text-uppercase mb-1 pmo-table-link">PRS
                                                             STRATEGIC EQUITY</a>
-                                                        <span class="d-block" style="font-size: 0.7rem;">PRS-SEQF</span>
+                                                        <span class="d-block pmo-text-size-0-7rem">PRS-SEQF</span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -541,7 +480,7 @@
                                                         <a href="../eop/prs_fund_detail.html?code=PRS-IMDF"
                                                             class="text-uppercase mb-1 pmo-table-link">PRS
                                                             ISLAMIC MODERATE</a>
-                                                        <span class="d-block" style="font-size: 0.7rem;">PRS-IMDF</span>
+                                                        <span class="d-block pmo-text-size-0-7rem">PRS-IMDF</span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -570,7 +509,7 @@
                                                         <a href="../eop/prs_fund_detail.html?code=PRS-EQF"
                                                             class="text-uppercase mb-1 pmo-table-link">PRS
                                                             EQUITY</a>
-                                                        <span class="d-block" style="font-size: 0.7rem;">PRS-EQF</span>
+                                                        <span class="d-block pmo-text-size-0-7rem">PRS-EQF</span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -599,7 +538,7 @@
                                                         <a href="../eop/prs_fund_detail.html?code=PRS-CVF"
                                                             class="text-uppercase mb-1 pmo-table-link">PRS
                                                             CONSERVATIVE</a>
-                                                        <span class="d-block" style="font-size: 0.7rem;">PRS-CVF</span>
+                                                        <span class="d-block pmo-text-size-0-7rem">PRS-CVF</span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -628,7 +567,7 @@
                                                         <a href="../eop/prs_fund_detail.html?code=PRS-ICVF"
                                                             class="text-uppercase mb-1 pmo-table-link">PRS
                                                             ISLAMIC CONSERVATIVE</a>
-                                                        <span class="d-block" style="font-size: 0.7rem;">PRS-ICVF</span>
+                                                        <span class="d-block pmo-text-size-0-7rem">PRS-ICVF</span>
                                                     </div>
                                                 </div>
                                             </td>
@@ -675,7 +614,7 @@
                                                 2026</strong> (source: Lipper, latest
                                             update).
                                         </li>
-                                        <li class="text-muted" style="text-align: justify;">
+                                        <li class="text-muted pmo-text-align-justify">
                                             The Volatility Factor (VF) means there is a
                                             possibility for the fund in
                                             generating an upside return or downside
@@ -722,15 +661,21 @@
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS
@@ -745,7 +690,7 @@
             id="analyticsSidebarOffcanvas" aria-labelledby="analyticsSidebarUserName">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -753,19 +698,18 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="analyticsSidebarUserName"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="analyticsSidebarUserName">
                         Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)
                     </div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit
                         Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
@@ -881,8 +825,7 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
                         Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
@@ -927,9 +870,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -997,8 +940,7 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
                         Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
@@ -1020,8 +962,7 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
                         System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"

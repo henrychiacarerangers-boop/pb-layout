@@ -12,61 +12,20 @@
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="../css/iconoir.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
 
-    <style>
-        .brand-text-red {
-            color: var(--brand-red, #dc3545) !important;
-        }
-
-        /* Print styles for summary printing */
-        @media print {
-            body {
-                background: white !important;
-                color: black !important;
-            }
-
-            .top-landing-wrapper,
-            .custom-sidebar,
-            .offcanvas,
-            .bottom-footer,
-            #btn-action-row,
-            .navbar,
-            .dashboard-header,
-            #pac-verification-card,
-            .print-hidden {
-                display: none !important;
-            }
-
-            main {
-                padding-top: 0 !important;
-                margin-top: 0 !important;
-            }
-
-            .card {
-                border: 1px solid #dee2e6 !important;
-                box-shadow: none !important;
-                margin-bottom: 20px !important;
-            }
-
-            .print-header {
-                display: flex !important;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="../css/table-system.css">
-    <link rel="stylesheet" href="../css/design-tokens.css">
-    <link rel="stylesheet" href="../css/pmo-core.css">
 </head>
 
-<body class="pmo-app-shell bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="ut"
-    data-pmo-base=".." data-pmo-footer-print="1">
+<body data-pmo-style="ut-authorisation" class="pmo-app-shell bg-light d-flex flex-column min-vh-100"
+    data-pmo-shell="true" data-pmo-portal="ut" data-pmo-base=".." data-pmo-footer-print="1">
 
     <!-- Top Landing Section -->
     <div class="top-landing-wrapper position-relative">
@@ -88,7 +47,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0" href="dashboard.html"
                                         id="pmoShellBrandUt">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -116,18 +75,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -162,7 +121,7 @@
         </div>
 
         <!-- Header Section -->
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto">
@@ -208,10 +167,10 @@
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button" onclick="window.print()"
-                        class="btn btn-outline-dark pmo-btn-toolbar pmo-button pmo-button--secondary">
+                    <a class="btn btn-outline-dark pmo-btn-toolbar pmo-button pmo-button--secondary" role="link"
+                        tabindex="0" data-inert-file-action>
                         <i class="iconoir-printer"></i> Print
-                    </button>
+                    </a>
                 </div>
             </div>
 
@@ -219,15 +178,14 @@
             <div class="print-header d-none align-items-center justify-content-between mb-4 pb-3 border-bottom">
                 <div class="d-flex align-items-center">
                     <img src="../images/logo.png" alt="Public Mutual" height="35">
-                    <div class="ms-3 ps-3 border-start border-2 h-100 d-flex align-items-center"
-                        style="border-color: #dee2e6 !important; height: 30px !important;">
+                    <div class="ms-3 ps-3 border-start border-2 h-100 d-flex align-items-center pmo-border-dee2e6">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO Logo" height="25">
                     </div>
                 </div>
                 <div class="text-end">
-                    <div class="fw-bold fs-7 text-dark">Top-Up Investment Authorisation Advice</div>
+                    <div class="fw-bold fs-7 text-dark">Top-Up Investment Authorisation</div>
                     <div class="text-muted fs-9">Corporate Public Mutual Online</div>
-                    <div class="text-muted fs-9" id="printDateTime"></div>
+                    <div class="text-muted fs-9" id="printDateTime">08 May 2026, 09:15:00</div>
                 </div>
             </div>
 
@@ -257,13 +215,13 @@
                                 <table class="pmo-data-table pmo-data-table--details mb-0">
                                     <tbody>
                                         <tr>
-                                            <td style="width: 38%;">Reference No.</td>
+                                            <td class="pmo-width-38pct">Reference No.</td>
                                             <td class="fw-bold text-dark" id="refNoDisplay">UT26000000000195</td>
                                         </tr>
                                         <tr>
                                             <td>Request Date &amp; Time</td>
-                                            <td id="requestDateDisplay" class="pmo-table-date text-dark">2026/04/10
-                                                14:15:22</td>
+                                            <td id="requestDateDisplay" class="pmo-table-date text-dark">2026/11/30
+                                                10:23:03</td>
                                         </tr>
                                         <tr>
                                             <td>Fund Name</td>
@@ -282,7 +240,7 @@
                                             <td class="text-dark">
 
                                                 <img id="riskIconDisplay" src="../images/icon/risk-level/icon_risk2.png"
-                                                    alt="Risk 2" style="height: 20px;">
+                                                    alt="Risk 2" class="pmo-height-20px">
                                                 <span id="riskLabelDisplay" class="fs-8 text-dark">Risk 2 - Low</span>
 
                                             </td>
@@ -297,16 +255,16 @@
                                 <table class="pmo-data-table pmo-data-table--details mb-0">
                                     <tbody>
                                         <tr>
-                                            <td style="width: 38%;">Current Unit Balance</td>
-                                            <td class="fw-bold text-dark" id="totalUnitsDisplay">150,000.00</td>
+                                            <td class="pmo-width-38pct">Current Unit Balance</td>
+                                            <td class="fw-bold text-dark" id="totalUnitsDisplay">974.69.00</td>
                                         </tr>
                                         <tr>
                                             <td>Top-Up Units to Credit</td>
-                                            <td class="fw-bold text-dark" id="topupUnitsDisplay">45,454.55</td>
+                                            <td class="fw-bold text-dark" id="topupUnitsDisplay">95,174.64</td>
                                         </tr>
                                         <tr>
                                             <td>Total Balance Units After Top-Up</td>
-                                            <td class="fw-bold text-dark" id="afterTopupDisplay">195,454.55</td>
+                                            <td class="fw-bold text-dark" id="afterTopupDisplay">280,174.64</td>
                                         </tr>
                                         <tr>
                                             <td>Investment Amount</td>
@@ -342,7 +300,7 @@
                                 </div>
                                 <div class="mb-3">
                                     <div class="text-muted fs-9 mb-1">Units to Credit</div>
-                                    <div class="fw-bold fs-8 text-dark" id="topupUnitsDisplay2">45,454.55</div>
+                                    <div class="fw-bold fs-8 text-dark" id="topupUnitsDisplay2">95,174.64</div>
                                 </div>
 
                             </div>
@@ -365,17 +323,23 @@
 
     <!-- Footer (partials/footer-portal.html) -->
     <div id="pmoShellFooterMount">
-        <footer class="bottom-footer mt-auto">
+        <footer class="bottom-footer mt-auto print-hidden">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -391,7 +355,7 @@
             aria-labelledby="sidebarMenuLabel">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -399,17 +363,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="sidebarMenuLabel"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="sidebarMenuLabel">Ahmad Razak
+                        bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -522,8 +486,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -566,9 +530,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -635,8 +599,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -655,8 +619,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"
@@ -699,152 +663,8 @@
     <!-- Bootstrap Bundle with Popper -->
     <script src="../js/bootstrap.bundle.min.js"></script>
     <script defer src="../js/app/layout-active.js"></script>
-    <script>
-        // Initialize tooltips and populate mock data
-        document.addEventListener('DOMContentLoaded', function () {
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-                let options = {};
-                if (tooltipTriggerEl.tagName === 'TD') {
-                    options.offset = [0, -10];
-                }
-                return new bootstrap.Tooltip(tooltipTriggerEl, options);
-            });
+    <script defer src="../js/app/unit-trust-demo.js"></script>
 
-            // Get query params
-            const urlParams = new URLSearchParams(window.location.search);
-            const refParam = urlParams.get('ref') || 'UT26000000000195';
-
-            // Dynamic Mock Data for Pending Top-Up Investment requests
-            const tribesData = {
-                'UT26000000000195': {
-                    fund: 'PB FIXED INCOME FUND',
-                    account: '094766567',
-                    category: 'Bond/Fixed Income',
-                    riskIcon: '../images/icon/risk-level/icon_risk2.png',
-                    riskLabel: 'Risk 2 - Low',
-                    totalUnits: '974.69.00',
-                    topupUnits: '95,174.64',
-                    afterTopup: '280,174.64',
-                    amount: 'MYR 100,000.00',
-                    impact: 'Increases PB FIXED INCOME holdings by 51.4%'
-                },
-                'UT26000000000196': {
-                    fund: 'PUBLIC e-CASH DEPOSIT FUND - CLASS B',
-                    account: '094766508',
-                    category: 'Money Market',
-                    riskIcon: '../images/icon/risk-level/icon_risk1.png',
-                    riskLabel: 'Risk 1 - Very Low',
-                    totalUnits: '17,883.37',
-                    topupUnits: '49,860.39',
-                    afterTopup: '209,860.39',
-                    amount: 'MYR 50,000.00',
-                    impact: 'Increases e-CASH DEPOSIT holdings by 31.2%'
-                },
-                'UT26000000000197': {
-                    fund: 'PB CASH MANAGEMENT FUND - CLASS B',
-                    account: '148822319',
-                    category: 'Money Market',
-                    riskIcon: '../images/icon/risk-level/icon_risk1.png',
-                    riskLabel: 'Risk 1 - Very Low',
-                    totalUnits: '50,000.00',
-                    topupUnits: '20,008.00',
-                    afterTopup: '70,008.00',
-                    amount: 'MYR 20,000.00',
-                    impact: 'Increases PB CASH MANAGEMENT holdings by 40.0%'
-                },
-                'UT26000000000198': {
-                    fund: 'PB FIXED INCOME FUND',
-                    account: '094766567',
-                    category: 'Bond/Fixed Income',
-                    riskIcon: '../images/icon/risk-level/icon_risk2.png',
-                    riskLabel: 'Risk 2 - Low',
-                    totalUnits: '974.69.00',
-                    topupUnits: '71,380.98',
-                    afterTopup: '256,380.98',
-                    amount: 'MYR 250,000.00',
-                    impact: 'Increases PB FIXED INCOME holdings by 38.6%'
-                },
-                'UT26000000000199': {
-                    fund: 'PUBLIC e-CASH DEPOSIT FUND - CLASS B',
-                    account: '094766508',
-                    category: 'Money Market',
-                    riskIcon: '../images/icon/risk-level/icon_risk1.png',
-                    riskLabel: 'Risk 1 - Very Low',
-                    totalUnits: '17,883.37',
-                    topupUnits: '29,916.24',
-                    afterTopup: '189,916.24',
-                    amount: 'MYR 30,000.00',
-                    impact: 'Increases e-CASH DEPOSIT holdings by 18.7%'
-                },
-                'UT26000000000201': {
-                    fund: 'PB CASH PLUS FUND',
-                    account: '136252514',
-                    category: 'Money Market',
-                    riskIcon: '../images/icon/risk-level/icon_risk1.png',
-                    riskLabel: 'Risk 1 - Very Low',
-                    totalUnits: '250,000.00',
-                    topupUnits: '44,834.11',
-                    afterTopup: '119,834.11',
-                    amount: 'MYR 45,000.00',
-                    impact: 'Increases PB CASH PLUS holdings by 59.8%'
-                }
-            };
-
-            // Grab active transaction data based on parameter
-            const activeTribe = tribesData[refParam] || tribesData['UT26000000000195'];
-
-            // Populate page headers & detail fields with data
-            const headerRefEl = document.getElementById('headerRefDisplay');
-            const headerFundEl = document.getElementById('headerFundDisplay');
-            if (headerRefEl) headerRefEl.textContent = refParam;
-            if (headerFundEl) headerFundEl.textContent = activeTribe.fund;
-
-            // Overview card
-            const refNoEl = document.getElementById('refNoDisplay');
-            const fundNameEl = document.getElementById('fundNameDisplay');
-            const accountEl = document.getElementById('accountDisplay');
-            const fundCategoryEl = document.getElementById('fundCategoryDisplay');
-            const riskIconEl = document.getElementById('riskIconDisplay');
-            const riskLabelEl = document.getElementById('riskLabelDisplay');
-
-            if (refNoEl) refNoEl.textContent = refParam;
-            if (fundNameEl) fundNameEl.textContent = activeTribe.fund;
-            if (accountEl) accountEl.textContent = activeTribe.account;
-            if (fundCategoryEl) fundCategoryEl.textContent = activeTribe.category;
-            if (riskIconEl) riskIconEl.src = activeTribe.riskIcon;
-            if (riskLabelEl) riskLabelEl.textContent = activeTribe.riskLabel;
-
-            // Investment & Unit Details card
-            const totalUnitsEl = document.getElementById('totalUnitsDisplay');
-            const topupUnitsEl = document.getElementById('topupUnitsDisplay');
-            const afterTopupEl = document.getElementById('afterTopupDisplay');
-            const investmentAmountEl = document.getElementById('investmentAmountDisplay');
-
-            if (totalUnitsEl) totalUnitsEl.textContent = activeTribe.totalUnits;
-            if (topupUnitsEl) topupUnitsEl.textContent = activeTribe.topupUnits;
-            if (afterTopupEl) afterTopupEl.textContent = activeTribe.afterTopup;
-            if (investmentAmountEl) investmentAmountEl.textContent = activeTribe.amount;
-
-            // Right column Summary Card
-            const investmentAmountDisplay2 = document.getElementById('investmentAmountDisplay2');
-            const topupUnitsDisplay2 = document.getElementById('topupUnitsDisplay2');
-            const portfolioImpactDisplay = document.getElementById('portfolioImpactDisplay');
-
-            if (investmentAmountDisplay2) investmentAmountDisplay2.textContent = activeTribe.amount;
-            if (topupUnitsDisplay2) topupUnitsDisplay2.textContent = activeTribe.topupUnits;
-            if (portfolioImpactDisplay) portfolioImpactDisplay.textContent = activeTribe.impact;
-
-            // Date
-            const now = new Date();
-            const formattedDate = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-            const reqDateEl = document.getElementById('requestDateDisplay');
-            if (reqDateEl) reqDateEl.textContent = formattedDate;
-
-            const printDateTime = document.getElementById('printDateTime');
-            if (printDateTime) printDateTime.textContent = now.toLocaleString('en-MY');
-        });
-    </script>
 </body>
 
 </html>

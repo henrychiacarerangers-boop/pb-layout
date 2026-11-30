@@ -8,39 +8,20 @@
     <link href="../css/bootstrap.min.css" rel="stylesheet">
     <link href="../css/montserrat.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/iconoir.css">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
-    <link rel="stylesheet" href="../css/eop-dashboard.css">
-    <style>
-        @media print {
 
-            .top-landing-wrapper,
-            .custom-sidebar,
-            .offcanvas,
-            .bottom-footer,
-            .print-hidden {
-                display: none !important;
-            }
-
-            .print-header {
-                display: flex !important;
-            }
-
-            main.dashboard-content {
-                padding-top: 0 !important;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="../css/table-system.css">
 </head>
 
-<body class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="eop" data-pmo-base=".."
-    data-pmo-footer-print="1">
+<body data-pmo-style="eop-detail" class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true"
+    data-pmo-portal="eop" data-pmo-base=".." data-pmo-footer-print="1">
 
     <div class="top-landing-wrapper position-relative">
         <div class="pmo-shell-topnav-bleed w-100">
@@ -58,7 +39,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0"
                                         href="../unit-trust/dashboard.html" id="eopBrandLink">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -86,18 +67,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -131,7 +112,7 @@
 
             </div>
         </div>
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto" id="eopMainTabs">
@@ -153,80 +134,66 @@
         </header>
     </div>
 
-    <main class="dashboard-content py-4 flex-grow-1">
-        <div class="container">
-
-            <div
+    <main class="dashboard-content py-4 flex-grow-1 d-flex flex-column">
+        <div class="container flex-grow-1 d-flex flex-column">
+            <div id="eopTxnDetailHeader"
                 class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4 print-hidden">
                 <div class="d-flex align-items-center gap-3">
-                    <a href="transactions.html" class="btn-back-circle" id="eopTxnDetailBack" data-bs-toggle="tooltip"
-                        data-bs-placement="top" title="Back to Transaction Enquiry">
+                    <a href="transactions.html" class="btn-back-circle" id="eopTxnDetailBackList"
+                        data-bs-toggle="tooltip" data-bs-placement="top" title="Back to transactions list">
                         <i class="iconoir-nav-arrow-left fs-5 text-dark" aria-hidden="true"></i>
                     </a>
                     <div>
-                        <h2 class="fw-bold text-dark fs-3 m-0 d-flex align-items-center flex-wrap gap-2">
-                            <span class="text-secondary fw-medium" id="eopTxnDetailHeaderRef">RC00000000000124</span>
-                            <span class="text-primary" id="eopTxnDetailHeaderContrib">Salary Deduction (IND)</span>
-                        </h2>
-                        <span class="text-muted fs-8 fw-semibold mt-1 d-block" id="eopTxnDetailHeaderschemeLine"></span>
+                        <h2 class="fw-bold text-dark fs-3 m-0">Transaction Detail</h2>
                     </div>
                 </div>
-                <button type="button" class="pmo-button pmo-button--secondary" id="eopTxnDetailPrintBtn"
-                    onclick="window.print()">
-                    <i class="iconoir-printer" aria-hidden="true"></i> Print
-                </button>
+
             </div>
 
             <div class="print-header d-none align-items-center justify-content-between mb-4 pb-3 border-bottom">
                 <div class="d-flex align-items-center">
                     <img src="../images/logo.png" alt="Public Mutual" height="35">
-                    <div class="ms-3 ps-3 border-start border-2 d-flex align-items-center"
-                        style="border-color:#dee2e6;height:30px;">
+                    <div class="ms-3 ps-3 border-start border-2 d-flex align-items-center pmo-border-dee2e6-height">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="25">
                     </div>
                 </div>
                 <div class="text-end">
-                    <div class="fw-bold fs-7 text-dark" id="eopTxnPrintTitle">EOP transaction advice</div>
-                    <div class="text-muted fs-9" id="eopTxnPrintDateTime"></div>
+                    <div class="fw-bold fs-7 text-dark" id="eopTxnPrintTitle">EOP settlement details</div>
+                    <div class="text-muted fs-9" id="eopTxnPrintDateTime">08 May 2026, 09:15:00</div>
                 </div>
             </div>
 
-            <!-- Shared transaction status pattern; content is supplied after the record loads. -->
-            <div class="pmo-alert pmo-alert--info mb-5 print-hidden" id="eopTxnStatusCard" role="alert">
-                <!-- Status content is loaded dynamically -->
-            </div>
 
-            <div class="row g-4">
-                <div class="col-lg-8">
-                    <!-- Unified Details Card -->
-                    <section class="pmo-card mb-4">
-                        <div class="pmo-card__body">
-                            <!-- Section 1: Request Overview -->
-                            <h5 class="fw-bold text-dark mb-3 pb-2 border-bottom">Request Overview</h5>
+
+            <div id="eopTxnStep1" class="row g-4 flex-grow-1">
+                <div class="col-lg-12">
+                    <div class="card border-0 shadow-sm rounded-4 bg-white mb-4">
+                        <div class="card-body p-4"> <!-- Section 1: Request Overview -->
+                            <h5
+                                class="fw-bold text-dark mb-3 pb-2 border-bottom d-flex align-items-center justify-content-between">
+                                <span>Request Overview</span>
+                            </h5>
                             <div class="table-responsive mb-4 pmo-table-frame">
                                 <table class="pmo-data-table pmo-data-table--details">
                                     <tbody>
                                         <tr>
                                             <td>Reference No.</td>
-                                            <td id="eopTxnDetailRef">—</td>
+                                            <td id="eopTxnDetailRef">RC00000000000124</td>
                                         </tr>
+
                                         <tr>
-                                            <td>Scheme type</td>
-                                            <td id="eopTxnDetailscheme">—</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Prepared Date &amp; Time</td>
-                                            <td id="eopTxnDetailPreparedDt">—</td>
+                                            <td>Request Date &amp; Time</td>
+                                            <td id="eopTxnDetailPreparedDt">2026/05/07 13:58:12</td>
                                         </tr>
                                         <tr>
                                             <td>Prepared By</td>
-                                            <td id="eopTxnDetailPreparer">—</td>
+                                            <td id="eopTxnDetailPreparer">Siti Aminah</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
 
-                            <!-- Section 2: Contribution Details -->
+                            <!-- Section 2: Contribution & Amount Details -->
                             <h5 class="fw-bold text-dark mb-3 pb-2 border-bottom mt-4">Contribution &amp; Amount Details
                             </h5>
                             <div class="table-responsive mb-4 pmo-table-frame">
@@ -234,31 +201,30 @@
                                     <tbody>
                                         <tr>
                                             <td>Contribution type</td>
-                                            <td id="eopTxnDetailContribType">—</td>
+                                            <td id="eopTxnDetailContribType">Salary Deduction (IND)</td>
                                         </tr>
                                         <tr>
                                             <td>No. of Employees</td>
-                                            <td id="eopTxnDetailEmpCount">—</td>
+                                            <td id="eopTxnDetailEmpCount">18</td>
                                         </tr>
                                         <tr>
                                             <td>Total Amount (MYR)</td>
-                                            <td class="text-success" id="eopTxnDetailAmount">—</td>
+                                            <td class="text-success" id="eopTxnDetailAmount">MYR 42,500.00</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
 
-                            <!-- Section 3: Employee Contributions Table -->
+                            <!-- Section 3: Employee Contributions List -->
                             <h5
                                 class="fw-bold text-dark mb-3 pb-2 border-bottom mt-4 d-flex align-items-center justify-content-between">
                                 <span>Employee Contributions List</span>
                                 <span class="badge bg-secondary bg-opacity-10 text-dark rounded-pill fs-8 fw-semibold"
-                                    id="eopTxnDetailEmpBadge">—</span>
+                                    id="eopTxnDetailEmpBadge">18 Employees</span>
                             </h5>
-                            <div class="table-responsive mb-4 pmo-table-frame"
-                                style="max-height: 380px; overflow-y: auto;">
+                            <div class="table-responsive mb-4 pmo-table-frame pmo-max-height-380px">
                                 <table class="pmo-data-table">
-                                    <thead class="sticky-top bg-white">
+                                    <thead class="sticky-top">
                                         <tr>
                                             <th class="ps-3 py-3">Name</th>
                                             <th class="py-3">NRIC No.</th>
@@ -269,7 +235,185 @@
                                         </tr>
                                     </thead>
                                     <tbody id="eopTxnDetailTbody">
-                                        <!-- Will be populated dynamically by JavaScript -->
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Ahmad bin Ridzuan</td>
+                                            <td class="py-3 text-secondary font-monospace">860512-14-5531</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-SR</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 2,500.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Tan Kah Sheng</td>
+                                            <td class="py-3 text-secondary font-monospace">891104-08-6623</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-EQF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 3,000.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Priyah a/p Ganesan</td>
+                                            <td class="py-3 text-secondary font-monospace">920215-10-5884</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-GRF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 1,800.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Mohd Fadzil bin Razali</td>
+                                            <td class="py-3 text-secondary font-monospace">880820-09-5117</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-IMDF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 4,000.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Chew Mei Ling</td>
+                                            <td class="py-3 text-secondary font-monospace">910403-14-5332</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-MDF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 2,200.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Nurul Farhana binti Ismail</td>
+                                            <td class="py-3 text-secondary font-monospace">940608-03-5126</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-CVF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 3,500.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Syahrul bin Hassan</td>
+                                            <td class="py-3 text-secondary font-monospace">870125-08-5441</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-SR</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 2,000.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Lim Wei Kiat</td>
+                                            <td class="py-3 text-secondary font-monospace">900518-10-5229</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-EQF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 2,800.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Saraswathy a/p Raman</td>
+                                            <td class="py-3 text-secondary font-monospace">851022-14-5996</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-GRF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 1,500.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Muhammad Zaim bin Yusof</td>
+                                            <td class="py-3 text-secondary font-monospace">931214-03-5221</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-IMDF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 3,200.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Wong Siew Lan</td>
+                                            <td class="py-3 text-secondary font-monospace">890730-14-5662</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-MDF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 2,400.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Amira binti Mansor</td>
+                                            <td class="py-3 text-secondary font-monospace">950311-09-5228</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-CVF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 1,900.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Khairul Anuar bin Zulkifli</td>
+                                            <td class="py-3 text-secondary font-monospace">860904-10-5663</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-SR</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 2,100.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Ng Kok Leong</td>
+                                            <td class="py-3 text-secondary font-monospace">921105-08-5775</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-EQF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 3,100.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Divya a/p Murugan</td>
+                                            <td class="py-3 text-secondary font-monospace">940218-14-5882</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-GRF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 1,700.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Zulhelmi bin Osman</td>
+                                            <td class="py-3 text-secondary font-monospace">881229-03-5339</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-IMDF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 1,600.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Chan Yoke Wah</td>
+                                            <td class="py-3 text-secondary font-monospace">901002-14-5110</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-MDF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 2,300.00</td>
+                                        </tr>
+
+                                        <tr class="border-bottom">
+                                            <td class="ps-3 py-3 text-dark">Hanim binti Mohd Nor</td>
+                                            <td class="py-3 text-secondary font-monospace">920807-09-5334</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-CVF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR 900.00</td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -282,7 +426,8 @@
                                     <tbody>
                                         <tr>
                                             <td>Payment Status</td>
-                                            <td id="eopTxnReceiptStatus">—</td>
+                                            <td id="eopTxnReceiptStatus"><span class="text-success fw-bold"><i
+                                                        class="iconoir-check fs-6 me-1"></i> Successful</span></td>
                                         </tr>
                                         <tr>
                                             <td>Payment Channel</td>
@@ -290,62 +435,128 @@
                                         </tr>
                                         <tr>
                                             <td>Debit Bank Account</td>
-                                            <td id="eopTxnReceiptBank">—</td>
+                                            <td id="eopTxnReceiptBank">PUBLIC BANK BERHAD 891823092391</td>
                                         </tr>
                                         <tr>
                                             <td>FPX Receipt ID</td>
-                                            <td class="font-monospace" id="eopTxnReceiptId">—</td>
+                                            <td class="font-monospace" id="eopTxnReceiptId">FPX-TXN-908123A12</td>
                                         </tr>
                                         <tr>
                                             <td>Execution Date &amp; Time</td>
-                                            <td id="eopTxnReceiptExecDt">—</td>
+                                            <td id="eopTxnReceiptExecDt">07 May 2026, 14:02:11</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                         </div>
-                    </section>
+                    </div>
                 </div>
+                <div class="col-12 pmo-action-region print-hidden">
+                    <div class="pmo-action-bar"><button type="button" class="pmo-button pmo-button--secondary"
+                            id="eopTxnBackToListBtn" onclick="location.href='transactions.html'">Back</button><button
+                            type="button" class="pmo-button pmo-button--primary" id="eopTxnViewReceipt">View
+                            Receipt</button></div>
+                </div>
+            </div>
+            <div id="eopTxnComplete" class="d-none py-3 my-2">
+                <div class="mx-auto pmo-max-width-820px">
+                    <div class="card pmo-card border-0 shadow-sm rounded-4 bg-white overflow-hidden mb-4">
+                        <div class="card-body pmo-card__body p-4">
 
-                <div class="col-lg-4">
-                    <aside class="pmo-card pmo-card--summary">
-                        <div class="pmo-card__body">
-                            <div>
-                                <h6 class="fw-bold text-dark mb-4 pb-2 border-bottom">Transaction Summary</h6>
-                                <div class="mb-3">
-                                    <div class="text-muted fs-9 mb-1">Scheme type</div>
-                                    <div class="fs-8 text-dark" id="eopTxnSummaryscheme">—</div>
+                            <div class="pmo-outcome-header">
+                                <div class="pmo-outcome-icon pmo-outcome-icon--success pmo-background-12a833"
+                                    id="eopTxnDoneIconWrap">
+                                    <i class="iconoir-check" id="eopTxnDoneIcon" aria-hidden="true"></i>
                                 </div>
-                                <div class="mb-3">
-                                    <div class="text-muted fs-9 mb-1">Contribution type</div>
-                                    <div class="fs-8 text-dark" id="eopTxnSummaryContribution">—</div>
-                                </div>
-                                <div class="mb-3">
-                                    <div class="text-muted fs-9 mb-1">Prepared By</div>
-                                    <div class="fs-8 text-dark" id="eopTxnSummaryPreparer">—</div>
-                                </div>
-                                <div class="mb-3">
-                                    <div class="text-muted fs-9 mb-1">Total Contribution (MYR)</div>
-                                    <div class="fw-semibold fs-4 text-success" id="eopTxnSummaryAmount">—</div>
-                                </div>
-                                <div class="mb-3">
-                                    <div class="text-muted fs-9 mb-1">Employees in File</div>
-                                    <div class="fs-8 text-dark" id="eopTxnSummaryEmp">—</div>
-                                </div>
-                                <div class="mb-0">
-                                    <div class="text-muted fs-9 mb-1">Current Status</div>
-                                    <div id="eopTxnSummaryStatusBadge">—</div>
+                                <div>
+                                    <h4 class="pmo-outcome-title" id="eopTxnDoneTitle">Transaction Completed</h4>
+
                                 </div>
                             </div>
-                        </div>
-                    </aside>
-                </div>
 
-                <div class="col-12 pmo-action-region print-hidden">
-                    <div class="pmo-action-bar">
-                        <a href="transactions.html" class="pmo-button pmo-button--secondary"
-                            id="eopTxnDetailBackBtn">Back to
-                            Transactions</a>
+                            <!-- Structured Receipt Details Table -->
+                            <div class="pmo-table-frame rounded-3 border overflow-hidden mb-2">
+                                <!-- Section 1 Header -->
+                                <div
+                                    class="bg-light px-2 py-2 border-bottom d-flex align-items-center justify-content-between">
+                                    <span class="fw-bold fs-8 text-dark text-uppercase letter-spacing-1">Request
+                                        Details</span>
+
+                                </div>
+                                <table class="pmo-data-table pmo-data-table--details mb-0">
+                                    <tbody>
+                                        <tr>
+                                            <td class="pmo-width-40pct">Reference No.</td>
+                                            <td class="fw-bold text-dark" id="eopTxnDoneRef">RC00000000000124</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Date &amp; Time</td>
+                                            <td class="pmo-table-date text-dark" id="eopTxnDoneDt">2026/05/07 13:58:12
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>Contribution Type</td>
+                                            <td class="text-dark" id="eopTxnDoneContribution">Salary Deduction (IND)
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>No. of Employees</td>
+                                            <td class="text-dark" id="eopTxnDoneEmp">18</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Total Amount (MYR)</td>
+                                            <td class="fw-bold text-success" id="eopTxnDoneAmount">MYR 42,500.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <!-- Section 2 Header -->
+                                <div class="bg-light px-3 py-2 border-top border-bottom">
+                                    <span class="fw-bold fs-8 text-dark text-uppercase letter-spacing-1">Settlement
+                                        Details</span>
+                                </div>
+                                <table class="pmo-data-table pmo-data-table--details mb-0">
+                                    <tbody>
+                                        <tr>
+                                            <td>Payment Status</td>
+                                            <td id="eopTxnDoneReceiptStatus"><span class="text-success fw-bold"><i
+                                                        class="iconoir-check fs-6 me-1"></i> Successfully</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Payment Channel</td>
+                                            <td>FPX (online banking)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Debit Bank Account</td>
+                                            <td id="eopTxnDoneReceiptBank">PUBLIC BANK BERHAD 891823092391</td>
+                                        </tr>
+                                        <tr>
+                                            <td>FPX Receipt ID</td>
+                                            <td class="font-monospace" id="eopTxnDoneReceiptId">FPX-TXN-908123A12</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Execution Date &amp; Time</td>
+                                            <td id="eopTxnDoneReceiptExecDt">07 May 2026, 14:02:11</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="pmo-action-bar print-hidden">
+                        <a class="pmo-button pmo-button--secondary" id="eopTxnDetailPrintBtn" role="link" tabindex="0"
+                            data-inert-file-action>
+                            <i class="iconoir-printer" aria-hidden="true"></i> Print
+                        </a>
+                        <button type="button" class="pmo-button pmo-button--secondary"
+                            onclick="location.href='dashboard.html'">Back
+                            to Dashboard</button>
+                        <button type="button" class="pmo-button pmo-button--danger"
+                            onclick="location.href='transactions.html'">Back to Transactions</button>
                     </div>
                 </div>
             </div>
@@ -353,17 +564,23 @@
     </main>
 
     <div id="pmoShellFooterMount">
-        <footer class="bottom-footer mt-auto">
+        <footer class="bottom-footer mt-auto print-hidden">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -377,7 +594,7 @@
             aria-labelledby="eopSidebarUserName">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -385,17 +602,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="eopSidebarUserName"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="eopSidebarUserName">Ahmad
+                        Razak bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -508,8 +725,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -552,9 +769,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -621,8 +838,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -641,8 +858,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"
@@ -685,203 +902,23 @@
     <script src="../js/bootstrap.bundle.min.js"></script>
     <script defer src="../js/app/layout-active.js"></script>
     <script defer src="../js/app/eop-nav-active.js"></script>
+
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const params = new URLSearchParams(window.location.search);
-            const ref = params.get('ref') || 'RC00000000000124';
-
-            const BATCH = {
-                'RC00000000000124': {
-                    schemeLabel: 'Salary Deduction',
-                    contributionLabel: 'Salary Deduction (IND)',
-                    preparer: 'Siti Aminah',
-                    preparedDt: '2026/05/07 13:58:12',
-                    employees: 18,
-                    amountFmt: '42,500.00',
-                    status: 'Successfully',
-                    bank: 'PUBLIC BANK BERHAD 891823092391',
-                    txnId: 'FPX-TXN-908123A12',
-                    execDt: '07 May 2026, 14:02:11'
-                },
-                'RC00000000000502': {
-                    schemeLabel: 'Employer Contribution',
-                    contributionLabel: 'Vesting (VSC)/Immediate Vesting (EMP)',
-                    preparer: 'Lee Wei',
-                    preparedDt: '2026/05/02 09:10:44',
-                    employees: 28,
-                    amountFmt: '96,000.00',
-                    status: 'Successfully',
-                    bank: 'CIMB BERHAD 998877665544',
-                    txnId: 'FPX-TXN-128938C88',
-                    execDt: '02 May 2026, 09:15:30'
-                },
-                'RC00000000000320': {
-                    schemeLabel: 'Salary Deduction',
-                    contributionLabel: 'Salary Deduction (IND)',
-                    preparer: 'Siti Aminah',
-                    preparedDt: '2026/04/28 11:05:18',
-                    employees: 6,
-                    amountFmt: '18,200.00',
-                    status: 'CancelED',
-                    bank: 'PUBLIC BANK BERHAD 891823092391',
-                    txnId: 'FPX-TXN-FAILED-320',
-                    execDt: '28 Apr 2026, 11:09:45'
-                },
-            };
-
-            const d = BATCH[ref] || BATCH['RC00000000000124'];
-
-            const EMPLOYEE_DATA = {
-                'RC00000000000124': [
-                    { name: 'Ahmad bin Ridzuan', nric: '860512-14-5531', fund: 'PRS-SR', type: 'Salary Deduction IND', amount: '2,500.00' },
-                    { name: 'Tan Kah Sheng', nric: '891104-08-6623', fund: 'PRS-EQF', type: 'Salary Deduction IND', amount: '3,000.00' },
-                    { name: 'Priyah a/p Ganesan', nric: '920215-10-5884', fund: 'PRS-GRF', type: 'Salary Deduction IND', amount: '1,800.00' },
-                    { name: 'Mohd Fadzil bin Razali', nric: '880820-09-5117', fund: 'PRS-IMDF', type: 'Salary Deduction IND', amount: '4,000.00' },
-                    { name: 'Chew Mei Ling', nric: '910403-14-5332', fund: 'PRS-MDF', type: 'Salary Deduction IND', amount: '2,200.00' },
-                    { name: 'Nurul Farhana binti Ismail', nric: '940608-03-5126', fund: 'PRS-CVF', type: 'Salary Deduction IND', amount: '3,500.00' },
-                    { name: 'Syahrul bin Hassan', nric: '870125-08-5441', fund: 'PRS-SR', type: 'Salary Deduction IND', amount: '2,000.00' },
-                    { name: 'Lim Wei Kiat', nric: '900518-10-5229', fund: 'PRS-EQF', type: 'Salary Deduction IND', amount: '2,800.00' },
-                    { name: 'Saraswathy a/p Raman', nric: '851022-14-5996', fund: 'PRS-GRF', type: 'Salary Deduction IND', amount: '1,500.00' },
-                    { name: 'Muhammad Zaim bin Yusof', nric: '931214-03-5221', fund: 'PRS-IMDF', type: 'Salary Deduction IND', amount: '3,200.00' },
-                    { name: 'Wong Siew Lan', nric: '890730-14-5662', fund: 'PRS-MDF', type: 'Salary Deduction IND', amount: '2,400.00' },
-                    { name: 'Amira binti Mansor', nric: '950311-09-5228', fund: 'PRS-CVF', type: 'Salary Deduction IND', amount: '1,900.00' },
-                    { name: 'Khairul Anuar bin Zulkifli', nric: '860904-10-5663', fund: 'PRS-SR', type: 'Salary Deduction IND', amount: '2,100.00' },
-                    { name: 'Ng Kok Leong', nric: '921105-08-5775', fund: 'PRS-EQF', type: 'Salary Deduction IND', amount: '3,100.00' },
-                    { name: 'Divya a/p Murugan', nric: '940218-14-5882', fund: 'PRS-GRF', type: 'Salary Deduction IND', amount: '1,700.00' },
-                    { name: 'Zulhelmi bin Osman', nric: '881229-03-5339', fund: 'PRS-IMDF', type: 'Salary Deduction IND', amount: '1,600.00' },
-                    { name: 'Chan Yoke Wah', nric: '901002-14-5110', fund: 'PRS-MDF', type: 'Salary Deduction IND', amount: '2,300.00' },
-                    { name: 'Hanim binti Mohd Nor', nric: '920807-09-5334', fund: 'PRS-CVF', type: 'Salary Deduction IND', amount: '900.00' }
-                ],
-                'RC00000000000320': [
-                    { name: 'Syahrul bin Hassan', nric: '870125-08-5441', fund: 'PRS-SR', type: 'Salary Deduction IND', amount: '3,000.00' },
-                    { name: 'Lim Wei Kiat', nric: '900518-10-5229', fund: 'PRS-EQF', type: 'Salary Deduction IND', amount: '4,500.00' },
-                    { name: 'Saraswathy a/p Raman', nric: '851022-14-5996', fund: 'PRS-GRF', type: 'Salary Deduction IND', amount: '2,200.00' },
-                    { name: 'Muhammad Zaim bin Yusof', nric: '931214-03-5221', fund: 'PRS-IMDF', type: 'Salary Deduction IND', amount: '5,000.00' },
-                    { name: 'Wong Siew Lan', nric: '890730-14-5662', fund: 'PRS-MDF', type: 'Salary Deduction IND', amount: '1,500.00' },
-                    { name: 'Amira binti Mansor', nric: '950311-09-5228', fund: 'PRS-CVF', type: 'Salary Deduction IND', amount: '2,000.00' }
-                ],
-                'RC00000000000502': [
-                    { name: 'Ahmad bin Ridzuan', nric: '860512-14-5531', fund: 'PRS-SR', type: 'Revolving Vesting (VSC)', amount: '4,500.00' },
-                    { name: 'Tan Kah Sheng', nric: '891104-08-6623', fund: 'PRS-EQF', type: 'Immediate Vesting (EMP)', amount: '5,000.00' },
-                    { name: 'Priyah a/p Ganesan', nric: '920215-10-5884', fund: 'PRS-GRF', type: 'Revolving Vesting (VSC)', amount: '3,800.00' },
-                    { name: 'Mohd Fadzil bin Razali', nric: '880820-09-5117', fund: 'PRS-IMDF', type: 'Revolving Vesting (VSC)', amount: '4,000.00' },
-                    { name: 'Chew Mei Ling', nric: '910403-14-5332', fund: 'PRS-MDF', type: 'Immediate Vesting (EMP)', amount: '4,200.00' },
-                    { name: 'Nurul Farhana binti Ismail', nric: '940608-03-5126', fund: 'PRS-CVF', type: 'Revolving Vesting (VSC)', amount: '3,500.00' },
-                    { name: 'Syahrul bin Hassan', nric: '870125-08-5441', fund: 'PRS-SR', type: 'Revolving Vesting (VSC)', amount: '3,000.00' },
-                    { name: 'Lim Wei Kiat', nric: '900518-10-5229', fund: 'PRS-EQF', type: 'Immediate Vesting (EMP)', amount: '3,800.00' },
-                    { name: 'Saraswathy a/p Raman', nric: '851022-14-5996', fund: 'PRS-GRF', type: 'Revolving Vesting (VSC)', amount: '2,500.00' },
-                    { name: 'Muhammad Zaim bin Yusof', nric: '931214-03-5221', fund: 'PRS-IMDF', type: 'Revolving Vesting (VSC)', amount: '4,200.00' },
-                    { name: 'Wong Siew Lan', nric: '890730-14-5662', fund: 'PRS-MDF', type: 'Immediate Vesting (EMP)', amount: '3,400.00' },
-                    { name: 'Amira binti Mansor', nric: '950311-09-5228', fund: 'PRS-CVF', type: 'Revolving Vesting (VSC)', amount: '2,900.00' },
-                    { name: 'Khairul Anuar bin Zulkifli', nric: '860904-10-5663', fund: 'PRS-SR', type: 'Revolving Vesting (VSC)', amount: '3,100.00' },
-                    { name: 'Ng Kok Leong', nric: '921105-08-5775', fund: 'PRS-EQF', type: 'Immediate Vesting (EMP)', amount: '4,100.00' },
-                    { name: 'Divya a/p Murugan', nric: '940218-14-5882', fund: 'PRS-GRF', type: 'Revolving Vesting (VSC)', amount: '2,700.00' },
-                    { name: 'Zulhelmi bin Osman', nric: '881229-03-5339', fund: 'PRS-IMDF', type: 'Revolving Vesting (VSC)', amount: '2,600.00' },
-                    { name: 'Chan Yoke Wah', nric: '901002-14-5110', fund: 'PRS-MDF', type: 'Immediate Vesting (EMP)', amount: '3,300.00' },
-                    { name: 'Hanim binti Mohd Nor', nric: '920807-09-5334', fund: 'PRS-CVF', type: 'Revolving Vesting (VSC)', amount: '2,900.00' },
-                    { name: 'Siti Aminah binti Yusuf', nric: '870420-10-5112', fund: 'PRS-SR', type: 'Revolving Vesting (VSC)', amount: '3,600.00' },
-                    { name: 'Lee Wei Seng', nric: '850115-08-5221', fund: 'PRS-EQF', type: 'Immediate Vesting (EMP)', amount: '3,500.00' },
-                    { name: 'Fatima binti Ibrahim', nric: '910930-14-5336', fund: 'PRS-GRF', type: 'Revolving Vesting (VSC)', amount: '2,800.00' },
-                    { name: 'Tan Ah Kow', nric: '790408-10-5445', fund: 'PRS-IMDF', type: 'Revolving Vesting (VSC)', amount: '4,200.00' },
-                    { name: 'Ramasamy a/l Muniandy', nric: '821014-14-5553', fund: 'PRS-MDF', type: 'Immediate Vesting (EMP)', amount: '3,000.00' },
-                    { name: 'Ng Mei Yee', nric: '880312-08-5664', fund: 'PRS-CVF', type: 'Revolving Vesting (VSC)', amount: '2,500.00' },
-                    { name: 'Mohamad Ali bin Abu', nric: '861102-10-5771', fund: 'PRS-SR', type: 'Revolving Vesting (VSC)', amount: '3,200.00' },
-                    { name: 'Vigneswaran a/l Raja', nric: '900228-14-5883', fund: 'PRS-EQF', type: 'Immediate Vesting (EMP)', amount: '3,100.00' },
-                    { name: 'Cheah Siew Fong', nric: '840715-08-5992', fund: 'PRS-GRF', type: 'Revolving Vesting (VSC)', amount: '2,400.00' },
-                    { name: 'Farah binti Ahmad', nric: '931012-09-5114', fund: 'PRS-IMDF', type: 'Revolving Vesting (VSC)', amount: '1,900.00' }
-                ]
-            };
-
-            // Set titles & overview
-            document.getElementById('eopTxnDetailHeaderRef').textContent = ref;
-            document.getElementById('eopTxnDetailHeaderContrib').textContent = d.contributionLabel;
-
-
-            document.getElementById('eopTxnDetailRef').textContent = ref;
-            document.getElementById('eopTxnDetailscheme').textContent = d.schemeLabel;
-            document.getElementById('eopTxnDetailPreparedDt').textContent = d.preparedDt;
-            document.getElementById('eopTxnDetailPreparer').textContent = d.preparer;
-
-            document.getElementById('eopTxnDetailContribType').textContent = d.contributionLabel;
-            document.getElementById('eopTxnDetailEmpCount').textContent = String(d.employees);
-            const amtRm = `MYR ${d.amountFmt}`;
-            document.getElementById('eopTxnDetailAmount').textContent = amtRm;
-
-            // Settlement overview
-            document.getElementById('eopTxnReceiptBank').textContent = d.bank;
-            document.getElementById('eopTxnReceiptId').textContent = d.txnId;
-            document.getElementById('eopTxnReceiptExecDt').textContent = d.execDt;
-
-            // Summary sidebar
-            document.getElementById('eopTxnSummaryscheme').textContent = d.schemeLabel;
-            document.getElementById('eopTxnSummaryContribution').textContent = d.contributionLabel;
-            document.getElementById('eopTxnSummaryPreparer').textContent = d.preparer;
-            document.getElementById('eopTxnSummaryAmount').textContent = amtRm;
-            document.getElementById('eopTxnSummaryEmp').textContent = String(d.employees);
-
-            const printDt = document.getElementById('eopTxnPrintDateTime');
-            if (printDt) printDt.textContent = new Date().toLocaleString('en-MY');
-
-            // Render status alert & summary status badge
-            const statusCard = document.getElementById('eopTxnStatusCard');
-            const summaryBadgeWrap = document.getElementById('eopTxnSummaryStatusBadge');
-            const receiptStatus = document.getElementById('eopTxnReceiptStatus');
-
-            if (d.status === 'PAID') {
-                statusCard.className = 'pmo-alert pmo-alert--success mb-5 print-hidden';
-                statusCard.innerHTML = `
-                    <div class="pmo-alert__content pmo-alert__content--start">
-                        <i class="iconoir-check-circle fs-4 mt-1 flex-shrink-0" aria-hidden="true"></i>
-                        <div>
-                            <h6 class="pmo-alert__title">Transaction Completed</h6>
-                            <p class="pmo-alert__body">This batch has been successfully paid and processed. Settlement advice has been received from the payment gateway.</p>
-                        </div>
-                    </div>
-                `;
-                summaryBadgeWrap.innerHTML = `<span class="pmo-status pmo-status--success">PAID</span>`;
-                receiptStatus.innerHTML = `<span class="text-success fw-bold"><i class="iconoir-check fs-6 me-1"></i> Successful (Processed by Bank)</span>`;
-            } else {
-                statusCard.className = 'pmo-alert pmo-alert--attention mb-5 print-hidden';
-                statusCard.innerHTML = `
-                    <div class="pmo-alert__content pmo-alert__content--start">
-                        <i class="iconoir-info-circle fs-4 mt-1 flex-shrink-0" aria-hidden="true"></i>
-                        <div>
-                            <h6 class="pmo-alert__title">Transaction Cancelled</h6>
-                            <p class="pmo-alert__body">This transaction was cancelled or failed. Payment was not settled. You may recreate the contribution batch or retry the payment.</p>
-                        </div>
-                    </div>
-                `;
-                summaryBadgeWrap.innerHTML = `<span class="pmo-status pmo-status--danger">Rejected</span>`;
-                receiptStatus.innerHTML = `<span class="text-danger fw-bold"><i class="iconoir-xmark fs-6 me-1"></i> Canceled (Cancelled/Failed)</span>`;
-            }
-
-            // Populate the employee contributions list table
-            function renderEmployeeList() {
-                const tbody = document.getElementById('eopTxnDetailTbody');
-                const empBadge = document.getElementById('eopTxnDetailEmpBadge');
-                if (!tbody) return;
-
-                const rows = EMPLOYEE_DATA[ref] || EMPLOYEE_DATA['RC00000000000124'];
-                if (empBadge) empBadge.textContent = `${rows.length} Employees`;
-
-                let html = '';
-                rows.forEach((r) => {
-                    html += `
-                        <tr class="border-bottom">
-                            <td class="ps-3 py-3 text-dark">${r.name}</td>
-                            <td class="py-3 text-secondary font-monospace">${r.nric}</td>
-                            <td class="py-3"><span class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">${r.fund}</span></td>
-                            <td class="py-3 text-secondary">${r.type}</td>
-                            <td class="pe-3 py-3 text-end fw-semibold text-dark">MYR ${r.amount}</td>
-                        </tr>
-                    `;
-                });
-                tbody.innerHTML = html;
-            }
-            renderEmployeeList();
-
-            document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((t) => {
-                if (window.bootstrap?.Tooltip) new bootstrap.Tooltip(t);
+            const icon = document.getElementById('eopTxnDoneIconWrap');
+            icon.style.backgroundColor = '#12a833';
+            icon.style.boxShadow = '0 6px 16px rgba(18, 168, 51, 0.25)';
+            document.getElementById('eopTxnDoneIcon').className = 'iconoir-check text-white';
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('eopTxnViewReceipt').addEventListener('click', () => {
+                document.getElementById('eopTxnDetailHeader').classList.add('d-none');
+                document.getElementById('eopTxnStep1').classList.add('d-none');
+                document.getElementById('eopTxnComplete').classList.remove('d-none');
+                window.scrollTo({ top: 0, behavior: 'instant' });
             });
         });
     </script>

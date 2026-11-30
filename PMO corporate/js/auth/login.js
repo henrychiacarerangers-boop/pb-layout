@@ -184,3 +184,71 @@ function injectAlertBanner() {
         }
     }, 100);
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    const trigger = document.getElementById('securityTipsTrigger');
+    const dialog = document.getElementById('securityTipsDialog');
+    const closeButton = document.getElementById('securityTipsClose');
+    if (!trigger || !dialog || !closeButton) return;
+
+    const mobile = window.matchMedia('(max-width: 767.98px)');
+
+    function closeTips() {
+        dialog.close();
+    }
+
+    function positionPopover() {
+        if (!dialog.open || mobile.matches) return;
+        const anchor = trigger.getBoundingClientRect();
+        const width = dialog.offsetWidth;
+        const height = dialog.offsetHeight;
+        const left = anchor.left >= width + 28
+            ? anchor.left - width - 12
+            : Math.min(anchor.left, window.innerWidth - width - 16);
+        dialog.style.left = Math.max(16, left) + 'px';
+        dialog.style.top = Math.max(16, Math.min(anchor.top, window.innerHeight - height - 16)) + 'px';
+    }
+
+    trigger.addEventListener('click', function () {
+        if (dialog.open) {
+            closeTips();
+            return;
+        }
+        dialog.style.left = '';
+        dialog.style.top = '';
+        if (mobile.matches) {
+            dialog.showModal();
+            document.documentElement.classList.add('pmo-security-modal-open');
+        } else {
+            dialog.show();
+            positionPopover();
+        }
+        trigger.setAttribute('aria-expanded', 'true');
+        closeButton.focus({ preventScroll: true });
+    });
+    closeButton.addEventListener('click', closeTips);
+    dialog.addEventListener('close', function () {
+        trigger.setAttribute('aria-expanded', 'false');
+        document.documentElement.classList.remove('pmo-security-modal-open');
+        trigger.focus({ preventScroll: true });
+    });
+    document.addEventListener('keydown', function (event) {
+        if (dialog.open && event.key === 'Escape') {
+            event.preventDefault();
+            closeTips();
+        }
+    });
+    document.addEventListener('click', function (event) {
+        if (!dialog.open) return;
+        const bounds = dialog.getBoundingClientRect();
+        const outside = event.clientX < bounds.left || event.clientX > bounds.right
+            || event.clientY < bounds.top || event.clientY > bounds.bottom;
+        if (event.target === dialog && outside) closeTips();
+        else if (!mobile.matches && !dialog.contains(event.target) && !trigger.contains(event.target)) closeTips();
+    });
+    mobile.addEventListener('change', function () {
+        if (dialog.open) closeTips();
+    });
+    window.addEventListener('resize', positionPopover);
+    window.addEventListener('scroll', positionPopover, { passive: true });
+});

@@ -8,7 +8,7 @@ const visualGuide = readFileSync(new URL('../public-mutual-visual-style-guide.ht
 const visualPreviews = readFileSync(new URL('../public-mutual-component-previews.html', import.meta.url), 'utf8');
 const platformStylesheets = [
     'PMO/css/styles.css',
-    'PMO corporate/css/styles.css',
+    'PMO corporate/css/core.css',
     'UTC/css/styles.css',
     'pmo plus/css/styles.css',
     'Corporate Website/css/styles.css'
@@ -61,7 +61,11 @@ test('developer guide loads the documented entry point and every component famil
 
 test('every Public Mutual platform imports the shared developer stylesheet', () => {
     for (const [path, stylesheet] of platformStylesheets) {
-        assert.match(stylesheet, /@import url\("\.\.\/\.\.\/pmo-developer\.css"\)/, `${path} does not import the shared guide`);
+        if (path.startsWith('PMO corporate/')) {
+            assert.match(stylesheet, /\.pm-platform-marker\b/, 'Corporate bundle must contain the developer contracts');
+        } else {
+            assert.match(stylesheet, /@import url\("\.\.\/\.\.\/pmo-developer\.css"\)/, path);
+        }
     }
 
     for (const platform of ['PMO', 'Corporate PMO', 'UTC Connect', 'PMO Plus', 'Corporate Website']) {

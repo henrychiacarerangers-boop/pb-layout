@@ -12,7 +12,8 @@
     function highlight() {
         const path = currentFile();
 
-        const txnSection = ["transactions.html"];
+        const txnSection = ["transactions.html", "transaction_detail.html"];
+        const paymentSection = ["payment.html", "payment_detail.html", "abort_payment.html"];
         const statementsSection = ["statements.html", "einvoice.html", "invoice.html"];
         const analyticsSection = ["analytics.html", "prs_fund_detail.html"];
         document.querySelectorAll("#eopMainTabs .nav-link[href]").forEach((a) => {
@@ -21,6 +22,7 @@
             const isStatementsTab = f === "statements.html";
             const isAnalyticsTab = f === "analytics.html";
             const isAuthoriseTab = f === "authorise.html";
+            const isPaymentTab = f === "payment.html";
             const authorisePages = ["authorise.html", "authorise_detail.html"];
             a.classList.toggle(
                 "active",
@@ -28,7 +30,8 @@
                     (isMainTxnTab && txnSection.includes(path)) ||
                     (isStatementsTab && statementsSection.includes(path)) ||
                     (isAnalyticsTab && analyticsSection.includes(path)) ||
-                    (isAuthoriseTab && authorisePages.includes(path))
+                    (isAuthoriseTab && authorisePages.includes(path)) ||
+                    (isPaymentTab && paymentSection.includes(path))
             );
         });
 
@@ -86,6 +89,7 @@
                 "payment_detail.html": "eopSidePayment",
                 "abort_payment.html": "eopSidePayment",
                 "transactions.html": "eopSideTxn",
+                "transaction_detail.html": "eopSideTxnPast",
                 "statements.html": "eopSideStmt",
                 "einvoice.html": "eopSideEinv",
                 "invoice.html": "eopSideInv",
@@ -144,8 +148,8 @@
         const cStmt = document.getElementById("eopSidebarStmtCollapse");
         if (!cContrib || !cRecords) return;
 
-        const contribPages = ["contribution.html", "upload.html", "authorise.html", "authorise_detail.html", "payment.html", "payment_detail.html"];
-        const recordPages = ["transactions.html"];
+        const contribPages = ["contribution.html", "upload.html", "authorise.html", "authorise_detail.html", "payment.html", "payment_detail.html", "abort_payment.html"];
+        const recordPages = ["transactions.html", "transaction_detail.html"];
         const statementPages = ["statements.html", "einvoice.html", "invoice.html"];
         if (contribPages.includes(path)) {
             Collapse.getOrCreateInstance(cContrib, { toggle: false }).show();

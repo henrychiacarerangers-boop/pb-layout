@@ -4,6 +4,27 @@
         return;
     }
 
+    // One account-level activity destination for every corporate portal.
+    const activityUrl = new URL("../../unit-trust/online_activity.html", document.currentScript.src);
+    const logoutUrl = new URL("../../logout.html", document.currentScript.src);
+    document.querySelectorAll(".pmo-user-dropdown-menu").forEach(menu => {
+        if (menu.querySelector("[data-online-activity-link]")) return;
+        const item = document.createElement("li");
+        item.innerHTML = '<a class="dropdown-item rounded-3 d-flex align-items-center gap-2 px-3 py-2 pmo-user-dropdown-item" data-online-activity-link href="' + activityUrl.href + '"><i class="iconoir-clock fs-6" aria-hidden="true"></i> Online Activity</a>';
+        const divider = menu.querySelector(".dropdown-divider")?.closest("li");
+        menu.insertBefore(item, divider || menu.lastElementChild);
+    });
+    document.querySelectorAll('a[id*="Logout"], a[id*="logout"]').forEach(link => {
+        link.href = logoutUrl.href;
+    });
+    document.querySelectorAll('#pmoUtSideTxnOnline').forEach(link => link.closest("li")?.remove());
+    document.querySelectorAll('#txnTabLinks [data-panel="panel-online"]').forEach(link => link.remove());
+    const oldActivity = document.getElementById("panel-online");
+    if (oldActivity) oldActivity.remove();
+    if (new URLSearchParams(location.search).get("tab") === "online") {
+        location.replace(activityUrl.href);
+    }
+
     const portal = body.getAttribute("data-pmo-portal") || "ut";
     const currentPage = getCurrentPageName();
 
@@ -561,51 +582,13 @@
         }
     }
 
-    function injectCorporateDisclosures() {
+    function removeCorporateDisclosures() {
         const footerMount = document.getElementById("pmoShellFooterMount");
         if (!footerMount) return;
-        if (footerMount.querySelector(".vanguard-disclosures")) return;
-
-        const foot = footerMount.querySelector("footer.bottom-footer");
-        if (!foot) return;
-
-        const linkPrefix = portal === "analytics" ? "../internet_risk.html" : "../internet_risk.html";
-
-        const disclosuresHtml = `
-        <div class="vanguard-disclosures mb-4 text-start" style="font-size: 0.73rem; line-height: 1.6; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 20px;">
-            <div class="row g-4 mb-3">
-                <!-- Column 1: Internet Risk -->
-                <div class="col-lg-4">
-                    <h6 class="fw-bold mb-2" style="font-size: 0.82rem; color: #0E0D3B;"><u style="text-underline-offset: 3px;">Internet Risk</u></h6>
-                    <p class="mb-2 text-secondary" style="font-size: 0.74rem; line-height: 1.55;">Public Mutual Online is an online facility that provides online transactions &amp; account enquiries, as such you may be exposed to the risks associated with hardware &amp; software failure. You are also aware and acknowledge the risks involved when you make any transaction or enquiry online.</p>
-                    <p class="mb-0"><a href="${linkPrefix}" class="fw-bold text-decoration-none" style="color: #0E0D3B;">More</a></p>
-                </div>
-
-                <!-- Column 2: Investment Channels -->
-                <div class="col-lg-4 ps-lg-4" style="border-left: 1px solid rgba(0,0,0,0.08);">
-                    <h6 class="fw-bold mb-2" style="font-size: 0.82rem; color: #0E0D3B;"><u style="text-underline-offset: 3px;">Investment Channels</u></h6>
-                    <p class="mb-2 text-secondary" style="font-size: 0.74rem; line-height: 1.55;">Existing corporate investors could make their investment thru various channels namely:</p>
-                    <ol class="ps-3 mb-0 text-secondary" style="padding-left: 1.1rem; line-height: 1.55; font-size: 0.74rem;">
-                        <li>Online via Corporate Public Mutual Online</li>
-                        <li>Contact their servicing unit trust consultant</li>
-                        <li>Go to the nearest Public Bank branch</li>
-                    </ol>
-                </div>
-
-                <!-- Column 3: Transaction Notice -->
-                <div class="col-lg-4 ps-lg-4" style="border-left: 1px solid rgba(0,0,0,0.08);">
-                    <h6 class="fw-bold mb-2" style="font-size: 0.82rem; color: #0E0D3B;"><u style="text-underline-offset: 3px;">Transaction Notice</u></h6>
-                    <p class="mb-0 text-secondary" style="font-size: 0.74rem; line-height: 1.55;">If an applicant applied for units in the funds and a supplementary prospectus or replacement prospectus is delivered to the Securities Commission for registration before the issuance or transfer of units to the applicant, the applicant will be given the opportunity to withdraw his/her application within 14 days from the date of his/her receipt of notice of the registration of the supplementary prospectus or replacement prospectus. Application for units in the funds cannot be withdrawn where a supplementary prospectus or replacement prospectus has been registered after the issuance or transfer of units to the applicant.</p>
-                </div>
-            </div>
-        </div>
-        `;
-
-        const container = foot.querySelector(".container") || foot;
-        const firstChild = container.firstChild;
-        const wrapper = document.createElement("div");
-        wrapper.innerHTML = disclosuresHtml.trim();
-        container.insertBefore(wrapper.firstChild, firstChild);
+        const existing = footerMount.querySelectorAll(".vanguard-disclosures");
+        existing.forEach(function (el) {
+            el.remove();
+        });
     }
 
     function syncCategoryBadges() {
@@ -627,16 +610,28 @@
         });
     }
 
+    function responsiveHeaderPortalSwitcher() {
+        const eopPillSpans = document.querySelectorAll('header nav a[id*="PillEop"] span, header nav a[href*="eop"] span');
+        eopPillSpans.forEach(span => {
+            const txt = span.textContent.trim();
+            if (txt === "Employer Online Portal (EOP)") {
+                span.innerHTML = '<span class="d-none d-xl-inline">Employer Online Portal (EOP)</span><span class="d-inline d-xl-none">Employer Portal (EOP)</span>';
+            }
+        });
+    }
+
     try {
         promotePageIntroBlocks();
         applyFooterPrintHidden();
-        injectCorporateDisclosures();
+        // injectCorporateDisclosures(); // Disabled post-login vanguard-disclosures as requested
+        removeCorporateDisclosures();
         fixTableDropdownClipping();
         initializePopovers();
         syncCategoryBadges();
         syncTableColumnAlignments();
         observeTableChanges();
         applyUtSidebarActiveForPath();
+        responsiveHeaderPortalSwitcher();
         // injectAlertBanner(); // Disabled post-login alert banner as requested
     } catch (e) {
         console.error("[pmo-shell] Active states failed:", e);

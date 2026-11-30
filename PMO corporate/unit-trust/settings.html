@@ -12,111 +12,20 @@
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="../css/iconoir.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="../images/favicon/site.webmanifest" />
-    <style>
-        /* Profile Details styling */
-        .profile-section-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
 
-        .profile-label {
-            font-size: 0.72rem;
-            font-weight: 500;
-            color: #64748b;
-            margin-bottom: 0.2rem;
-        }
-
-        .profile-value {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 1.2rem;
-        }
-
-        .profile-value-address {
-            line-height: 1.4;
-        }
-
-        /* Form Controls standard styling */
-        .form-floating>.form-control:focus~label,
-        .form-floating>.form-control:not(:placeholder-shown)~label {
-            color: var(--brand-primary);
-        }
-
-        .form-control:focus {
-            border-color: var(--brand-primary);
-            box-shadow: 0 0 0 0.25rem rgba(237, 28, 36, 0.1);
-        }
-
-        /* Action buttons hover */
-        .btn-outline-dark:hover {
-            background-color: #1e293b !important;
-            color: #ffffff !important;
-        }
-
-        .pac-info-text {
-            font-size: 0.72rem;
-            line-height: 1.4;
-        }
-
-        /* Servicing overview polish */
-        .pmo-service-badge {
-            background: rgba(38, 36, 123, 0.08) !important;
-            color: var(--brand-navy) !important;
-            border-color: rgba(38, 36, 123, 0.18) !important;
-        }
-
-        .pmo-fund-empty-state {
-            min-height: 240px;
-        }
-
-        .pmo-consultant-card {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .pmo-consultant-body {
-            display: flex;
-            flex: 1;
-            flex-direction: column;
-        }
-
-        .pmo-consultant-contact {
-            margin-top: auto !important;
-            padding-top: 1.5rem;
-        }
-
-        .settings-note {
-            border: 1px solid #e2e8f0;
-            border-left: 3px solid var(--brand-primary);
-            border-radius: 12px;
-            background: #f8fafc;
-            color: #64748b;
-            line-height: 1.5;
-        }
-
-        @media (max-width: 767.98px) {
-            .pmo-fund-empty-state {
-                min-height: 180px;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="../css/table-system.css">
 </head>
 
-<body class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="ut" data-pmo-base="..">
+<body data-pmo-page="unit-trust/settings" class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true"
+    data-pmo-portal="ut" data-pmo-base="..">
 
     <!-- Top Landing Section -->
     <div class="top-landing-wrapper position-relative">
@@ -138,7 +47,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0" href="dashboard.html"
                                         id="pmoShellBrandUt">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -166,18 +75,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -212,7 +121,7 @@
         </div>
 
         <!-- Header Section: keep settings aligned with the compact portal pages -->
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto">
                     <li class="nav-item">
@@ -283,14 +192,15 @@
 
                                     <div class="profile-label">Company Name</div>
                                     <div class="profile-value profile-value-view text-dark fw-bold" id="lblCompanyName">
-                                        Ativa Studio Solution Sdn Bhd</div>
+                                        Ativa Studio Solution SDN. BHD. (200901006231)</div>
                                     <div class="profile-value-edit d-none">
                                         <input type="text"
                                             class="form-control rounded-3 py-2 fs-8 fw-bold text-dark mb-3"
-                                            id="inputCompanyName" value="Ativa Studio Solution Sdn Bhd">
+                                            id="inputCompanyName"
+                                            value="Ativa Studio Solution SDN. BHD. (200901006231)">
                                     </div>
 
-                                    <div class="profile-label">Company Registration No. (NEW)</div>
+                                    <div class="profile-label">Company Registration No.</div>
                                     <div class="profile-value profile-value-view text-dark fw-bold" id="lblCompanyReg">
                                         112312323233</div>
                                     <div class="profile-value-edit d-none">
@@ -361,8 +271,8 @@
                                     <div class="profile-value-edit d-none">
                                         <textarea class="form-control rounded-3 py-2 fs-8 fw-semibold text-dark mb-3"
                                             id="inputCompanyAddress" rows="3">MENARXXXXXXXXXXXXXXXX
-NO.78XXXXXXXXXXXXXXXXX
-50200</textarea>
+                                            NO.78XXXXXXXXXXXXXXXXX50200
+                                        </textarea>
                                     </div>
 
                                     <div class="profile-label">Telephone No. (Office)</div>
@@ -405,15 +315,15 @@ NO.78XXXXXXXXXXXXXXXXX
                                     <div class="profile-value profile-value-view text-dark fw-bold" id="lblUserRoles">
                                         <div class="mb-1.5">
                                             <span
-                                                class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill fs-10 px-2 py-0.5 fw-semibold"
-                                                style="letter-spacing:0.3px;">Unit Trust</span>
+                                                class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill fs-10 px-2 py-0.5 fw-semibold pmo-letter-spacing-0-3px">Unit
+                                                Trust</span>
                                             <span class="ms-1.5 fs-8 text-dark fw-medium" id="lblUtRole">Both (Inputter
                                                 & Authoriser)</span>
                                         </div>
                                         <div>
                                             <span
-                                                class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill fs-10 px-2 py-0.5 fw-semibold"
-                                                style="letter-spacing:0.3px;">EOP Portal</span>
+                                                class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill fs-10 px-2 py-0.5 fw-semibold pmo-letter-spacing-0-3px">EOP
+                                                Portal</span>
                                             <span class="ms-1.5 fs-8 text-dark fw-medium" id="lblEopRole">Download only,
                                                 Authorise only</span>
                                         </div>
@@ -496,19 +406,7 @@ NO.78XXXXXXXXXXXXXXXXX
                                             id="inputUserEmail" value="h*********0@g***l.com">
                                     </div>
 
-                                    <div class="profile-label">Office Address</div>
-                                    <div class="profile-value profile-value-view profile-value-address text-dark fw-bold"
-                                        id="lblUserAddress">
-                                        23 JAXXXXXXXXXX<br>
-                                        BuildingXXXXXXXXXX<br>
-                                        32230XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-                                    </div>
-                                    <div class="profile-value-edit d-none">
-                                        <textarea class="form-control rounded-3 py-2 fs-8 fw-semibold text-dark mb-3"
-                                            id="inputUserAddress" rows="3">23 JAXXXXXXXXXX
-BuildingXXXXXXXXXX
-32230XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX</textarea>
-                                    </div>
+
                                 </div>
                             </div>
 
@@ -520,16 +418,13 @@ BuildingXXXXXXXXXX
                                     </div>
                                     <h5 class="fw-bold text-dark fs-7">Submit Supporting Document</h5>
                                     <p class="text-muted fs-8 mb-3">Updating company details or user roles requires
-                                        statutory verification. Please upload the Board Resolution or Authorization
-                                        Letter (PDF, JPG, PNG up to 5MB).</p>
+                                        statutory verification. Board Resolution or Authorization Letter.</p>
                                     <div class="d-flex justify-content-center align-items-center gap-2">
-                                        <input type="file" id="supportingDoc"
-                                            class="form-control form-control-sm rounded-3 fw-semibold text-dark fs-8 border"
-                                            style="max-width: 350px;">
+                                        <a id="supportingDoc" class="btn btn-outline-dark rounded-pill fs-8" role="link"
+                                            tabindex="0" data-inert-file-action>Choose File</a>
                                     </div>
                                     <div class="text-success fs-9 fw-semibold mt-2 d-none" id="docUploadSuccess">
-                                        <i class="iconoir-check-circle-solid align-middle me-1"></i> Document uploaded
-                                        successfully!
+                                        <i class="iconoir-check-circle-solid align-middle me-1"></i> Document selected!
                                     </div>
                                 </div>
                             </div>
@@ -547,8 +442,9 @@ BuildingXXXXXXXXXX
                                     <div class="d-flex align-items-center gap-3 pb-3 border-bottom mb-4">
 
                                         <div>
-                                            <div class="badge pmo-service-badge border rounded-pill fs-10 px-2.5 py-1 fw-bold mb-1"
-                                                style="letter-spacing: 0.5px; text-transform: uppercase;">Unit Trust
+                                            <div
+                                                class="badge pmo-service-badge border rounded-pill fs-10 px-2.5 py-1 fw-bold mb-1 pmo-letter-spacing-0-5px">
+                                                Unit Trust
                                                 Consultant (UTC)</div>
                                             <h4 class="fw-bold text-dark fs-5 mb-0">WONG KAH WEI</h4>
                                         </div>
@@ -572,24 +468,24 @@ BuildingXXXXXXXXXX
                                             <div class="profile-label mb-2">Contact Consultant</div>
                                             <div class="d-flex flex-column gap-2.5">
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="width: 32px; height: 32px;">
+                                                    <div
+                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
                                                         <i class="iconoir-mail text-secondary fs-6"></i>
                                                     </div>
                                                     <a href="mailto:wong.kw@publicmutual.com.my"
                                                         class="fs-8 text-decoration-none fw-semibold text-dark">wong.kw@publicmutual.com.my</a>
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="width: 32px; height: 32px;">
+                                                    <div
+                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
                                                         <i class="iconoir-phone text-secondary fs-6"></i>
                                                     </div>
                                                     <span class="fs-8 fw-semibold text-dark">Mobile: +6012-345
                                                         6789</span>
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="width: 32px; height: 32px;">
+                                                    <div
+                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
                                                         <i class="iconoir-whatsapp text-secondary fs-6"></i>
                                                     </div>
                                                     <a href="https://wa.me/60123456789" target="_blank"
@@ -608,8 +504,9 @@ BuildingXXXXXXXXXX
                                     <div class="d-flex align-items-center gap-3 pb-3 border-bottom mb-4">
 
                                         <div>
-                                            <div class="badge pmo-service-badge border rounded-pill fs-10 px-2.5 py-1 fw-bold mb-1"
-                                                style="letter-spacing: 0.5px; text-transform: uppercase;">PRS Consultant
+                                            <div
+                                                class="badge pmo-service-badge border rounded-pill fs-10 px-2.5 py-1 fw-bold mb-1 pmo-letter-spacing-0-5px">
+                                                PRS Consultant
                                                 (PRC)</div>
                                             <h4 class="fw-bold text-dark fs-5 mb-0">NOR AZMAN BIN AHMAD</h4>
                                         </div>
@@ -621,24 +518,24 @@ BuildingXXXXXXXXXX
                                             <div class="profile-label mb-2">Contact Consultant</div>
                                             <div class="d-flex flex-column gap-2.5">
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="width: 32px; height: 32px;">
+                                                    <div
+                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
                                                         <i class="iconoir-mail text-secondary fs-6"></i>
                                                     </div>
                                                     <a href="mailto:norazman.ahmad@publicmutual.com.my"
                                                         class="fs-8 text-decoration-none fw-semibold text-dark">norazman.ahmad@publicmutual.com.my</a>
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="width: 32px; height: 32px;">
+                                                    <div
+                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
                                                         <i class="iconoir-phone text-secondary fs-6"></i>
                                                     </div>
                                                     <span class="fs-8 fw-semibold text-dark">Mobile: +6019-876
                                                         5432</span>
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2">
-                                                    <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                                        style="width: 32px; height: 32px;">
+                                                    <div
+                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
                                                         <i class="iconoir-whatsapp text-secondary fs-6"></i>
                                                     </div>
                                                     <a href="https://wa.me/60198765432" target="_blank"
@@ -716,7 +613,7 @@ BuildingXXXXXXXXXX
                             <div class="col-lg-7">
                                 <div class="border rounded-4 p-4 h-100">
                                     <h4 class="profile-section-title pb-2 border-bottom mb-4">
-                                        <i class="iconoir-lock fs-5 text-dark"></i> Update Account Password
+                                        <i class="iconoir-lock fs-5 text-dark"></i> Change Password
                                     </h4>
 
                                     <!-- Alert Success Placeholders -->
@@ -736,13 +633,11 @@ BuildingXXXXXXXXXX
                                                 class="form-label fs-8 fw-bold text-secondary">Current Password</label>
                                             <div class="input-group">
                                                 <input type="password"
-                                                    class="form-control py-2.5 fs-8 fw-semibold border-end-0"
-                                                    id="currentPassword" placeholder="Enter current password" required
-                                                    style="border-top-left-radius: 8px !important; border-bottom-left-radius: 8px !important; border-top-right-radius: 0px !important; border-bottom-right-radius: 0px !important; border-color: #dee2e6;">
+                                                    class="form-control py-2.5 fs-8 fw-semibold border-end-0 pmo-border-top-left-radius-8px"
+                                                    id="currentPassword" placeholder="Enter current password" required>
                                                 <button
-                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-3"
-                                                    type="button"
-                                                    style="border-top-left-radius: 0px !important; border-bottom-left-radius: 0px !important; border-top-right-radius: 8px !important; border-bottom-right-radius: 8px !important; border-color: #dee2e6;">
+                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-3 pmo-border-top-left-radius-0px"
+                                                    type="button">
                                                     <i class="iconoir-eye fs-6"></i>
                                                 </button>
                                             </div>
@@ -754,13 +649,11 @@ BuildingXXXXXXXXXX
                                                 Password</label>
                                             <div class="input-group">
                                                 <input type="password"
-                                                    class="form-control py-2.5 fs-8 fw-semibold border-end-0"
-                                                    id="newPassword" placeholder="Enter new password" required
-                                                    style="border-top-left-radius: 8px !important; border-bottom-left-radius: 8px !important; border-top-right-radius: 0px !important; border-bottom-right-radius: 0px !important; border-color: #dee2e6;">
+                                                    class="form-control py-2.5 fs-8 fw-semibold border-end-0 pmo-border-top-left-radius-8px"
+                                                    id="newPassword" placeholder="Enter new password" required>
                                                 <button
-                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-3"
-                                                    type="button"
-                                                    style="border-top-left-radius: 0px !important; border-bottom-left-radius: 0px !important; border-top-right-radius: 8px !important; border-bottom-right-radius: 8px !important; border-color: #dee2e6;">
+                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-3 pmo-border-top-left-radius-0px"
+                                                    type="button">
                                                     <i class="iconoir-eye fs-6"></i>
                                                 </button>
                                             </div>
@@ -794,6 +687,7 @@ BuildingXXXXXXXXXX
                                                     </li>
                                                 </ul>
                                             </div>
+
                                         </div>
 
                                         <!-- Confirm New Password -->
@@ -803,24 +697,79 @@ BuildingXXXXXXXXXX
                                                 Password</label>
                                             <div class="input-group">
                                                 <input type="password"
-                                                    class="form-control py-2.5 fs-8 fw-semibold border-end-0"
+                                                    class="form-control py-2.5 fs-8 fw-semibold border-end-0 pmo-border-top-left-radius-8px"
                                                     id="confirmPassword" placeholder="Confirm your new password"
-                                                    required
-                                                    style="border-top-left-radius: 8px !important; border-bottom-left-radius: 8px !important; border-top-right-radius: 0px !important; border-bottom-right-radius: 0px !important; border-color: #dee2e6;">
+                                                    required>
                                                 <button
-                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-3"
-                                                    type="button"
-                                                    style="border-top-left-radius: 0px !important; border-bottom-left-radius: 0px !important; border-top-right-radius: 8px !important; border-bottom-right-radius: 8px !important; border-color: #dee2e6;">
+                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-3 pmo-border-top-left-radius-0px"
+                                                    type="button">
                                                     <i class="iconoir-eye fs-6"></i>
                                                 </button>
                                             </div>
                                         </div>
+                                        <div class="mb-3">
+                                            <label class="form-label text-dark fs-8 fw-semibold"
+                                                for="eopAuthPacMethod">Verification Method</label>
+                                            <select
+                                                class="form-select border-secondary rounded-2 px-3 py-2 fs-8 fw-semibold text-dark pmo-max-width-380px"
+                                                id="eopAuthPacMethod">
+                                                <option value="PAC" selected>SMS Personal Authentication Code (PAC)
+                                                </option>
+                                            </select>
+                                        </div>
 
+                                        <!-- Wrapper for fields that can be bypassed/hidden during Reject flow -->
+                                        <div id="eopAuthPacFieldsWrapper">
+                                            <h6 class="fw-bold text-primary mb-3 pmo-color-brand-navy">PAC No</h6>
+                                            <div class="pac-group mb-2">
+                                                <input type="password" class="form-control border-secondary fs-7"
+                                                    id="eopAuthPacInput" placeholder="Enter 8-digit PAC" maxlength="8"
+                                                    autocomplete="one-time-code">
+                                                <button type="button" class="btn-request-pac"
+                                                    id="eopAuthBtnRequestPac">REQUEST PAC</button>
+                                            </div>
+                                            <div class="invalid-feedback d-none mb-2 pmo-color-d3112b"
+                                                id="eopAuthPacError">
+                                                Incorrect PAC No. Please click 'Request PAC' and use code 12345678.
+                                            </div>
+
+                                            <p class="text-secondary fs-8 mb-3 pmo-color-58595b">
+                                                * Please request for PAC and enter the number sent to your registered
+                                                mobile
+                                                number.
+                                            </p>
+
+                                            <div class="d-flex align-items-center gap-3 mt-3 pt-1">
+                                                <div class="flex-shrink-0">
+                                                    <svg width="34" height="48" viewBox="0 0 36 52" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <rect x="1.5" y="1.5" width="33" height="49" rx="6.5"
+                                                            stroke="#000000" stroke-width="2.5" fill="#ffffff" />
+                                                        <line x1="13" y1="5.5" x2="23" y2="5.5" stroke="#000000"
+                                                            stroke-width="2" stroke-linecap="round" />
+                                                        <rect x="4" y="9" width="28" height="34" rx="2"
+                                                            fill="#ffffff" />
+                                                        <text x="18" y="24" font-family="'Montserrat', sans-serif"
+                                                            font-size="10" font-weight="700" text-anchor="middle"
+                                                            fill="#000000">PAC</text>
+                                                        <text x="18" y="36" font-family="'Montserrat', sans-serif"
+                                                            font-size="14" font-weight="700" text-anchor="middle"
+                                                            fill="#000000">***</text>
+                                                        <circle cx="18" cy="47" r="1.5" fill="#000000" />
+                                                    </svg>
+                                                </div>
+                                                <div class="fs-8 text-dark lh-base">
+                                                    A 8-digit PAC will be sent to your registered mobile number
+                                                    <strong>XXX46XXXXX8</strong>.<br>Please click Request PAC if you
+                                                    wish to
+                                                    proceed.
+                                                </div>
+                                            </div>
+                                        </div>
                                         <!-- Submit Button -->
                                         <div class="d-grid mt-4 pt-2">
                                             <button type="submit"
-                                                class="btn btn-danger rounded-pill py-2.5 fs-8 fw-bold text-white border-0 shadow-sm"
-                                                style="background-color: var(--brand-primary) !important; border-color: var(--brand-primary) !important;">UPDATE
+                                                class="btn btn-primary rounded-pill py-2.5 fs-8 fw-bold text-white shadow-sm">UPDATE
                                                 PASSWORD</button>
                                         </div>
                                     </form>
@@ -829,10 +778,9 @@ BuildingXXXXXXXXXX
 
                             <!-- Right Side: Safe Password Practices Card -->
                             <div class="col-lg-5">
-                                <div class="border rounded-4 h-100 p-4"
-                                    style="background: linear-gradient(135deg, rgba(38, 36, 123, 0.01) 0%, rgba(38, 36, 123, 0.04) 100%); border-left: 4px solid var(--brand-primary) !important;">
-                                    <h4 class="profile-section-title pb-2 border-bottom"
-                                        style="color: var(--brand-navy); font-weight: 700;">
+                                <div class="border rounded-4 h-100 p-4 pmo-background-custom">
+                                    <h4
+                                        class="profile-section-title pb-2 border-bottom pmo-color-brand-navy-font-weight">
                                         <i class="iconoir-shield-check fs-5 text-danger"></i> Practising Safe and Secure
                                         Password
                                     </h4>
@@ -908,15 +856,21 @@ BuildingXXXXXXXXXX
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -940,7 +894,7 @@ BuildingXXXXXXXXXX
                 <div class="portal-sidebar-profile-card w-100">
                     <div class="fs-9 fw-bold text-white-50 text-uppercase mb-1">Unit Trust Portal</div>
                     <h5 class="profile-name fs-6 mb-0" id="sidebarMenuLabel">Ahmad Razak bin Osman</h5>
-                    <div class="fs-8 text-white-50 mt-2">Ativa Studio Solution Sdn Bhd</div>
+                    <div class="fs-8 text-white-50 mt-2">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                     <span class="badge bg-white text-dark fs-9 px-2 py-2 fw-bold rounded-pill mt-3">Role: User &amp;
                         Authoriser</span>
                 </div>
@@ -1071,6 +1025,7 @@ BuildingXXXXXXXXXX
     <!-- Bootstrap Bundle with Popper -->
     <script src="../js/bootstrap.bundle.min.js"></script>
     <script defer src="../js/app/layout-active.js"></script>
+    <script defer src="../js/app/unit-trust-demo.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Toggle edit mode
@@ -1078,8 +1033,6 @@ BuildingXXXXXXXXXX
             const btnCancelEdit = document.getElementById('btnCancelEdit');
             const btnUpdateProfile = document.getElementById('btnUpdateProfile');
             const uploadDocSection = document.getElementById('uploadDocSection');
-            const supportingDoc = document.getElementById('supportingDoc');
-            const docUploadSuccess = document.getElementById('docUploadSuccess');
 
             const viewElements = document.querySelectorAll('.profile-value-view');
             const editElements = document.querySelectorAll('.profile-value-edit');
@@ -1101,13 +1054,7 @@ BuildingXXXXXXXXXX
                     }
 
                     // Reset document upload input
-                    if (supportingDoc) {
-                        supportingDoc.value = '';
-                    }
-                    if (docUploadSuccess) {
-                        docUploadSuccess.classList.add('d-none');
-                    }
-                    if (btnUpdateProfile) btnUpdateProfile.disabled = true; // Disabled until file uploaded
+                    if (btnUpdateProfile) btnUpdateProfile.disabled = false;
                 });
             }
 
@@ -1125,27 +1072,6 @@ BuildingXXXXXXXXXX
                     // Hide document upload section
                     if (uploadDocSection) {
                         uploadDocSection.classList.add('d-none');
-                    }
-                });
-            }
-
-            // Document Upload Verification
-            if (supportingDoc) {
-                supportingDoc.addEventListener('change', function () {
-                    if (this.files.length > 0) {
-                        if (docUploadSuccess) {
-                            docUploadSuccess.classList.remove('d-none');
-                        }
-                        if (btnUpdateProfile) {
-                            btnUpdateProfile.disabled = false;
-                        }
-                    } else {
-                        if (docUploadSuccess) {
-                            docUploadSuccess.classList.add('d-none');
-                        }
-                        if (btnUpdateProfile) {
-                            btnUpdateProfile.disabled = true;
-                        }
                     }
                 });
             }
@@ -1243,7 +1169,6 @@ BuildingXXXXXXXXXX
             const pwdPacModal = bootstrap.Modal.getOrCreateInstance(pwdPacModalEl);
             const pwdAuthMethod = document.getElementById('pwdAuthMethod');
             const pwdPacInputContainer = document.getElementById('pwdPacInputContainer');
-            const pwdSecureSignContainer = document.getElementById('pwdSecureSignContainer');
 
             const btnPwdRequestPac = document.getElementById('btnPwdRequestPac');
             const pwdPacInput = document.getElementById('pwdPacInput');
@@ -1252,7 +1177,6 @@ BuildingXXXXXXXXXX
             const pwdPacTimerText = document.getElementById('pwdPacTimerText');
 
             let pwdPacTimer = null;
-            let secureSignTimeout = null;
 
             if (form) {
                 form.addEventListener('submit', function (e) {
@@ -1266,50 +1190,14 @@ BuildingXXXXXXXXXX
                         return;
                     }
 
-                    // Reset password PAC modal state
-                    pwdPacInput.value = '';
-                    pwdPacInput.disabled = true;
-                    pwdPacError.classList.add('d-none');
-                    btnPwdVerifyAndSubmit.disabled = true;
-                    btnPwdRequestPac.disabled = false;
-                    btnPwdRequestPac.textContent = 'REQUEST PAC';
-                    pwdPacTimerText.innerHTML = `<i class="iconoir-info-circle text-primary"></i> Click 'REQUEST PAC' to receive your 8-digit Authorisation code.`;
-
-                    pwdAuthMethod.value = 'PAC';
-                    pwdPacInputContainer.classList.remove('d-none');
-                    pwdSecureSignContainer.classList.add('d-none');
-
-                    if (pwdPacTimer) clearInterval(pwdPacTimer);
-                    if (secureSignTimeout) clearTimeout(secureSignTimeout);
-
-                    // Show password PAC modal
-                    pwdPacModal.show();
+                    // Hardcoded prototype completion, using the reset-password completion copy.
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById('passwordSuccessModal')).show();
+                    form.reset();
+                    newPasswordInput.dispatchEvent(new Event('input'));
                 });
             }
 
-            // Toggle authentication method for password change
-            if (pwdAuthMethod) {
-                pwdAuthMethod.addEventListener('change', function () {
-                    if (this.value === 'SecureSign') {
-                        pwdPacInputContainer.classList.add('d-none');
-                        pwdSecureSignContainer.classList.remove('d-none');
-                        btnPwdVerifyAndSubmit.disabled = true;
 
-                        // Simulate push notification approval
-                        secureSignTimeout = setTimeout(function () {
-                            pwdPacModal.hide();
-                            alertBox.classList.remove('d-none');
-                            form.reset();
-                            alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                            alert("SecureSign Approved successfully!");
-                        }, 2500);
-                    } else {
-                        pwdPacInputContainer.classList.remove('d-none');
-                        pwdSecureSignContainer.classList.add('d-none');
-                        if (secureSignTimeout) clearTimeout(secureSignTimeout);
-                    }
-                });
-            }
 
             // SMS PAC actions for password change
             if (btnPwdRequestPac) {
@@ -1362,20 +1250,6 @@ BuildingXXXXXXXXXX
 
             const settingsPacMethod = document.getElementById('settingsPacMethod');
             const settingsPacContainer = document.getElementById('settingsPacContainer');
-            const settingsSecureSignContainer = document.getElementById('settingsSecureSignContainer');
-
-            if (settingsPacMethod) {
-                settingsPacMethod.addEventListener('change', function () {
-                    if (this.value === 'SecureSign') {
-                        settingsPacContainer?.classList.add('d-none');
-                        settingsSecureSignContainer?.classList.remove('d-none');
-                        btnVerifyAndSubmit.disabled = false;
-                    } else {
-                        settingsPacContainer?.classList.remove('d-none');
-                        settingsSecureSignContainer?.classList.add('d-none');
-                    }
-                });
-            }
 
             if (btnUpdateProfile) {
                 btnUpdateProfile.addEventListener('click', function () {
@@ -1492,8 +1366,8 @@ BuildingXXXXXXXXXX
                         const alertMount = document.getElementById('alertMount');
                         if (alertMount) {
                             alertMount.innerHTML = `
-                                <div class="alert alert-warning border-0 rounded-4 shadow-sm p-4 mb-4 d-flex align-items-start gap-3 animate slideIn" id="profileUpdateAlert" style="background-color: #fffbeb; border-left: 5px solid #ce7226 !important;">
-                                    <i class="iconoir-warning-circle text-warning fs-3 mt-0.5" style="color: #ce7226 !important;"></i>
+                                <div class="alert alert-warning border-0 rounded-4 shadow-sm p-4 mb-4 d-flex align-items-start gap-3 animate slideIn pmo-background-fffbeb-border-left" id="profileUpdateAlert" >
+                                    <i class="iconoir-warning-circle text-warning fs-3 mt-0.5 pmo-color-ce7226" ></i>
                                     <div>
                                         <div class="fw-bold text-dark fs-7 mb-1">Pending Statutory Verification</div>
                                         <p class="text-secondary fs-8 mb-0">Your profile update and role assignment request has been successfully submitted with supporting documents. The updates will take effect once approved by the Public Mutual compliance office.</p>
@@ -1517,8 +1391,8 @@ BuildingXXXXXXXXXX
     <div class="modal fade" id="pacModal" tabindex="-1" aria-labelledby="pacModalLabel" aria-hidden="true"
         data-bs-backdrop="static">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden"
-                style="font-family: 'Montserrat', sans-serif;">
+            <div
+                class="modal-content border-0 shadow-lg rounded-4 overflow-hidden pmo-font--montserrat-sans-serif-variant-2">
                 <!-- Modal Header -->
                 <div class="modal-header bg-white border-bottom-0 pt-4 px-4 pb-0">
                     <h5 class="modal-title fw-bold text-dark fs-6 d-flex align-items-center gap-2" id="pacModalLabel">
@@ -1534,26 +1408,22 @@ BuildingXXXXXXXXXX
                         <select class="form-select border-secondary rounded-2 px-3 py-2 fs-8 fw-semibold text-dark"
                             id="settingsPacMethod">
                             <option value="PAC" selected>SMS Personal Authentication Code (PAC)</option>
-                            <option value="SecureSign">SecureSign (PMO PLUS Mobile App)</option>
                         </select>
                     </div>
 
                     <div id="settingsPacContainer">
-                        <h6 class="fw-bold text-primary mb-3" style="color: var(--brand-navy) !important;">Personal
+                        <h6 class="fw-bold text-primary mb-3 pmo-color-brand-navy">Personal
                             Authentication Code (PAC)</h6>
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <input type="password" class="form-control border-secondary rounded-2 px-3 py-2 fs-7"
-                                id="pacInput" placeholder="PAC No" maxlength="8" style="max-width: 240px;"
-                                autocomplete="one-time-code">
-                            <button type="button" class="pmo-button pmo-button--secondary" id="btnRequestPac"
-                                style="white-space: nowrap;">Request PAC</button>
+                        <div class="pac-group mb-2">
+                            <input type="password" class="form-control border-secondary fs-7" id="pacInput"
+                                placeholder="Enter 8-digit PAC" maxlength="8" autocomplete="one-time-code">
+                            <button type="button" class="btn-request-pac" id="btnRequestPac">REQUEST PAC</button>
                         </div>
-                        <div class="invalid-feedback d-none mb-2" id="pacError"
-                            style="color: #d3112b; font-size: 0.75rem;">
+                        <div class="invalid-feedback d-none mb-2 pmo-color-d3112b" id="pacError">
                             Incorrect PAC No. Please click 'Request PAC' and use code 12345678.
                         </div>
 
-                        <p class="text-secondary fs-8 mb-3" style="color: #58595b !important;">
+                        <p class="text-secondary fs-8 mb-3 pmo-color-58595b">
                             * Please request for PAC and enter the number sent to your registered mobile number.
                         </p>
 
@@ -1579,31 +1449,49 @@ BuildingXXXXXXXXXX
                             </div>
                         </div>
                     </div>
-
-                    <div id="settingsSecureSignContainer" class="d-none">
-                        <h6 class="fw-bold text-primary mb-3" style="color: var(--brand-navy) !important;">SecureSign
-                            Verification</h6>
-                        <div class="p-3 bg-light rounded-3 border d-flex align-items-center gap-3 mb-2">
-                            <div class="spinner-border text-primary flex-shrink-0" style="width: 2rem; height: 2rem;"
-                                role="status">
-                                <span class="visually-hidden">Loading...</span>
-                            </div>
-                            <div>
-                                <div class="fs-8 fw-bold text-dark mb-1">Awaiting SecureSign Approval on PMO PLUS...
-                                </div>
-                                <p class="text-muted fs-9 mb-0">Please open your <strong>PMO PLUS</strong> mobile app on
-                                    registered device (<strong>XXX46XXXXX8</strong>) and tap 'Approve' to authorize.</p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
                 <!-- Modal Footer -->
                 <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
                     <button type="button" class="btn btn-outline-dark rounded-pill px-4 fs-8 fw-bold"
                         data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger rounded-pill px-4 fs-8 fw-bold border-0 shadow-sm"
-                        id="btnVerifyAndSubmit" style="background-color: var(--brand-primary) !important;">VERIFY &
+                    <button type="button" class="btn btn-primary rounded-pill px-4 fs-8 fw-bold shadow-sm"
+                        id="btnVerifyAndSubmit">VERIFY &
                         SUBMIT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hardcoded password-update completion; reuses the existing settings modal shell. -->
+    <div class="modal fade" id="passwordSuccessModal" tabindex="-1" aria-labelledby="passwordSuccessModalLabel"
+        aria-describedby="passwordSuccessMessage" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div
+                class="modal-content border-0 shadow-lg rounded-4 overflow-hidden pmo-font--montserrat-sans-serif-variant-2">
+                <div class="modal-header bg-white border-bottom-0 pt-4 px-4 pb-0">
+                    <h5 class="modal-title fw-bold text-dark fs-6 d-flex align-items-center gap-2"
+                        id="passwordSuccessModalLabel">
+                        <i class="iconoir-check-circle text-success fs-4" aria-hidden="true"></i> Update PMO Corporate
+                        Password
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-secondary fs-8 mb-4" id="passwordSuccessMessage">
+                        Your request to update PMO Corporate Password is completed.
+                    </p>
+                    <div class="pt-3 text-start border-top">
+                        <div class="fw-bold text-dark fs-8 mb-1">Note:</div>
+                        <ul class="ps-3 mb-0 text-secondary fs-8">
+                            <li>Please login to PMO Corporate within 60 days from date of update of Password.</li>
+                            <li>You should not disclose your User ID and Password to anyone including your Servicing
+                                Unit Trust Consultant.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
+                    <button type="button" class="btn btn-primary rounded-pill px-4 fs-8 fw-bold"
+                        data-bs-dismiss="modal">Done</button>
                 </div>
             </div>
         </div>
@@ -1613,8 +1501,8 @@ BuildingXXXXXXXXXX
     <div class="modal fade" id="passwordPacModal" tabindex="-1" aria-labelledby="passwordPacModalLabel"
         aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden"
-                style="font-family: 'Montserrat', sans-serif;">
+            <div
+                class="modal-content border-0 shadow-lg rounded-4 overflow-hidden pmo-font--montserrat-sans-serif-variant-2">
                 <!-- Modal Header -->
                 <div class="modal-header bg-white border-bottom-0 pt-4 px-4 pb-0">
                     <h5 class="modal-title fw-bold text-dark fs-6 d-flex align-items-center gap-2"
@@ -1631,26 +1519,21 @@ BuildingXXXXXXXXXX
                         <select class="form-select border-secondary rounded-2 px-3 py-2 fs-8 fw-semibold text-dark"
                             id="pwdAuthMethod">
                             <option value="PAC" selected>SMS Personal Authentication Code (PAC)</option>
-                            <option value="SecureSign">SecureSign (PMO PLUS Mobile App)</option>
                         </select>
                     </div>
 
                     <div id="pwdPacContainer">
-                        <h6 class="fw-bold text-primary mb-3" style="color: var(--brand-navy) !important;">Personal
-                            Authentication Code (PAC)</h6>
-                        <div class="d-flex align-items-center gap-2 mb-2" id="pwdPacInputContainer">
-                            <input type="password" class="form-control border-secondary rounded-2 px-3 py-2 fs-7"
-                                id="pwdPacInput" placeholder="PAC No" maxlength="8" style="max-width: 240px;"
-                                autocomplete="one-time-code">
-                            <button type="button" class="pmo-button pmo-button--secondary" id="btnPwdRequestPac"
-                                style="white-space: nowrap;">Request PAC</button>
+                        <h6 class="fw-bold text-primary mb-3 pmo-color-brand-navy">PAC No</h6>
+                        <div class="pac-group mb-2" id="pwdPacInputContainer">
+                            <input type="password" class="form-control border-secondary fs-7" id="pwdPacInput"
+                                placeholder="Enter 8-digit PAC" maxlength="8" autocomplete="one-time-code">
+                            <button type="button" class="btn-request-pac" id="btnPwdRequestPac">REQUEST PAC</button>
                         </div>
-                        <div class="invalid-feedback d-none mb-2" id="pwdPacError"
-                            style="color: #d3112b; font-size: 0.75rem;">
+                        <div class="invalid-feedback d-none mb-2 pmo-color-d3112b" id="pwdPacError">
                             Incorrect PAC No. Please click 'Request PAC' and use code 12345678.
                         </div>
 
-                        <p class="text-secondary fs-8 mb-3" style="color: #58595b !important;">
+                        <p class="text-secondary fs-8 mb-3 pmo-color-58595b">
                             * Please request for PAC and enter the number sent to your registered mobile number.
                         </p>
 
@@ -1676,32 +1559,13 @@ BuildingXXXXXXXXXX
                             </div>
                         </div>
                     </div>
-
-                    <div id="pwdSecureSignContainer" class="d-none">
-                        <h6 class="fw-bold text-primary mb-3" style="color: var(--brand-navy) !important;">SecureSign
-                            Verification</h6>
-                        <div class="p-3 bg-light rounded-3 border d-flex align-items-center gap-3 mb-2">
-                            <div class="spinner-border text-primary flex-shrink-0" style="width: 2rem; height: 2rem;"
-                                role="status">
-                                <span class="visually-hidden">Loading...</span>
-                            </div>
-                            <div>
-                                <div class="fs-8 fw-bold text-dark mb-1">Awaiting SecureSign Approval on PMO PLUS...
-                                </div>
-                                <p class="text-muted fs-9 mb-0">Please open your <strong>PMO PLUS</strong> mobile app on
-                                    registered device (<strong>XXX46XXXXX8</strong>) and tap 'Approve' to authorize
-                                    password change.</p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
                 <!-- Modal Footer -->
                 <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
                     <button type="button" class="btn btn-outline-dark rounded-pill px-4 fs-8 fw-bold"
                         data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger rounded-pill px-4 fs-8 fw-bold border-0 shadow-sm"
-                        id="btnPwdVerifyAndSubmit" style="background-color: var(--brand-primary) !important;"
-                        disabled>VERIFY & SUBMIT</button>
+                    <button type="button" class="btn btn-primary rounded-pill px-4 fs-8 fw-bold shadow-sm"
+                        id="btnPwdVerifyAndSubmit" disabled>VERIFY & SUBMIT</button>
                 </div>
             </div>
         </div>

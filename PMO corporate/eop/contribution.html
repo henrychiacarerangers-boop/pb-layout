@@ -8,15 +8,16 @@
     <link href="../css/bootstrap.min.css" rel="stylesheet">
     <link href="../css/montserrat.css" rel="stylesheet">
     <link rel="stylesheet" href="../css/iconoir.css">
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
-    <link rel="stylesheet" href="../css/eop-dashboard.css">
-    <link rel="stylesheet" href="../css/table-system.css">
+
 </head>
 
 <body class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="eop" data-pmo-base="..">
@@ -37,7 +38,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0"
                                         href="../unit-trust/dashboard.html" id="eopBrandLink">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -65,18 +66,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -111,7 +112,7 @@
             </div>
         </div>
 
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto" id="eopMainTabs">
@@ -164,7 +165,9 @@
                     <div class="tab-pane fade show active" id="eopMakePanelSalary" role="tabpanel"
                         aria-labelledby="eopMakeTabSalary">
                         <div class="px-4 pt-4 pb-2">
-                            <p class="fs-8 text-muted mb-3" id="eopMakeSalarySummary" role="status"></p>
+                            <p class="fs-8 text-muted mb-3" id="eopMakeSalarySummary" role="status"><strong
+                                    class="text-dark">6</strong> employees · <span class="text-muted">Including 4
+                                    (New)</span></p>
                         </div>
                         <div class="border rounded-4 overflow-hidden mb-4">
                             <div class="table-responsive pmo-table-frame">
@@ -173,67 +176,116 @@
                                     <thead>
                                         <tr>
                                             <th class="ps-4 py-3 sortable-header text-start" data-column="name">Name <i
-                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none"
-                                                    style="vertical-align: middle;"></i></th>
+                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none pmo-vertical-align-middle"></i>
+                                            </th>
                                             <th class="py-3 sortable-header text-start" data-column="nric">NRIC No. <i
-                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none"
-                                                    style="vertical-align: middle;"></i></th>
+                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none pmo-vertical-align-middle"></i>
+                                            </th>
                                             <th class="py-3 sortable-header text-start" data-column="fund">Fund name <i
-                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none"
-                                                    style="vertical-align: middle;"></i></th>
+                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none pmo-vertical-align-middle"></i>
+                                            </th>
                                             <th class="py-3 text-start">Contribution type</th>
-                                            <th class="pe-4 py-3 sortable-header text-end pmo-col-shaded"
-                                                data-column="amount">Amount
-                                                (MYR) <i class="sort-icon iconoir-nav-arrow-up ms-1 d-none"
-                                                    style="vertical-align: middle;"></i></th>
+                                            <th class="pe-4 py-3 sortable-header text-end" data-column="amount">Amount
+                                                (MYR) <i
+                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none pmo-vertical-align-middle"></i>
+                                            </th>
                                         </tr>
                                     </thead>
-                                    <tbody id="eopMakeSalaryTbody"></tbody>
+                                    <tbody id="eopMakeSalaryTbody">
+                                        <tr class="border-bottom">
+                                            <td class="ps-4 py-3 text-uppercase">
+                                                <div class="d-flex flex-wrap align-items-center gap-2"><span
+                                                        class="text-dark">Siti Aminah bte Hassan</span><span
+                                                        class="badge rounded-pill fs-10 fw-semibold pmo-new-row-badge"
+                                                        id="eopMakeSalBadgeNew0" role="status">New</span></div>
+                                            </td>
+                                            <td class="py-3 text-secondary">800101-01-0001</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-SR</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-4 py-3 text-end fw-semibold text-dark">350.00</td>
+                                        </tr>
+                                        <tr class="border-bottom">
+                                            <td class="ps-4 py-3 text-uppercase">
+                                                <div class="d-flex flex-wrap align-items-center gap-2"><span
+                                                        class="text-dark">Lee Wei Chen</span><span
+                                                        class="badge rounded-pill fs-10 fw-semibold pmo-new-row-badge"
+                                                        id="eopMakeSalBadgeNew1" role="status">New</span></div>
+                                            </td>
+                                            <td class="py-3 text-secondary">800101-01-0002</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-EQF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-4 py-3 text-end fw-semibold text-dark">420.50</td>
+                                        </tr>
+                                        <tr class="border-bottom">
+                                            <td class="ps-4 py-3 text-uppercase">
+                                                <div class="d-flex flex-wrap align-items-center gap-2"><span
+                                                        class="text-dark">Nor Haliza bte Rahman</span><span
+                                                        class="badge rounded-pill fs-10 fw-semibold pmo-new-row-badge"
+                                                        id="eopMakeSalBadgeNew2" role="status">New</span></div>
+                                            </td>
+                                            <td class="py-3 text-secondary">800101-01-0004</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-SR</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-4 py-3 text-end fw-semibold text-dark">280.00</td>
+                                        </tr>
+                                        <tr class="border-bottom">
+                                            <td class="ps-4 py-3 text-uppercase">
+                                                <div class="d-flex flex-wrap align-items-center gap-2"><span
+                                                        class="text-dark">Wong Kah Lok</span><span
+                                                        class="badge rounded-pill fs-10 fw-semibold pmo-new-row-badge"
+                                                        id="eopMakeSalBadgeNew3" role="status">New</span></div>
+                                            </td>
+                                            <td class="py-3 text-secondary">800101-01-0005</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-EQF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-4 py-3 text-end fw-semibold text-dark">310.00</td>
+                                        </tr>
+                                        <tr class="border-bottom">
+                                            <td class="ps-4 py-3 text-uppercase">
+                                                <div class="d-flex flex-wrap align-items-center gap-2"><span
+                                                        class="text-dark">Sarah Tan Li Min</span></div>
+                                            </td>
+                                            <td class="py-3 text-secondary">800101-01-0006</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-SR</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-4 py-3 text-end fw-semibold text-dark">195.00</td>
+                                        </tr>
+                                        <tr class="border-bottom">
+                                            <td class="ps-4 py-3 text-uppercase">
+                                                <div class="d-flex flex-wrap align-items-center gap-2"><span
+                                                        class="text-dark">Muhamad Iqbal bin Zulkifli</span></div>
+                                            </td>
+                                            <td class="py-3 text-secondary">800101-01-0007</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-EQF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Salary Deduction (IND)</td>
+                                            <td class="pe-4 py-3 text-end fw-semibold text-dark">440.00</td>
+                                        </tr>
+                                    </tbody>
                                 </table>
                             </div>
                         </div>
-                        <div class="px-4 pb-4">
-                            <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
-                                <button type="button"
-                                    class="btn btn-danger rounded-pill fs-8 fw-semibold d-inline-flex align-items-center gap-2"
-                                    style="transition: all 0.3s ease;" id="eopMakeDownloadCsvSalary">
-                                    <i class="iconoir-download" aria-hidden="true"></i> Download CSV
-                                </button>
-                            </div>
-                            <!-- Workflow Steps -->
-                            <div class="border-top pt-4 d-flex flex-wrap gap-3 align-items-center">
-                                <span class="fw-semibold fs-9 text-muted me-1">Next steps:</span>
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0"
-                                        style="width:26px;height:26px;font-size:0.72rem;background-color:#0E0D3B;">1
-                                    </div>
-                                    <span class="fw-semibold" style="font-size:0.8rem;">Download CSV</span>
-                                </div>
-                                <i class="iconoir-arrow-right text-muted"></i>
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0"
-                                        style="width:26px;height:26px;font-size:0.72rem;background-color:#0E0D3B;">2
-                                    </div>
-                                    <span class="fw-semibold" style="font-size:0.8rem;">Update the Info</span>
-                                </div>
-                                <i class="iconoir-arrow-right text-muted"></i>
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0"
-                                        style="width:26px;height:26px;font-size:0.72rem;background-color:#d3112b;">3
-                                    </div>
-                                    <span style="font-size:0.8rem;">Go to <a href="upload.html"
-                                            class="fw-bold text-decoration-none" style="color:#d3112b;">Upload
-                                            Contribution</a> to submit</span>
-                                </div>
-                            </div>
-                        </div>
+
                     </div>
 
                     <!-- Employer Contribution -->
                     <div class="tab-pane fade" id="eopMakePanelEmployer" role="tabpanel"
                         aria-labelledby="eopMakeTabEmployer">
                         <div class="px-4 pt-4 pb-2">
-                            <p class="fs-8 text-muted mb-3" id="eopMakeEmployerSummary" role="status"></p>
+                            <p class="fs-8 text-muted mb-3" id="eopMakeEmployerSummary" role="status"><strong
+                                    class="text-dark">4</strong> employees · <span class="text-muted">Including 2
+                                    (New)</span></p>
                         </div>
                         <div class="border rounded-4 overflow-hidden mb-4">
                             <div class="table-responsive pmo-table-frame">
@@ -242,77 +294,113 @@
                                     <thead>
                                         <tr>
                                             <th class="ps-4 py-3 sortable-header text-start" data-column="name">Name <i
-                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none"
-                                                    style="vertical-align: middle;"></i></th>
+                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none pmo-vertical-align-middle"></i>
+                                            </th>
                                             <th class="py-3 sortable-header text-start" data-column="nric">NRIC No. <i
-                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none"
-                                                    style="vertical-align: middle;"></i></th>
+                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none pmo-vertical-align-middle"></i>
+                                            </th>
                                             <th class="py-3 sortable-header text-start" data-column="fund">Fund name <i
-                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none"
-                                                    style="vertical-align: middle;"></i></th>
+                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none pmo-vertical-align-middle"></i>
+                                            </th>
                                             <th class="py-3 text-start">Contribution type</th>
-                                            <th class="pe-4 py-3 sortable-header text-end pmo-col-shaded"
-                                                data-column="amount">Amount
-                                                (MYR) <i class="sort-icon iconoir-nav-arrow-up ms-1 d-none"
-                                                    style="vertical-align: middle;"></i></th>
+                                            <th class="pe-4 py-3 sortable-header text-end" data-column="amount">Amount
+                                                (MYR) <i
+                                                    class="sort-icon iconoir-nav-arrow-up ms-1 d-none pmo-vertical-align-middle"></i>
+                                            </th>
                                         </tr>
                                     </thead>
-                                    <tbody id="eopMakeEmployerTbody"></tbody>
+                                    <tbody id="eopMakeEmployerTbody">
+                                        <tr class="border-bottom">
+                                            <td class="text-uppercase ps-4 py-3">
+                                                <div class="d-flex flex-wrap align-items-center gap-2"><span
+                                                        class="text-dark">Ahmad Razak bin Osman</span><span
+                                                        class="badge rounded-pill fs-10 fw-semibold pmo-new-row-badge"
+                                                        id="eopMakeEmpBadgeNew0" role="status">New</span></div>
+                                            </td>
+                                            <td class="py-3 text-secondary">80010-10-10001</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-SR</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Revolving Vesting (VSC)</td>
+                                            <td class="pe-4 py-3 text-end fw-semibold text-dark">200.00</td>
+                                        </tr>
+                                        <tr class="border-bottom">
+                                            <td class="text-uppercase ps-4 py-3">
+                                                <div class="d-flex flex-wrap align-items-center gap-2"><span
+                                                        class="text-dark">Kumar A/L Rajendran</span><span
+                                                        class="badge rounded-pill fs-10 fw-semibold pmo-new-row-badge"
+                                                        id="eopMakeEmpBadgeNew1" role="status">New</span></div>
+                                            </td>
+                                            <td class="py-3 text-secondary">80010-10-10003</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-EQF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Immediate Vesting (EMP)</td>
+                                            <td class="pe-4 py-3 text-end fw-semibold text-dark">150.00</td>
+                                        </tr>
+                                        <tr class="border-bottom">
+                                            <td class="text-uppercase ps-4 py-3">
+                                                <div class="d-flex flex-wrap align-items-center gap-2"><span
+                                                        class="text-dark">Jessica Lim Pei Wen</span></div>
+                                            </td>
+                                            <td class="py-3 text-secondary">800101-01-0008</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-SR</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Immediate Vesting (EMP)</td>
+                                            <td class="pe-4 py-3 text-end fw-semibold text-dark">320.00</td>
+                                        </tr>
+                                        <tr class="border-bottom">
+                                            <td class="text-uppercase ps-4 py-3">
+                                                <div class="d-flex flex-wrap align-items-center gap-2"><span
+                                                        class="text-dark">Rajesh A/L Muthu</span></div>
+                                            </td>
+                                            <td class="py-3 text-secondary">800101-01-0009</td>
+                                            <td class="py-3"><span
+                                                    class="badge bg-light text-dark border px-2 py-1 fs-9 fw-bold">PRS-EQF</span>
+                                            </td>
+                                            <td class="py-3 text-secondary">Revolving Vesting (VSC)</td>
+                                            <td class="pe-4 py-3 text-end fw-semibold text-dark">275.50</td>
+                                        </tr>
+                                    </tbody>
                                 </table>
                             </div>
                         </div>
-                        <div class="px-4 pb-4">
-                            <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
-                                <button type="button" class="btn btn-danger rounded-pill fs-8 fw-semibold d-inline-flex align-items-center gap-2
-                                    style=" transition: all 0.3s ease;" id="eopMakeDownloadCsvEmployer">
-                                    <i class="iconoir-download" aria-hidden="true"></i> Download CSV
-                                </button>
-                            </div>
-                            <!-- Workflow Steps -->
-                            <div class="border-top pt-4 d-flex flex-wrap gap-3 align-items-center">
-                                <span class="fw-semibold fs-9 text-muted me-1">Next steps:</span>
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0"
-                                        style="width:26px;height:26px;font-size:0.72rem;background-color:#0E0D3B;">1
-                                    </div>
-                                    <span class="fw-semibold" style="font-size:0.8rem;">Download CSV</span>
-                                </div>
-                                <i class="iconoir-arrow-right text-muted"></i>
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0"
-                                        style="width:26px;height:26px;font-size:0.72rem;background-color:#0E0D3B;">2
-                                    </div>
-                                    <span class="fw-semibold" style="font-size:0.8rem;">Update the Info</span>
-                                </div>
-                                <i class="iconoir-arrow-right text-muted"></i>
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0"
-                                        style="width:26px;height:26px;font-size:0.72rem;background-color:#d3112b;">3
-                                    </div>
-                                    <span style="font-size:0.8rem;">Go to <a href="upload.html"
-                                            class="fw-bold text-decoration-none" style="color:#d3112b;">Upload
-                                            Contribution</a> to submit</span>
-                                </div>
-                            </div>
-                        </div>
+
                     </div>
+
+                </div>
+            </div>
+            <div class="col-12 pmo-action-region print-hidden">
+                <div class="pmo-action-bar">
+
+                    <button type="button" class="pmo-button pmo-button--primary" id="btnToStep2" onclick="goToStep2()">
+                        Download CSV <i class="iconoir-nav-arrow-right" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
         </div>
+
     </main>
 
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -326,7 +414,7 @@
             aria-labelledby="eopSidebarUserName">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -334,17 +422,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1 " id="eopSidebarUserName"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1  pmo-menu-heading-label" id="eopSidebarUserName">Ahmad
+                        Razak bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -457,8 +545,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -501,9 +589,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -570,8 +658,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -590,8 +678,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"

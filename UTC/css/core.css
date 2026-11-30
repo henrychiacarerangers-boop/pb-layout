@@ -1,0 +1,3372 @@
+/* Corporate PMO shared component contracts. */
+
+.pm-platform-marker {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: var(--space-1) 9px;
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 14%, transparent);
+    border-radius: var(--radius-pill);
+    color: var(--brand-navy);
+    background: var(--surface);
+    font-size: var(--type-xs);
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+/* Application shell and portal switcher */
+.pmo-developer-shell {
+    min-height: 100dvh;
+    color: var(--text-primary);
+    background: var(--surface-subtle);
+}
+
+.pmo-portal-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-pill);
+    background: var(--surface-subtle);
+}
+
+.pmo-portal-switcher__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    color: var(--text-muted);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--motion-fast), background-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.pmo-portal-switcher__link:hover {
+    color: var(--brand-navy);
+    background: var(--surface);
+}
+
+.pmo-portal-switcher__link[aria-current="page"] {
+    color: var(--surface);
+    background: var(--brand-navy);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Secondary navigation and view controls */
+.pmo-view-switcher,
+.pmo-scheme-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.pmo-scheme-tabs {
+    border-bottom: 1px solid var(--line-subtle);
+}
+
+.pmo-view-btn,
+.pmo-scheme-tab-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px var(--space-1) var(--space-2);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    background: transparent;
+    font: inherit;
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+    line-height: var(--line-height-meta);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.pmo-view-btn:hover,
+.pmo-scheme-tab-link:hover {
+    color: var(--brand-navy);
+}
+
+.pmo-view-btn.active,
+.pmo-view-btn[aria-selected="true"] {
+    color: var(--brand-navy);
+    border-bottom-color: var(--brand-navy);
+}
+
+.pmo-scheme-tab-link.active,
+.pmo-scheme-tab-link[aria-current="page"] {
+    color: var(--brand-navy);
+    border-bottom-color: var(--success);
+}
+
+/* Compact financial data helpers */
+.pmo-detail-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pmo-detail-list__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: 10px 0;
+    border-bottom: 1px dashed color-mix(in srgb, var(--brand-navy) 16%, transparent);
+    font-size: var(--type-caption);
+}
+
+.pmo-detail-list__row:last-child {
+    border-bottom: 0;
+}
+
+.pmo-detail-list__label {
+    color: var(--text-secondary);
+}
+
+.pmo-detail-list__value {
+    color: var(--text-primary);
+    font-weight: 750;
+    text-align: right;
+}
+
+.pmo-download-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 5px 9px;
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 16%, transparent);
+    border-radius: var(--radius-pill);
+    color: var(--brand-navy);
+    background: var(--surface);
+    font-size: var(--type-xs);
+    font-weight: 750;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.pmo-download-badge:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+}
+
+/* Workflow stepper */
+.pmo-wizard-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pmo-wizard-step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--type-caption);
+    font-weight: var(--weight-bold);
+}
+
+.pmo-wizard-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--line-subtle);
+    border-radius: var(--radius-circle);
+    color: var(--text-muted);
+    background: var(--surface-subtle);
+}
+
+.pmo-wizard-step.active {
+    color: var(--text-primary);
+}
+
+.pmo-wizard-step.active .pmo-wizard-circle {
+    border-color: var(--brand-primary);
+    color: var(--surface);
+    background: var(--brand-primary);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-primary) 24%, transparent);
+}
+
+.pmo-wizard-step.completed {
+    color: var(--success);
+}
+
+.pmo-wizard-step.completed .pmo-wizard-circle {
+    border-color: var(--success);
+    color: var(--surface);
+    background: var(--success);
+}
+
+.pmo-wizard-line {
+    flex: 0 1 64px;
+    height: 2px;
+    margin: 0 var(--space-3);
+    background: var(--line-subtle);
+}
+
+.pmo-wizard-line.active {
+    background: var(--success);
+}
+
+/* Empty states and support affordance */
+.pmo-empty-state {
+    display: grid;
+    min-height: 220px;
+    place-content: center;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.pmo-empty-state__icon {
+    color: var(--brand-navy);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.pmo-empty-state__title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--type-section);
+    font-weight: 750;
+}
+
+.pmo-empty-state__copy {
+    max-width: 34rem;
+    margin: 0;
+    font-size: var(--type-caption);
+}
+
+.pmo-support-widget {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 18%, transparent);
+    border-radius: var(--radius-pill);
+    color: var(--brand-navy);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    font-size: var(--type-caption);
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.pmo-support-widget:hover {
+    color: var(--surface);
+    background: var(--brand-navy);
+}
+
+/* Bootstrap overlay companions */
+.pmo-user-dropdown {
+    min-width: 220px;
+    padding: var(--space-2);
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 10%, transparent);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.pmo-user-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: var(--type-caption);
+    font-weight: var(--weight-semibold);
+}
+
+.pmo-user-dropdown .dropdown-item:hover {
+    color: var(--brand-navy);
+    background: var(--surface-subtle);
+}
+
+.pmo-offcanvas .offcanvas-header {
+    border-bottom: 1px solid var(--line-subtle);
+}
+
+.pmo-offcanvas .offcanvas-title {
+    color: var(--brand-navy);
+    font-size: var(--type-section);
+    font-weight: 750;
+}
+
+.pmo-offcanvas .nav-link {
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: var(--type-caption);
+    font-weight: 650;
+}
+
+.pmo-offcanvas .nav-link:hover,
+.pmo-offcanvas .nav-link.active {
+    color: var(--brand-primary);
+    background: var(--surface-subtle);
+}
+
+.pmo-modal .modal-content {
+    border: 0;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.pmo-modal .modal-header {
+    border-bottom-color: var(--line-subtle);
+}
+
+.pmo-modal .modal-title {
+    color: var(--brand-navy);
+    font-size: var(--type-section);
+    font-weight: 750;
+}
+
+.pmo-accordion .accordion-item {
+    overflow: hidden;
+    border-color: var(--line-subtle);
+}
+
+.pmo-accordion .accordion-button {
+    color: var(--brand-navy);
+    background: var(--surface);
+    font-size: var(--type-caption);
+    font-weight: 750;
+    box-shadow: none;
+}
+
+.pmo-accordion .accordion-button:not(.collapsed) {
+    color: var(--brand-navy);
+    background: var(--surface-subtle);
+}
+
+.pmo-accordion .accordion-button:focus {
+    border-color: var(--brand-primary);
+    box-shadow: var(--focus-ring);
+}
+
+/* Dashboard analytics and promotion patterns */
+.pmo-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.pmo-analytics-tile {
+    padding: var(--space-4);
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 8%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+}
+
+.pmo-analytics-tile__label {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--text-muted);
+    font-size: var(--type-xs);
+    font-weight: var(--weight-bold);
+}
+
+.pmo-analytics-tile__value {
+    color: var(--text-primary);
+    font-size: var(--type-title);
+    font-weight: 750;
+    line-height: var(--line-height-tight);
+}
+
+.pmo-analytics-tile__change {
+    display: inline-flex;
+    margin-top: var(--space-2);
+    color: var(--success);
+    font-size: var(--type-xs);
+    font-weight: 750;
+}
+
+.pmo-promo-rail__viewport {
+    overflow: hidden;
+}
+
+.pmo-promo-rail__track {
+    display: flex;
+    gap: var(--space-5);
+    transition: transform var(--motion-emphasis);
+}
+
+.pmo-promo-rail__item {
+    flex: 0 0 calc((100% - 48px) / 3);
+    min-width: 0;
+}
+
+.pmo-promo-card {
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 8%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.pmo-promo-card__image {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.pmo-promo-card__body {
+    padding: var(--space-4);
+}
+
+.pmo-promo-card__title {
+    margin: 0 0 6px;
+    color: var(--text-primary);
+    font-size: var(--type-caption);
+    font-weight: 750;
+    line-height: var(--line-height-caption);
+}
+
+.pmo-promo-card__copy {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--type-xs);
+    line-height: var(--line-height-body);
+}
+
+.pmo-promo-rail__dots {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.pmo-promo-rail__dot {
+    background: color-mix(in srgb, var(--text-secondary) 28%, transparent);
+    border: 0;
+    border-radius: var(--radius-pill);
+    height: 0.5rem;
+    padding: 0;
+    transition: background-color var(--motion-fast), transform var(--motion-fast);
+    width: 0.5rem;
+}
+
+.pmo-promo-rail__dot.active,
+.pmo-promo-rail__dot[aria-current="true"] {
+    background: var(--brand-primary);
+    transform: scale(1.15);
+}
+
+.pmo-promo-rail__dot:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+    box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 767px) {
+    .pmo-wizard-line {
+        flex-basis: 24px;
+        margin: 0 6px;
+    }
+
+    .pmo-wizard-step__label {
+        display: none;
+    }
+
+    .pmo-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pmo-promo-rail__item {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pmo-portal-switcher__link,
+    .pmo-view-btn,
+    .pmo-scheme-tab-link,
+    .pmo-promo-rail__track {
+        transition: none;
+    }
+}
+
+/*
+ * PMO Core
+ * Stable component contracts for PMO, PMO Corporate, UTC, and the Corporate
+ * Website. Shared foundation and typography tokens live in design-tokens.css.
+ */
+
+/* Alert / status component */
+.badge-alert {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    padding: 8px 14px;
+    font-size: var(--type-caption);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.badge-alert i {
+    font-size: 1.1em;
+}
+
+.badge-alert-solid-danger {
+    color: var(--surface);
+    background: var(--brand-primary);
+}
+
+.badge-alert-solid-success {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 16%, var(--surface));
+}
+
+.badge-alert-solid-warning {
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 24%, var(--surface));
+}
+
+.badge-alert-solid-secondary {
+    color: var(--text-primary);
+    background: var(--surface-subtle);
+}
+
+.badge-alert-solid-primary {
+    color: var(--brand-navy);
+    background: color-mix(in srgb, var(--accent-primary) 8%, var(--surface));
+}
+
+.badge-alert-outline-danger {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: var(--surface-subtle);
+}
+
+.badge-alert-outline-success {
+    color: var(--success);
+    border-color: var(--success);
+    background: var(--surface-subtle);
+}
+
+.badge-alert-outline-warning {
+    color: var(--warning);
+    border-color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 8%, var(--surface));
+}
+
+.badge-alert-outline-secondary {
+    color: var(--text-secondary);
+    border-color: var(--accent-primary);
+    background: var(--surface-subtle);
+}
+
+.badge-alert-outline-primary {
+    color: var(--brand-navy);
+    border-color: var(--brand-navy);
+    background: var(--surface-subtle);
+}
+
+/* Secondary view tabs */
+.view-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 8px 24px;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: var(--type-caption);
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.view-tab:hover,
+.view-tab:focus-visible,
+.view-tab.active,
+.view-tab[aria-current="page"],
+.view-tab[aria-selected="true"] {
+    color: var(--brand-primary);
+}
+
+.view-tab.active,
+.view-tab[aria-current="page"],
+.view-tab[aria-selected="true"] {
+    border-bottom-color: currentColor;
+}
+
+.view-tab[aria-disabled="true"],
+.view-tab:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* 1px #e5e7eb vertical separator between tabs */
+.view-tab+.view-tab::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(calc(-50% - 4px));
+    width: 1px;
+    height: 14px;
+    background-color: #e5e7eb;
+    pointer-events: none;
+}
+
+:is(.gap-3, [class*="gap-3"])>.view-tab+.view-tab::before {
+    left: -8px;
+}
+
+:is(.gap-4, [class*="gap-4"])>.view-tab+.view-tab::before {
+    left: -12px;
+}
+
+@media (max-width: 575.98px) {
+    .view-tab+.view-tab::before {
+        display: none;
+    }
+}
+
+/* Segmented gateway controls */
+.gateway-tabs {
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 8%, transparent);
+    border-radius: 12px;
+    background: var(--line-subtle);
+}
+
+.gateway-tab-btn {
+    flex: 1;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--interactive-hover);
+    background: transparent;
+    font: inherit;
+    font-size: var(--type-caption);
+    font-weight: 700;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: color var(--motion-fast), background-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.gateway-tab-btn:hover:not(.active):not(:disabled) {
+    color: var(--brand-primary);
+}
+
+.gateway-tab-btn.active,
+.gateway-tab-btn[aria-selected="true"] {
+    color: var(--brand-navy);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.gateway-tab-btn:disabled,
+.gateway-tab-btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Table contract marker. table-system.css remains the sole presentation layer. */
+.pmo-data-table {
+    --pmo-component: data-table;
+}
+
+.pmo-data-table tbody tr,
+.table tbody tr {
+    transition: background-color var(--motion-fast, 160ms) ease;
+}
+
+.pmo-data-table tbody tr:hover,
+.pmo-data-table tbody tr:hover> :is(td, th),
+.table-hover tbody tr:hover,
+.table-hover tbody tr:hover> :is(td, th) {
+    background-color: rgb(243, 247, 252) !important;
+}
+
+.pmo-data-table tbody tr:hover td.pmo-col-shaded {
+    background-color: #e8eef5 !important;
+}
+
+/* Important / Dark Row System (using --brand-navy design token) */
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]),
+.table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) {
+    background-color: var(--brand-navy, #1b2a4a) !important;
+    color: #ffffff !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"])> :is(td, th),
+.table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"])> :is(td, th) {
+    background-color: var(--brand-navy, #1b2a4a) !important;
+    color: #ffffff !important;
+    font-weight: var(--weight-semibold, 600) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) :is(span, strong, div, p, .pmo-fund-name),
+.table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) :is(span, strong, div, p) {
+    color: #ffffff !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) :is(.text-muted, .text-secondary, small, .pmo-meta-sub),
+.table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) :is(.text-muted, .text-secondary, small) {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) :is(a, .pmo-table-link, .pmo-fund-code),
+.table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) :is(a, .pmo-table-link) {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]):hover,
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]):hover> :is(td, th),
+.table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]):hover,
+.table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]):hover> :is(td, th) {
+    background-color: #24355a !important;
+    color: #ffffff !important;
+}
+
+/* Secondary Accent Dark Row (using --accent-primary token) */
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]),
+.table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]) {
+    background-color: var(--accent-primary, #3b5a7f) !important;
+    color: #ffffff !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"])> :is(td, th),
+.table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"])> :is(td, th) {
+    background-color: var(--accent-primary, #3b5a7f) !important;
+    color: #ffffff !important;
+    font-weight: var(--weight-semibold, 600) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]) :is(span, strong, div, p, .pmo-fund-name) {
+    color: #ffffff !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]) :is(.text-muted, .text-secondary, small, .pmo-meta-sub) {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]) :is(a, .pmo-table-link, .pmo-fund-code) {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]):hover,
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]):hover> :is(td, th),
+.table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]):hover,
+.table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]):hover> :is(td, th) {
+    background-color: #2f4866 !important;
+    color: #ffffff !important;
+}
+
+/* Compatibility aliases: do not introduce these in new markup. */
+.custom-table {
+    --pmo-component: data-table-legacy;
+}
+
+.mini-table {
+    --pmo-component: compact-table-legacy;
+}
+
+/*
+ * First-wave shared component contracts
+ *
+ * Use these .pmo-* classes in new or migrated PMO and PMO Corporate markup.
+ * Legacy Bootstrap combinations remain available only while their pages migrate.
+ */
+
+.pmo-app-shell {
+    min-height: 100dvh;
+    color: var(--text-primary);
+    background: var(--surface-subtle);
+}
+
+/* Corporate portal chrome: one shared landing treatment replaces the repeated
+ * page-level gradient declarations used by the portal workspaces. */
+body[data-pmo-shell="true"] .top-landing-wrapper {
+    background: radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--brand-primary) 45%, transparent) 0%, transparent 50%), radial-gradient(circle at 80% 70%, color-mix(in srgb, var(--brand-primary) 35%, transparent) 0%, transparent 65%), radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--brand-primary-hover) 80%, transparent) 0%, transparent 40%), linear-gradient(135deg, var(--brand-primary-hover) 0%, var(--brand-primary-hover) 35%, var(--brand-primary) 85%, var(--brand-primary) 100%);
+}
+
+.pmo-app-shell :focus-visible {
+    outline: 0;
+    box-shadow: var(--focus-ring);
+}
+
+/* Legacy portal bridge: data-pmo-shell is the temporary shell marker on pages
+ * awaiting semantic class migration. It keeps the same baseline and focus
+ * treatment without creating a second component implementation. */
+body[data-pmo-shell] {
+    min-height: 100dvh;
+    color: var(--text-primary);
+    background: var(--surface-subtle);
+}
+
+body[data-pmo-shell] :focus-visible {
+    outline: 0;
+    box-shadow: var(--focus-ring);
+}
+
+body[data-pmo-shell] .dashboard-header {
+    background: #ffffff !important;
+    color: var(--brand-navy, #1b2a4a) !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-navy) 10%, transparent) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    min-height: 64px !important;
+}
+
+@media (max-width: 991.98px) {
+
+    body[data-pmo-shell] .dashboard-header,
+    body[data-pmo-shell="true"] .dashboard-header,
+    .dashboard-header {
+        display: none !important;
+    }
+
+    body[data-pmo-shell="true"] .pmo-shell-dashboard-topnav,
+    body[data-pmo-shell="true"] .top-nav {
+        border-bottom: 1px solid color-mix(in srgb, var(--brand-navy) 10%, transparent);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        background: #ffffff !important;
+    }
+}
+
+body[data-pmo-shell] .dashboard-tabs {
+    display: flex !important;
+    gap: var(--space-4) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    overflow-x: auto !important;
+    scrollbar-width: thin;
+}
+
+body[data-pmo-shell] .dashboard-tabs .nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 64px !important;
+    padding: 20px 4px 16px !important;
+    border-bottom: 3.5px solid transparent !important;
+    color: var(--brand-navy, #1b2a4a) !important;
+    font-size: var(--type-body) !important;
+    font-weight: 600 !important;
+    line-height: var(--line-height-meta) !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: color var(--motion-fast), border-color var(--motion-fast) !important;
+}
+
+body[data-pmo-shell] .dashboard-tabs .nav-link:hover,
+body[data-pmo-shell] .dashboard-tabs .nav-link:focus-visible {
+    color: #ac1117 !important;
+    border-bottom-color: rgba(172, 17, 23, 0.25) !important;
+}
+
+body[data-pmo-shell] .dashboard-tabs .nav-link.active,
+body[data-pmo-shell] .dashboard-tabs .nav-link[aria-current="page"] {
+    border-bottom-color: var(--brand-primary, #d3112b) !important;
+    color: var(--brand-primary, #d3112b) !important;
+    font-weight: 700 !important;
+}
+
+body[data-pmo-shell] .card {
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 8%, transparent) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+body[data-pmo-shell] :is(.form-control, .form-select) {
+    min-height: 44px !important;
+    border-color: color-mix(in srgb, var(--brand-navy) 18%, transparent) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+}
+
+body[data-pmo-shell] :is(.form-control, .form-select):focus {
+    border-color: var(--brand-primary) !important;
+    box-shadow: var(--focus-ring) !important;
+}
+
+body[data-pmo-shell] .form-label,
+:is(.pmo-auth-shell, body[data-pm-platform]) .form-label {
+    color: var(--text-secondary) !important;
+    font-size: var(--type-caption) !important;
+    font-weight: 700 !important;
+    line-height: 1.4;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+}
+
+body[data-pmo-shell] .invalid-feedback {
+    color: var(--danger);
+    font-size: var(--type-xs);
+}
+
+body[data-pmo-shell] .btn:not(.btn-link):not(.btn-close) {
+    min-height: 40px !important;
+    border-radius: var(--radius-pill) !important;
+    font-size: var(--type-caption) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+}
+
+body[data-pmo-shell] :is(.btn-primary, .pmo-button--primary, .btn-danger, .pmo-button--danger, .btn-dark, .btn-log-in) {
+    color: #ffffff !important;
+    background-color: var(--brand-navy, #1b2a4a) !important;
+    border-color: var(--brand-navy, #1b2a4a) !important;
+    transition: all var(--duration-medium, 0.3s) ease !important;
+}
+
+body[data-pmo-shell] :is(.btn-primary, .pmo-button--primary, .btn-danger, .pmo-button--danger, .btn-dark, .btn-log-in):hover:not(:disabled) {
+    color: #ffffff !important;
+    background-color: var(--brand-primary, #d3112b) !important;
+    border-color: var(--brand-primary, #d3112b) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(211, 17, 43, 0.3) !important;
+}
+
+body[data-pmo-shell] :is(.btn-primary, .pmo-button--primary, .btn-danger, .pmo-button--danger, .btn-dark, .btn-log-in):focus {
+    color: #ffffff !important;
+    background-color: var(--brand-primary, #d3112b) !important;
+    border-color: var(--brand-primary, #d3112b) !important;
+    box-shadow: 0 0 0 3px rgba(211, 17, 43, 0.25) !important;
+}
+
+/* Alert & badge banner action buttons: remain Brand Red */
+body[data-pmo-shell] :is(.pmo-alert, .badge-alert, .alert) :is(.btn, .pmo-button, .btn-primary, .pmo-button--primary),
+body[data-pmo-shell] :is(.pmo-button--alert, .pmo-button--brand-red, .btn-brand-red, .pmo-alert__action) {
+    color: #ffffff !important;
+    background-color: var(--brand-primary, #d3112b) !important;
+    border-color: var(--brand-primary, #d3112b) !important;
+    transition: all var(--duration-medium, 0.3s) ease !important;
+}
+
+body[data-pmo-shell] :is(.pmo-alert, .badge-alert, .alert) :is(.btn, .pmo-button, .btn-primary, .pmo-button--primary):hover:not(:disabled),
+body[data-pmo-shell] :is(.pmo-button--alert, .pmo-button--brand-red, .btn-brand-red, .pmo-alert__action):hover:not(:disabled) {
+    color: #ffffff !important;
+    background-color: var(--brand-primary-hover, #ac1117) !important;
+    border-color: var(--brand-primary-hover, #ac1117) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(211, 17, 43, 0.35) !important;
+}
+
+body[data-pmo-shell] :is(.pmo-alert, .badge-alert, .alert) :is(.btn, .pmo-button, .btn-primary, .pmo-button--primary):focus,
+body[data-pmo-shell] :is(.pmo-button--alert, .pmo-button--brand-red, .btn-brand-red, .pmo-alert__action):focus {
+    color: #ffffff !important;
+    background-color: var(--brand-primary-hover, #ac1117) !important;
+    border-color: var(--brand-primary-hover, #ac1117) !important;
+    box-shadow: 0 0 0 3px rgba(211, 17, 43, 0.25) !important;
+}
+
+body[data-pmo-shell] :is(.btn-outline-primary) {
+    color: var(--brand-navy, #1b2a4a) !important;
+    background-color: transparent !important;
+    border-color: var(--brand-navy, #1b2a4a) !important;
+    transition: all var(--duration-medium, 0.3s) ease !important;
+}
+
+body[data-pmo-shell] :is(.btn-outline-primary):hover:not(:disabled) {
+    color: #ffffff !important;
+    background-color: var(--brand-primary, #d3112b) !important;
+    border-color: var(--brand-primary, #d3112b) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(211, 17, 43, 0.3) !important;
+}
+
+body[data-pmo-shell] :is(.btn-outline-dark, .btn-outline-secondary) {
+    color: var(--brand-navy) !important;
+    background: var(--surface) !important;
+    border-color: color-mix(in srgb, var(--brand-navy) 22%, transparent) !important;
+    transition: all var(--duration-medium, 0.3s) ease !important;
+}
+
+body[data-pmo-shell] :is(.btn-outline-dark, .btn-outline-secondary):hover:not(:disabled) {
+    color: var(--brand-primary, #d3112b) !important;
+    border-color: var(--brand-primary, #d3112b) !important;
+    transform: translateY(-1px);
+}
+
+.pmo-primary-nav {
+    display: flex;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.pmo-primary-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 64px;
+    padding: 20px 4px 16px;
+    border-bottom: 3.5px solid transparent;
+    color: var(--brand-navy, #1b2a4a);
+    font-size: var(--type-body);
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.pmo-primary-nav__link:hover,
+.pmo-primary-nav__link:focus-visible {
+    color: #ac1117;
+    border-bottom-color: rgba(172, 17, 23, 0.25);
+}
+
+.pmo-primary-nav__link[aria-current="page"],
+.pmo-primary-nav__link.active {
+    border-bottom-color: var(--brand-primary, #d3112b);
+    color: var(--brand-primary, #d3112b);
+    font-weight: 700;
+}
+
+.pmo-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: 9px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-size: var(--type-caption);
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.pmo-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.pmo-button:disabled,
+.pmo-button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.52;
+}
+
+.pmo-button--primary {
+    color: var(--surface);
+    background: var(--brand-navy);
+    border-color: var(--brand-navy);
+}
+
+.pmo-button--primary:hover:not(:disabled) {
+    color: var(--surface);
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+.pmo-button--secondary {
+    color: var(--brand-navy);
+    background: var(--surface);
+    border-color: color-mix(in srgb, var(--brand-navy) 22%, transparent);
+}
+
+.pmo-button--secondary:hover:not(:disabled) {
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+.pmo-button--quiet {
+    color: var(--text-muted);
+    background: transparent;
+    border-color: transparent;
+}
+
+.pmo-button--success {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 16%, var(--surface));
+    border-color: color-mix(in srgb, var(--success) 24%, var(--surface));
+}
+
+.pmo-button--success:hover:not(:disabled) {
+    color: var(--surface);
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.pmo-button--danger {
+    color: var(--surface);
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.pmo-button--danger:hover:not(:disabled) {
+    color: var(--surface);
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.pmo-button--danger-outline {
+    color: var(--brand-primary);
+    background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface));
+    border-color: color-mix(in srgb, var(--brand-primary) 24%, var(--surface));
+}
+
+.pmo-button--danger-outline:hover:not(:disabled) {
+    color: var(--surface);
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.pmo-button--compact {
+    min-height: 32px;
+    padding: 6px 12px;
+    font-size: var(--type-xs);
+}
+
+/* Footer-safe action pattern: keep task completion controls in normal document
+ * flow, after their content grid, with a clear boundary before the footer. */
+.pmo-action-region {
+    width: 100%;
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid color-mix(in srgb, var(--brand-navy) 10%, transparent);
+}
+
+.pmo-action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    margin-bottom: 0;
+}
+
+.pmo-action-region .pmo-action-bar {
+    margin-top: 0;
+}
+
+.pmo-action-bar--center {
+    justify-content: center;
+}
+
+.pmo-action-bar :is(.btn, .pmo-button) {
+    min-width: 140px;
+    min-height: 42px;
+    padding: 10px 24px;
+}
+
+.pmo-action-bar :is(.btn, .pmo-button) i {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+    .pmo-action-region {
+        margin-top: var(--space-4);
+        padding-top: var(--space-3);
+    }
+
+    .pmo-action-bar {
+        justify-content: stretch;
+    }
+
+    .pmo-action-bar :is(.btn, .pmo-button) {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
+
+.pmo-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--type-caption);
+    line-height: 1.45;
+}
+
+.pmo-alert__content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.pmo-alert__content--start {
+    align-items: flex-start;
+}
+
+.pmo-alert__title {
+    margin: 0 0 4px;
+    color: inherit;
+    font-size: var(--type-caption);
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+.pmo-alert__body {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.pmo-alert--attention {
+    color: rgb(141, 27, 39);
+    border-color: rgba(180, 35, 24, 0.22);
+    background: rgb(255, 245, 245);
+}
+
+.pmo-alert--info {
+    color: var(--brand-navy);
+    border-color: rgba(27, 42, 74, 0.16);
+    background: rgb(243, 247, 252);
+}
+
+.pmo-alert--success {
+    color: rgb(22, 101, 52);
+    border-color: rgba(22, 101, 52, 0.2);
+    background: rgb(240, 253, 244);
+}
+
+.pmo-card {
+    height: 100%;
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 8%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+}
+
+.pmo-card--summary {
+    height: auto;
+}
+
+.pmo-card__body {
+    padding: var(--space-5);
+}
+
+/* ==========================================================================
+   PMO Corporate Accordion System (Strict Style Guide Specification)
+   ========================================================================== */
+
+/* 1. Global Bootstrap Accordion Overrides & .pmo-accordion */
+body[data-pmo-shell] .accordion,
+.accordion.pmo-accordion,
+.pmo-accordion {
+    --bs-accordion-color: var(--text-primary);
+    --bs-accordion-bg: var(--surface, #ffffff);
+    --bs-accordion-border-color: color-mix(in srgb, var(--brand-navy) 14%, transparent);
+    --bs-accordion-border-width: 1px;
+    --bs-accordion-border-radius: var(--radius-md, 12px);
+    --bs-accordion-inner-border-radius: calc(var(--radius-md, 12px) - 1px);
+    --bs-accordion-btn-padding-x: 1.25rem;
+    --bs-accordion-btn-padding-y: 1rem;
+    --bs-accordion-btn-color: var(--brand-navy, #1b2a4a);
+    --bs-accordion-btn-bg: var(--surface, #ffffff);
+    --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%231b2a4a'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    --bs-accordion-btn-icon-width: 1.15rem;
+    --bs-accordion-btn-icon-transform: rotate(-180deg);
+    --bs-accordion-btn-icon-transition: transform 0.25s ease-in-out;
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23d3112b'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    --bs-accordion-btn-focus-border-color: var(--brand-primary, #d3112b);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 3px rgba(211, 17, 43, 0.2);
+    --bs-accordion-body-padding-x: 1.25rem;
+    --bs-accordion-body-padding-y: 1.25rem;
+    --bs-accordion-active-color: var(--brand-navy, #1b2a4a);
+    --bs-accordion-active-bg: rgb(243, 247, 252);
+}
+
+body[data-pmo-shell] .accordion-item,
+.pmo-accordion .accordion-item {
+    overflow: hidden;
+    background-color: var(--surface, #ffffff);
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 14%, transparent) !important;
+    border-radius: var(--radius-md, 12px) !important;
+    margin-bottom: var(--space-3, 12px);
+    transition: all var(--duration-medium, 0.3s) ease;
+}
+
+body[data-pmo-shell] .accordion-item:last-child,
+.pmo-accordion .accordion-item:last-child {
+    margin-bottom: 0;
+}
+
+body[data-pmo-shell] .accordion-button,
+.pmo-accordion .accordion-button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 1.25rem !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: var(--type-caption, 0.875rem) !important;
+    font-weight: 750 !important;
+    line-height: 1.35 !important;
+    color: var(--brand-navy, #1b2a4a) !important;
+    background-color: var(--surface, #ffffff) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transition: background-color var(--duration-medium, 0.25s) ease, color var(--duration-medium, 0.25s) ease !important;
+}
+
+body[data-pmo-shell] .accordion-button:hover,
+.pmo-accordion .accordion-button:hover {
+    background-color: color-mix(in srgb, var(--brand-navy) 4%, var(--surface, #ffffff)) !important;
+}
+
+body[data-pmo-shell] .accordion-button:not(.collapsed),
+.pmo-accordion .accordion-button:not(.collapsed) {
+    color: var(--brand-navy, #1b2a4a) !important;
+    background-color: rgb(243, 247, 252) !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-navy) 10%, transparent) !important;
+    box-shadow: none !important;
+}
+
+body[data-pmo-shell] .accordion-button:focus,
+.pmo-accordion .accordion-button:focus {
+    border-color: var(--brand-primary, #d3112b) !important;
+    box-shadow: 0 0 0 3px rgba(211, 17, 43, 0.2) !important;
+    outline: none !important;
+}
+
+body[data-pmo-shell] .accordion-body,
+.pmo-accordion .accordion-body {
+    padding: var(--space-4, 16px) var(--space-5, 20px) !important;
+    color: var(--text-primary, #404041) !important;
+    font-size: var(--type-caption, 0.875rem) !important;
+    line-height: var(--line-height-body, 1.5) !important;
+    background-color: var(--surface, #ffffff) !important;
+}
+
+/* 2. Custom Section Collapsible Patterns (.accordion-header-custom & .accordion-body-custom) */
+.accordion-header-custom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem !important;
+    background-color: var(--surface, #ffffff) !important;
+    color: var(--brand-navy, #1b2a4a) !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: var(--type-caption, 0.875rem) !important;
+    font-weight: 750 !important;
+    cursor: pointer;
+    border: none !important;
+    border-radius: var(--radius-md, 12px) var(--radius-md, 12px) 0 0;
+    transition: background-color var(--duration-medium, 0.25s) ease, color var(--duration-medium, 0.25s) ease;
+    user-select: none;
+}
+
+.accordion-header-custom:hover {
+    background-color: color-mix(in srgb, var(--brand-navy) 4%, var(--surface, #ffffff)) !important;
+}
+
+.accordion-header-custom:not(.collapsed),
+.accordion-header-custom[aria-expanded="true"] {
+    background-color: rgb(243, 247, 252) !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-navy) 10%, transparent) !important;
+}
+
+.accordion-header-custom:focus-visible {
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(211, 17, 43, 0.2) !important;
+}
+
+.accordion-header-custom .accordion-icon {
+    font-size: 1.25rem;
+    color: var(--brand-navy, #1b2a4a) !important;
+    transition: transform var(--duration-medium, 0.25s) ease-in-out, color var(--duration-medium, 0.25s) ease-in-out;
+}
+
+.accordion-header-custom:not(.collapsed) .accordion-icon,
+.accordion-header-custom[aria-expanded="true"] .accordion-icon {
+    color: var(--brand-primary, #d3112b) !important;
+}
+
+.accordion-body-custom {
+    padding: var(--space-4, 16px) var(--space-5, 20px) !important;
+    background-color: var(--surface, #ffffff) !important;
+}
+
+/* 3. Statement Section (.pmo-statement-section) */
+.pmo-statement-section {
+    margin: 0 0 var(--space-5, 24px) !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.pmo-statement-section:last-child {
+    margin-bottom: 0 !important;
+}
+
+.pmo-statement-section__header,
+.pmo-statement-section>.accordion-header-custom {
+    padding: 0 0 var(--space-3, 12px) !important;
+    margin: 0 0 var(--space-3, 12px) !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-navy) 10%, transparent) !important;
+}
+
+.pmo-statement-section>.accordion-header-custom:hover {
+    background: transparent !important;
+}
+
+.pmo-statement-section>.accordion-header-custom:not(.collapsed),
+.pmo-statement-section>.accordion-header-custom[aria-expanded="true"] {
+    background: transparent !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-navy) 10%, transparent) !important;
+}
+
+.pmo-statement-empty {
+    display: grid;
+    min-height: 220px;
+    place-content: center;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+/* Payment account confirmation: show the selected account clearly without
+ * turning routine bank guidance into a large warning treatment. */
+.pmo-payment-account {
+    padding: var(--space-4);
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 14%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+}
+
+.pmo-payment-account__header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+.pmo-payment-account__icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    color: var(--brand-navy);
+    background: var(--surface-subtle);
+}
+
+.pmo-payment-account__brand {
+    display: block;
+    width: 28px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.pmo-payment-account__label {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text-muted);
+    font-size: var(--type-xs);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.pmo-payment-account__value {
+    display: block;
+    color: var(--text-primary);
+    font-size: var(--type-caption);
+    font-weight: 750;
+    line-height: 1.45;
+}
+
+.pmo-payment-account__note {
+    margin: var(--space-3) 0 0 48px;
+    color: var(--text-secondary);
+    font-size: var(--type-xs);
+    line-height: 1.5;
+}
+
+@media (max-width: 575.98px) {
+    .pmo-payment-account {
+        padding: var(--space-3);
+    }
+
+    .pmo-payment-account__note {
+        margin-left: 0;
+    }
+}
+
+/* Transaction outcome: a compact receipt heading, not a celebratory hero. */
+.pmo-outcome-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-navy) 10%, transparent);
+}
+
+.pmo-outcome-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.pmo-outcome-icon--success {
+    background: var(--success);
+}
+
+.pmo-outcome-icon i {
+    font-size: 1.35rem;
+    line-height: 1;
+    stroke-width: 2.5;
+}
+
+.pmo-outcome-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--type-section);
+    font-weight: 750;
+    line-height: var(--line-height-tight);
+}
+
+.pmo-outcome-copy {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: var(--type-caption);
+    line-height: 1.45;
+}
+
+.pmo-metric {
+    height: 100%;
+    padding: var(--space-3);
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 6%, transparent);
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+}
+
+.pmo-metric__value {
+    color: var(--text-primary);
+    font-size: var(--type-section);
+    font-weight: 750;
+    line-height: var(--line-height-tight);
+}
+
+.pmo-metric__label {
+    margin-top: var(--space-1);
+    color: var(--text-muted);
+    font-size: var(--type-xs);
+    line-height: 1.4;
+}
+
+.pmo-field {
+    display: grid;
+    gap: 6px;
+}
+
+.pmo-field__label {
+    color: var(--text-secondary);
+    font-size: var(--type-caption);
+    font-weight: 700;
+}
+
+.pmo-field__control {
+    min-height: 44px;
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 18%, transparent);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.pmo-field__control:focus {
+    outline: 0;
+    border-color: var(--brand-primary);
+    box-shadow: var(--focus-ring);
+}
+
+.pmo-field--error .pmo-field__control {
+    border-color: var(--danger);
+}
+
+.pmo-field__feedback {
+    color: var(--danger);
+    font-size: var(--type-xs);
+    line-height: 1.4;
+}
+
+/* Transaction form pattern: compose existing fields without changing page logic. */
+.pmo-transaction-form {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.pmo-transaction-form .form-label {
+    color: var(--text-secondary);
+    font-size: var(--type-caption);
+    font-weight: 700;
+}
+
+.pmo-transaction-form .form-control,
+.pmo-transaction-form .form-select {
+    min-height: 44px;
+    border-color: color-mix(in srgb, var(--brand-navy) 18%, transparent);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+}
+
+.pmo-transaction-form .form-control:focus,
+.pmo-transaction-form .form-select:focus {
+    border-color: var(--brand-primary);
+    box-shadow: var(--focus-ring);
+}
+
+.pmo-transaction-form .form-control.is-invalid,
+.pmo-transaction-form .form-select.is-invalid {
+    border-color: var(--danger);
+}
+
+.pmo-transaction-form .invalid-feedback {
+    color: var(--danger);
+    font-size: var(--type-xs);
+}
+
+.pmo-transaction-form .form-check-input:focus {
+    box-shadow: var(--focus-ring);
+}
+
+/* --- Input Group Segment Integration ---
+ * Prevents global border-radius !important rules on .form-control and .btn
+ * from breaking attached segmented input groups across the portal.
+ */
+.input-group {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+}
+
+.input-group> :is(.form-control, .form-select, .input-group-text, .btn, .pmo-button) {
+    min-height: 44px !important;
+}
+
+/* Connecting inner corners MUST be flat */
+.input-group> :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.input-group> :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    margin-left: -1px !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+/* Leading and trailing outer corners respect field curvature */
+.input-group> :is(.form-control, .form-select, .input-group-text, .btn, .pmo-button):first-child {
+    border-top-left-radius: var(--radius-sm) !important;
+    border-bottom-left-radius: var(--radius-sm) !important;
+}
+
+.input-group> :is(.form-control, .form-select, .input-group-text, .btn, .pmo-button):last-child {
+    border-top-right-radius: var(--radius-sm) !important;
+    border-bottom-right-radius: var(--radius-sm) !important;
+}
+
+/* Middle items (e.g., input with both prefix and suffix) */
+.input-group> :not(:first-child):not(:last-child) {
+    border-radius: 0 !important;
+}
+
+/* Attached buttons inside input groups (e.g. Search button, Show/Hide password) */
+.input-group> :is(.btn, .pmo-button) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 20px !important;
+    font-size: var(--type-caption) !important;
+    white-space: nowrap !important;
+    z-index: 2;
+}
+
+.input-group> :is(.btn, .pmo-button):hover,
+.input-group> :is(.btn, .pmo-button):focus {
+    z-index: 3;
+}
+
+.input-group>.btn.btn-outline-secondary {
+    border-color: color-mix(in srgb, var(--brand-navy) 18%, transparent) !important;
+    color: var(--brand-navy) !important;
+    background-color: var(--surface) !important;
+}
+
+.input-group>.btn.btn-outline-secondary:hover {
+    color: var(--brand-primary) !important;
+    background-color: var(--surface-subtle) !important;
+    border-color: var(--brand-primary) !important;
+}
+
+.input-group>.btn.btn-primary,
+.input-group>.pmo-button--primary {
+    background-color: var(--brand-navy, #1b2a4a) !important;
+    border-color: var(--brand-navy, #1b2a4a) !important;
+    color: #ffffff !important;
+    transition: all 0.3s ease !important;
+}
+
+.input-group>.btn.btn-primary:hover,
+.input-group>.pmo-button--primary:hover {
+    background-color: var(--brand-primary, #d3112b) !important;
+    border-color: var(--brand-primary, #d3112b) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(211, 17, 43, 0.3) !important;
+}
+
+/* Standardized Search Box (Style Guide aligned) */
+.pmo-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.pmo-search-box .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8e9ab0;
+    pointer-events: none;
+    font-size: 16px;
+    z-index: 4;
+}
+
+.pmo-search-box input,
+.pmo-search-box .form-control {
+    padding-left: 42px !important;
+    padding-right: 36px !important;
+    min-height: 44px !important;
+    border-radius: var(--radius-sm, 8px) !important;
+    border: 1px solid rgba(27, 42, 74, 0.18) !important;
+    font-size: 0.875rem !important;
+    background-color: #ffffff !important;
+}
+
+.pmo-search-box input:focus,
+.pmo-search-box .form-control:focus {
+    border-color: #d3112b !important;
+    box-shadow: 0 0 8px rgba(237, 28, 36, 0.25) !important;
+    outline: none !important;
+}
+
+.pmo-search-box .btn-clear-search {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 4px;
+    color: #8e9ab0;
+    cursor: pointer;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+}
+
+.pmo-search-box .btn-clear-search:hover {
+    color: #d3112b;
+}
+
+/* Access-shell pattern: login, recovery, registration, and first-login security. */
+:is(.pmo-auth-shell, body[data-pm-platform]) :focus-visible {
+    outline: 0;
+    box-shadow: var(--focus-ring);
+}
+
+.pmo-auth-shell :is(.inline-login-card, .register-card, .legal-card, .pac-verification-card) {
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 8%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+}
+
+.pmo-auth-form {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.pmo-auth-form .form-label {
+    color: var(--text-secondary);
+    font-size: var(--type-caption);
+    font-weight: 700;
+}
+
+.pmo-auth-form :is(.form-control, .form-select) {
+    min-height: 44px;
+    border-color: color-mix(in srgb, var(--brand-navy) 18%, transparent);
+    border-radius: var(--radius-sm);
+}
+
+.pmo-auth-form :is(.form-control, .form-select):focus {
+    border-color: var(--brand-primary);
+    box-shadow: var(--focus-ring);
+}
+
+:is(.pmo-auth-shell, body[data-pm-platform]) :is(.form-control, .form-select) {
+    min-height: 44px !important;
+    border-color: color-mix(in srgb, var(--brand-navy) 18%, transparent) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+}
+
+:is(.pmo-auth-shell, body[data-pm-platform]) :is(.form-control, .form-select):focus {
+    border-color: var(--brand-primary) !important;
+    box-shadow: var(--focus-ring) !important;
+}
+
+:is(.pmo-auth-shell, body[data-pm-platform]) .form-control::placeholder,
+.pmo-auth-form .form-control::placeholder,
+.form-control::placeholder {
+    color: var(--text-placeholder, #a0aec0) !important;
+    opacity: 1 !important;
+}
+
+:is(.pmo-auth-shell, body[data-pm-platform]) .form-control::-webkit-input-placeholder,
+.pmo-auth-form .form-control::-webkit-input-placeholder,
+.form-control::-webkit-input-placeholder {
+    color: var(--text-placeholder, #a0aec0) !important;
+    opacity: 1 !important;
+}
+
+:is(.pmo-auth-shell, body[data-pm-platform]) .form-control::-moz-placeholder,
+.pmo-auth-form .form-control::-moz-placeholder,
+.form-control::-moz-placeholder {
+    color: var(--text-placeholder, #a0aec0) !important;
+    opacity: 1 !important;
+}
+
+:is(.pmo-auth-shell, body[data-pm-platform]) .btn:not(.btn-link):not(.btn-close) {
+    min-height: 40px !important;
+    border-radius: var(--radius-pill) !important;
+    font-size: var(--type-caption) !important;
+    font-weight: 700 !important;
+}
+
+:is(.pmo-auth-shell, body[data-pm-platform]) .btn-log-in {
+    color: var(--surface);
+    background: var(--brand-navy);
+    border-color: var(--brand-navy);
+}
+
+:is(.pmo-auth-shell, body[data-pm-platform]) .btn-log-in:hover {
+    color: var(--surface);
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+:is(.pmo-auth-shell, body[data-pm-platform]) .btn-clear {
+    color: var(--brand-navy);
+    background: var(--surface);
+    border-color: color-mix(in srgb, var(--brand-navy) 22%, transparent);
+}
+
+/* Security Alert Popover in Login/Auth: positioned safely to the left on desktop/tablet */
+@media (min-width: 768px) {
+    .pmo-auth-shell .security-popover-box {
+        right: calc(100% + 20px) !important;
+        left: auto !important;
+        top: -20px !important;
+    }
+
+    .pmo-auth-shell .security-popover-box::after {
+        top: 26px !important;
+        right: -8px !important;
+        left: auto !important;
+        border-top: 8px solid transparent !important;
+        border-bottom: 8px solid transparent !important;
+        border-left: 8px solid var(--surface) !important;
+        border-right: none !important;
+    }
+}
+
+/* Stepper high-contrast foundation */
+.pmo-auth-shell .stepper-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 480px;
+    margin-bottom: 40px;
+}
+
+.pmo-auth-shell .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #64748b;
+    width: 80px;
+}
+
+.pmo-auth-shell .step.active {
+    color: var(--brand-navy) !important;
+}
+
+.pmo-auth-shell .step-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-circle);
+    background-color: var(--surface-subtle, #f8fafc);
+    border: 2px solid #cbd5e1;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    transition: all var(--motion-standard);
+}
+
+.pmo-auth-shell .step-circle i {
+    color: inherit;
+}
+
+.pmo-auth-shell .step.active .step-circle {
+    background-color: var(--brand-navy) !important;
+    border-color: var(--brand-navy) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-navy) 25%, transparent);
+}
+
+.pmo-auth-shell .step.active .step-circle i {
+    color: #ffffff !important;
+}
+
+.pmo-auth-shell .step-text {
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: var(--line-height-tight);
+    color: #64748b;
+}
+
+.pmo-auth-shell .step.active .step-text {
+    color: var(--brand-navy) !important;
+}
+
+.pmo-auth-shell .step-line {
+    flex-grow: 1;
+    height: 2px;
+    background-color: #cbd5e1;
+    margin-top: 24px;
+    margin-bottom: 0;
+    margin-left: 10px;
+    margin-right: 10px;
+    transition: background-color var(--motion-standard);
+}
+
+.pmo-auth-shell .step-line.active {
+    background-color: var(--brand-navy) !important;
+}
+
+@media (max-width: 767.98px) {
+    .pmo-auth-shell .stepper-container {
+        max-width: 100% !important;
+        padding: 0 4px !important;
+        margin-bottom: 24px !important;
+    }
+
+    .pmo-auth-shell .step {
+        width: auto !important;
+        flex: 1 1 0 !important;
+        max-width: 86px !important;
+    }
+
+    .pmo-auth-shell .step-circle {
+        width: 38px !important;
+        height: 38px !important;
+        font-size: 1rem !important;
+        margin-bottom: 6px !important;
+    }
+
+    .pmo-auth-shell .step-line {
+        margin-top: 18px !important;
+        margin-left: 4px !important;
+        margin-right: 4px !important;
+    }
+
+    .pmo-auth-shell .step-text {
+        font-size: 0.74rem !important;
+    }
+
+    .pmo-auth-shell .step-text small {
+        font-size: 0.65rem !important;
+    }
+}
+
+
+.pmo-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+    font-size: var(--type-xs);
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.pmo-status--success {
+    color: rgb(22, 101, 52);
+    background: rgb(220, 252, 231);
+}
+
+.pmo-status--pending {
+    color: rgb(154, 52, 18);
+    background: rgb(255, 237, 213);
+}
+
+.pmo-status--danger {
+    color: rgb(153, 27, 27);
+    background: rgb(254, 226, 226);
+}
+
+.pmo-status--neutral {
+    color: rgb(71, 85, 105);
+    background: rgb(226, 232, 240);
+}
+
+.pmo-table-frame {
+    overflow-x: auto;
+    border: 1px solid color-mix(in srgb, var(--brand-navy) 8%, transparent);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+}
+
+.pmo-data-table {
+    width: 100%;
+}
+
+@media (max-width: 767px) {
+    .pmo-alert {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pmo-alert .pmo-button {
+        width: 100%;
+    }
+
+    .pmo-card__body {
+        padding: var(--space-4);
+    }
+
+    .pmo-outcome-header {
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .view-tab,
+    .gateway-tab-btn,
+    .pmo-primary-nav__link,
+    .pmo-button {
+        transition: none;
+    }
+}
+
+/* --- High Contrast & Readability Enforcements for Notes & Legal Terms --- */
+.completed-note-box {
+    border-color: color-mix(in srgb, var(--brand-navy) 12%, transparent) !important;
+}
+
+.completed-note-title {
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    color: var(--brand-navy, #000000) !important;
+}
+
+.completed-note-list {
+    font-size: 0.84rem !important;
+    line-height: var(--line-height-relaxed, 1.6) !important;
+    color: var(--text-secondary, #58595b) !important;
+}
+
+.completed-note-list li {
+    color: var(--text-secondary, #58595b) !important;
+    font-size: 0.84rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 6px !important;
+}
+
+.terms-box,
+.legal-scroll-view,
+#scroll-container-merged.legal-scroll-view {
+    color: var(--interactive-hover, #58595b) !important;
+}
+
+.terms-box p,
+.terms-box li,
+.legal-scroll-view p,
+.legal-scroll-view li,
+#scroll-container-merged.legal-scroll-view p,
+#scroll-container-merged.legal-scroll-view ul li {
+    color: var(--interactive-hover, #58595b) !important;
+}
+
+/* --- After-Login Shell Topbar Dimensions (min-height: 80px) --- */
+body[data-pmo-shell="true"] .top-nav,
+.pmo-shell-dashboard-topnav {
+    min-height: 80px !important;
+    display: flex;
+    align-items: center;
+}
+
+body[data-pmo-shell="true"] .top-nav>.container-fluid,
+.pmo-shell-dashboard-topnav>.container-fluid {
+    min-height: 80px !important;
+    display: flex;
+    align-items: center;
+}
+
+body[data-pmo-shell="true"] .top-nav nav,
+.pmo-shell-dashboard-topnav nav {
+    min-height: 80px !important;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+body[data-pmo-shell="true"] .top-nav nav>.d-flex.align-items-center.justify-content-between,
+.pmo-shell-dashboard-topnav nav>.d-flex.align-items-center.justify-content-between {
+    min-height: 80px !important;
+}
+
+/* --- Table Max-Height & Component Dimension Utilities --- */
+.pmo-max-height-295px {
+    max-height: 295px !important;
+    overflow-y: auto !important;
+}
+
+.pmo-max-height-380px {
+    max-height: 380px !important;
+    overflow-y: auto !important;
+}
+
+.pmo-size-48px-by-48px {
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+}
+
+.pmo-size-35px-by-35px {
+    width: 35px !important;
+    height: 35px !important;
+    min-width: 35px !important;
+    min-height: 35px !important;
+}
+
+.pmo-min-width-200px {
+    min-width: 200px !important;
+}
+
+.pmo-background-transparent {
+    background: transparent !important;
+}
+
+.pmo-cursor-pointer {
+    cursor: pointer !important;
+}
+
+.pmo-height-18px {
+    height: 18px !important;
+}
+
+.pmo-text-align-right {
+    text-align: right !important;
+}
+
+.pmo-max-width-450px {
+    max-width: 450px !important;
+}
+
+/* Shared, persistent account-safety notice with an accessible native disclosure. */
+.pmo-security-notice {
+    padding: 16px;
+    border: 1px solid var(--border-subtle, #dfe7ef);
+    border-radius: 12px;
+    background: #f4f7fa;
+    color: var(--brand-navy, #1b2d4d);
+}
+
+.pmo-security-notice-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.pmo-security-notice-heading svg {
+    flex-shrink: 0;
+}
+
+.pmo-auth-shell .pmo-security-notice-heading h4 {
+    margin: 0;
+    color: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.pmo-auth-shell .pmo-security-notice-summary,
+.pmo-auth-shell .pmo-security-tips-content {
+    margin: 0;
+    color: #495b70;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.pmo-security-tips-content a:focus-visible {
+    outline: 2px solid var(--brand-navy, #1b2d4d);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.pmo-security-tips-content {
+    padding-top: 12px;
+    border-top: 1px solid #dfe7ef;
+    overflow-wrap: anywhere;
+}
+
+.pmo-security-tips-content p {
+    margin: 0 0 12px;
+}
+
+.pmo-security-tips-content a {
+    color: var(--brand-navy, #1b2d4d);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+/* Keep supporting safety information below the account-help actions. */
+.pmo-auth-form .login-links-wrapper+.pmo-security-notice {
+    margin-top: 20px;
+    margin-bottom: 0 !important;
+}
+
+.pmo-security-tips-content .pmo-security-resource {
+    margin-bottom: 0;
+}
+
+.pmo-security-resource a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+}
+
+.pmo-security-tips-content a[href^="tel:"] {
+    white-space: nowrap;
+}
+
+/* Responsive security disclosure: anchored desktop popover and mobile modal. */
+.pmo-security-tips-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--brand-navy, #1b2d4d);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.pmo-security-tips-trigger:hover span {
+    text-decoration: underline;
+}
+
+.pmo-security-tips-trigger:focus-visible,
+.pmo-security-dialog-close:focus-visible {
+    outline: 2px solid var(--brand-navy, #1b2d4d);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.pmo-security-dialog {
+    position: fixed;
+    inset: auto;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: 0;
+    padding: 20px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #dfe7ef;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--brand-navy, #1b2d4d);
+    box-shadow: 0 16px 48px rgb(27 45 77 / 18%);
+    z-index: 1200;
+    font-family: inherit;
+}
+
+.pmo-security-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.pmo-security-dialog-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.pmo-security-dialog-close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: -10px -10px -10px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.pmo-security-dialog-close:hover {
+    background: #f4f7fa;
+}
+
+.pmo-auth-shell .pmo-security-dialog .pmo-security-tips-content {
+    padding-top: 16px;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.pmo-security-dialog::backdrop {
+    background: rgb(15 28 48 / 45%);
+}
+
+html.pmo-security-modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 767.98px) {
+    .pmo-security-dialog {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(400px, calc(100vw - 32px));
+        max-height: calc(100dvh - 48px);
+        padding: 24px;
+    }
+}
+
+/* Account-recovery choices are controls rather than promotional cards. */
+.pmo-auth-shell .option-select-card {
+    width: 100%;
+    color: var(--brand-navy);
+    font: inherit;
+    border: 2px solid #e2e8f0;
+    box-shadow: none;
+}
+
+.pmo-auth-shell .option-select-card.selected {
+    border-color: var(--brand-navy) !important;
+    background: #f4f7fa !important;
+    box-shadow: none !important;
+}
+
+.pmo-auth-shell .option-select-card:hover {
+    transform: none;
+}
+
+.pmo-auth-shell .option-select-card:focus-visible {
+    outline: 2px solid var(--brand-navy);
+    outline-offset: 3px;
+}
+
+/* Disabled agreement actions retain a readable label. */
+:is(.pmo-auth-shell, body[data-pm-platform]) .btn-legal-agree:disabled {
+    color: #526175 !important;
+    background: #e5eaf0 !important;
+    border-color: #e5eaf0 !important;
+}
+
+@media (max-width: 991.98px) {
+    .pmo-auth-shell.pmo-prelogin-page .pac-group .form-control {
+        padding-right: 14px !important;
+    }
+
+    .pmo-auth-shell.pmo-prelogin-page .pac-group .btn-request-pac {
+        position: static;
+        inset: auto;
+        transform: none;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 16px;
+        background: #f4f7fa;
+        font-size: 13px;
+    }
+}
+
+/*
+ * PMO data-table system
+ * The only production source of table presentation.  Keep page CSS free of
+ * table layout, typography, border, colour, width, and alignment overrides.
+ */
+.pmo-table-frame,
+.table-responsive:has(> .pmo-data-table) {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-primary) 3%, transparent);
+}
+
+.pmo-table-frame.table-responsive {
+    overflow-x: auto;
+}
+
+.pmo-max-height-295px {
+    max-height: 295px !important;
+    overflow-y: auto !important;
+}
+
+.pmo-max-height-380px {
+    max-height: 380px !important;
+    overflow-y: auto !important;
+}
+
+.pmo-data-table {
+    width: 100%;
+    min-width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background: var(--surface);
+    color: var(--brand-navy);
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.pmo-data-table :is(th) {
+    box-sizing: border-box;
+    text-align: right !important;
+    vertical-align: middle;
+    border: 0 !important;
+}
+
+.pmo-data-table :is(td) {
+    box-sizing: border-box;
+    text-align: right !important;
+    vertical-align: middle;
+    border: 0 !important;
+}
+
+.pmo-data-table :is(th, td):first-child {
+    text-align: left !important;
+}
+
+/* Status columns in regular data tables stay centered */
+.pmo-data-table:not(.pmo-data-table--details) :is(th, td).pmo-status-column,
+.pmo-data-table:not(.pmo-data-table--details) :is(td):has(> .pmo-status) {
+    text-align: center !important;
+}
+
+/* Universal Table Header Sorting */
+.pmo-data-table th.sortable-header {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color var(--duration-short) var(--ease-default), color var(--duration-short) var(--ease-default);
+    white-space: nowrap;
+}
+
+.pmo-data-table th.sortable-header:hover {
+    background-color: #24355a !important;
+    color: #ffffff !important;
+}
+
+.pmo-data-table th.sortable-header .sort-icon {
+    display: inline-flex;
+    align-items: center;
+    margin-left: var(--space-1);
+    font-size: 11px;
+    opacity: 0.35;
+    transition: opacity var(--duration-short) var(--ease-default), transform var(--duration-short) var(--ease-default), color var(--duration-short) var(--ease-default);
+    vertical-align: middle;
+}
+
+.pmo-data-table th.sortable-header:hover .sort-icon {
+    opacity: 0.75;
+}
+
+.pmo-data-table th.sortable-header.sorted-asc .sort-icon,
+.pmo-data-table th.sortable-header.sorted-desc .sort-icon {
+    opacity: 1;
+    color: var(--brand-primary) !important;
+}
+
+/* Empty table messages are centered as a single full-width state. */
+.pmo-data-table td.pmo-empty-state-cell,
+.pmo-data-table :is(th, td).pmo-empty-state-cell,
+.pmo-data-table tr:has(.pmo-empty-state-cell) :is(th, td),
+.pmo-data-table :is(th, td).text-center {
+    text-align: center !important;
+}
+
+.pmo-empty-state-cell i,
+.pmo-empty-state-cell .iconoir-page-search {
+    margin-inline: auto !important;
+    display: block !important;
+    text-align: center !important;
+}
+
+/* Explicit table utility classes override the numeric right-alignment default. */
+.pmo-data-table :is(th, td).text-start {
+    text-align: left !important;
+}
+
+.pmo-data-table :is(th, td).text-center {
+    text-align: center !important;
+}
+
+.pmo-data-table :is(th, td).text-end {
+    text-align: right !important;
+}
+
+/* Statements are document registers, not transaction ledgers. Keep descriptive
+ * fields together at the reading edge; reserve the far edge for downloads. */
+.pmo-data-table--documents {
+    table-layout: fixed;
+}
+
+.pmo-data-table--documents :is(th, td) {
+    text-align: left !important;
+    overflow-wrap: anywhere;
+}
+
+.pmo-data-table--documents :is(th, td):first-child {
+    width: 22%;
+}
+
+.pmo-data-table--documents :is(th, td):nth-child(2) {
+    width: 29%;
+}
+
+.pmo-data-table--document-download :is(th, td):first-child,
+.pmo-data-table--document-download :is(th, td):nth-child(2) {
+    width: 18%;
+}
+
+.pmo-data-table--document-download :is(th, td):last-child {
+    width: 14%;
+    text-align: center !important;
+    white-space: nowrap;
+}
+
+.pmo-data-table--document-downloads-3 :is(th, td):nth-child(n + 3) {
+    text-align: center !important;
+    white-space: nowrap;
+}
+
+/* Tax vouchers retain numeric alignment, while their document metadata reads
+ * left to right. */
+.pmo-data-table--statement-financial :is(th, td) {
+    text-align: left !important;
+}
+
+.pmo-data-table--statement-financial :is(th, td):nth-child(n + 7) {
+    text-align: right !important;
+}
+
+/* Avoid nested double borders when wrapped in container cards */
+.border.rounded-4>.pmo-table-frame,
+.border.rounded-4>.table-responsive:has(> .pmo-data-table),
+.border>.pmo-table-frame {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.pmo-data-table thead,
+.pmo-data-table thead tr {
+    background-color: var(--brand-navy) !important;
+    height: 52px !important;
+}
+
+.pmo-data-table thead th {
+    height: 52px !important;
+    padding: 8px var(--space-4) !important;
+    background-color: var(--brand-navy) !important;
+    border-bottom: 1px solid var(--line-subtle) !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: var(--weight-semibold) !important;
+    line-height: 18px !important;
+    white-space: nowrap !important;
+    vertical-align: middle !important;
+}
+
+.pmo-data-table thead.sticky-top,
+.pmo-data-table thead.sticky-top th,
+.pmo-data-table thead th.sticky-top {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5 !important;
+    background-color: var(--brand-navy) !important;
+}
+
+.pmo-data-table thead th span {
+    font-weight: var(--weight-medium) !important;
+    font-size: 11px !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    display: block;
+    line-height: 14px;
+}
+
+.pmo-data-table tbody tr {
+    height: 52px !important;
+}
+
+.pmo-data-table tbody :is(td, th) {
+    height: 52px !important;
+    padding: 8px var(--space-4) !important;
+    border-bottom: 1px solid var(--line-subtle) !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    background: transparent;
+    color: var(--brand-navy) !important;
+    font-size: 13px !important;
+    font-weight: var(--weight-medium) !important;
+    line-height: 18px !important;
+    vertical-align: middle !important;
+}
+
+.pmo-data-table tbody tr:last-child> :is(td, th) {
+    border-bottom: none !important;
+}
+
+/* Edge column padding standardization across all tables */
+.pmo-data-table thead th:first-child,
+.pmo-data-table tbody :is(td, th):first-child {
+    padding-left: 20px !important;
+}
+
+.pmo-data-table thead th:last-child,
+.pmo-data-table tbody :is(td, th):last-child {
+    padding-right: 20px !important;
+}
+
+.pmo-data-table tbody tr {
+    transition: background-color var(--motion-fast, 160ms) ease;
+}
+
+.pmo-data-table tbody tr:hover,
+.pmo-data-table tbody tr:hover> :is(td, th) {
+    background-color: rgb(243, 247, 252) !important;
+}
+
+.pmo-data-table tbody tr:hover td.pmo-col-shaded {
+    background-color: #e8eef5 !important;
+}
+
+.pmo-data-table tbody tr:focus-visible> :is(td, th) {
+    background: color-mix(in srgb, var(--accent-primary) 8%, var(--surface)) !important;
+    box-shadow: inset 3px 0 0 var(--accent-primary);
+}
+
+/* Important / Dark Row System (using --brand-navy design token) */
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) {
+    background-color: var(--brand-navy, #1b2a4a) !important;
+    color: #ffffff !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"])> :is(td, th) {
+    background-color: var(--brand-navy, #1b2a4a) !important;
+    color: #ffffff !important;
+    font-weight: var(--weight-semibold, 600) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) :is(span, strong, div, p, .pmo-fund-name) {
+    color: #ffffff !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) :is(.text-muted, .text-secondary, small, .pmo-meta-sub) {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]) :is(a, .pmo-table-link, .pmo-fund-code) {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]):hover,
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--dark, .pmo-row--important, .pmo-row--navy, .table-dark, .pmo-row--total, [data-pmo-row="dark"]):hover> :is(td, th) {
+    background-color: #24355a !important;
+    color: #ffffff !important;
+}
+
+/* Secondary Accent Dark Row (using --accent-primary token) */
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]) {
+    background-color: var(--accent-primary, #3b5a7f) !important;
+    color: #ffffff !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"])> :is(td, th) {
+    background-color: var(--accent-primary, #3b5a7f) !important;
+    color: #ffffff !important;
+    font-weight: var(--weight-semibold, 600) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]) :is(span, strong, div, p, .pmo-fund-name) {
+    color: #ffffff !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]) :is(.text-muted, .text-secondary, small, .pmo-meta-sub) {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]) :is(a, .pmo-table-link, .pmo-fund-code) {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+}
+
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]):hover,
+.pmo-data-table :is(tbody, tfoot) tr:is(.pmo-row--accent, [data-pmo-row="accent"]):hover> :is(td, th) {
+    background-color: #2f4866 !important;
+    color: #ffffff !important;
+}
+
+.pmo-data-table tbody tr[role="link"] {
+    cursor: pointer;
+}
+
+.pmo-data-table tbody tr[role="link"]:hover .pmo-table-link {
+    color: var(--brand-primary, #d3112b) !important;
+}
+
+/* Analytical Column Shading (Strictly brand navy in header to avoid contrast issues) */
+.pmo-data-table thead th.pmo-col-shaded {
+    background-color: var(--brand-navy) !important;
+    color: #ffffff !important;
+    white-space: nowrap !important;
+}
+
+.pmo-data-table td.pmo-col-shaded {
+    white-space: nowrap;
+}
+
+/* Standardized horizontal divider rules ("table hr") */
+.pmo-table-frame hr,
+.pmo-data-table hr,
+hr.table-hr,
+.card hr {
+    border: 0 !important;
+    border-top: 1px solid var(--line-subtle) !important;
+    opacity: 1 !important;
+    margin: var(--space-3) 0 !important;
+}
+
+/* Dedicated Column Styling */
+.pmo-data-table .pmo-fund-cell {
+    text-align: left !important;
+}
+
+.pmo-data-table .pmo-fund-code {
+    font-weight: var(--weight-bold);
+    color: var(--accent-primary) !important;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color var(--duration-short) var(--ease-default);
+}
+
+.pmo-data-table .pmo-fund-code:hover {
+    color: var(--brand-primary) !important;
+    text-decoration: underline !important;
+}
+
+.pmo-data-table .pmo-fund-name {
+    font-weight: var(--weight-bold);
+    color: var(--accent-primary) !important;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+    margin-top: 3px;
+    line-height: 1.3;
+}
+
+.pmo-data-table .pmo-category-badge,
+.pmo-category-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: var(--weight-bold);
+    color: var(--accent-primary);
+    background-color: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+    padding: 3px var(--space-2);
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+/* Category Badge Colors */
+.pmo-category-badge--mm,
+.pmo-category-badge[title*="Money Market"],
+.pmo-category-badge[data-bs-title*="Money Market"],
+.pmo-category-badge[data-bs-original-title*="Money Market"],
+.pmo-badge-mm {
+    color: var(--success) !important;
+    background-color: color-mix(in srgb, var(--success) 16%, var(--surface)) !important;
+    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent) !important;
+}
+
+.pmo-category-badge--bo,
+.pmo-category-badge[title*="Bond"],
+.pmo-category-badge[title*="Fixed Income"],
+.pmo-category-badge[data-bs-title*="Bond"],
+.pmo-category-badge[data-bs-title*="Fixed Income"],
+.pmo-category-badge[data-bs-original-title*="Bond"],
+.pmo-badge-bo,
+.pmo-badge-fi {
+    color: var(--warning) !important;
+    background-color: var(--bg-container) !important;
+    border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent) !important;
+}
+
+.pmo-category-badge--eq,
+.pmo-category-badge[title*="Equity"],
+.pmo-category-badge[data-bs-title*="Equity"],
+.pmo-category-badge[data-bs-original-title*="Equity"],
+.pmo-badge-eq {
+    color: var(--accent-primary) !important;
+    background-color: var(--surface-subtle) !important;
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent) !important;
+}
+
+.pmo-category-badge--ma,
+.pmo-category-badge[title*="Mixed"],
+.pmo-category-badge[title*="Multi"],
+.pmo-category-badge[title*="Balanced"],
+.pmo-category-badge[data-bs-title*="Mixed"],
+.pmo-category-badge[data-bs-original-title*="Mixed"],
+.pmo-badge-ma {
+    color: var(--accent-primary) !important;
+    background-color: var(--surface-subtle) !important;
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent) !important;
+}
+
+.pmo-data-table .pmo-risk-meter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.pmo-data-table .pmo-risk-meter img {
+    height: 18px;
+    width: auto;
+    vertical-align: middle;
+}
+
+/* Standardized Table Status Badges */
+.pmo-status,
+.badge.bg-success.bg-opacity-10,
+.badge.bg-danger.bg-opacity-10,
+.badge.bg-warning.bg-opacity-10 {
+    min-height: 26px !important;
+    padding: var(--space-1) 9px !important;
+    font-size: var(--type-xs) !important;
+    font-weight: 750 !important;
+    border-radius: var(--radius-pill) !important;
+    letter-spacing: normal !important;
+    line-height: 1.3 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    text-transform: none !important;
+}
+
+.pmo-status--paid,
+.pmo-status--approved,
+.pmo-status--success,
+.badge.bg-success.bg-opacity-10,
+.badge.status-success,
+.badge.bg-success-subtle {
+    background-color: rgb(220, 252, 231) !important;
+    color: rgb(22, 101, 52) !important;
+}
+
+.pmo-status--pending,
+.pmo-status--warning,
+.badge.bg-warning.bg-opacity-10,
+.badge.status-warning,
+.badge.status-pending,
+.badge.bg-warning-subtle {
+    background-color: rgb(255, 237, 213) !important;
+    color: rgb(154, 52, 18) !important;
+}
+
+.pmo-status--danger,
+.pmo-status--rejected,
+.pmo-status--failed,
+.badge.bg-danger.bg-opacity-10,
+.badge.status-danger,
+.badge.status-failed,
+.badge.status-rejected,
+.badge.bg-danger-subtle {
+    background-color: rgb(254, 226, 226) !important;
+    color: rgb(153, 27, 27) !important;
+}
+
+.pmo-status--neutral,
+.pmo-status--muted {
+    background-color: rgb(226, 232, 240) !important;
+    color: rgb(71, 85, 105) !important;
+}
+
+.pmo-data-table--details tbody>tr> :first-child {
+    width: 38%;
+    color: var(--ui-support) !important;
+    font-size: 12px !important;
+    font-weight: var(--weight-bold) !important;
+    text-align: left !important;
+}
+
+.pmo-data-table--details tbody>tr> :not(:first-child) {
+    color: var(--brand-navy) !important;
+    font-size: 14px !important;
+    font-weight: var(--weight-semibold) !important;
+    text-align: right !important;
+}
+
+.pmo-data-table--details td:has(> .pmo-status),
+.pmo-data-table--details td:has(> .badge),
+.pmo-data-table--details td:has(> span) {
+    text-align: right !important;
+}
+
+/* Shared dashboard analytics grid: responsive proportions without fixed pixels. */
+.pmo-data-table--fund-analytics {
+    table-layout: fixed;
+}
+
+.pmo-data-table--fund-analytics :is(th, td):nth-child(1) {
+    width: 40%;
+}
+
+.pmo-data-table--fund-analytics :is(th, td):nth-child(2),
+.pmo-data-table--fund-analytics :is(th, td):nth-child(3),
+.pmo-data-table--fund-analytics :is(th, td):nth-child(4) {
+    width: 20%;
+}
+
+.pmo-data-table--fund-analytics tbody td {
+    vertical-align: middle;
+}
+
+.pmo-data-table--fund-analytics tbody td:nth-child(n + 2) {
+    white-space: nowrap;
+}
+
+.pmo-data-table .pmo-table-primary {
+    color: var(--accent-primary) !important;
+    font-size: 14px !important;
+    font-weight: var(--weight-semibold) !important;
+    letter-spacing: -0.005em;
+}
+
+.pmo-data-table .pmo-table-meta {
+    color: var(--brand-navy) !important;
+    font-size: 12px !important;
+    font-weight: var(--weight-semibold) !important;
+    line-height: 18px;
+}
+
+/* Dates are operational data, not secondary decoration. */
+.pmo-data-table .pmo-table-date {
+    color: var(--brand-navy) !important;
+    font-size: 14px !important;
+    font-weight: var(--weight-medium) !important;
+    line-height: 20px;
+}
+
+.pmo-data-table :is(.pmo-table-link, .pmo-table-action),
+.pmo-data-table a[href]:not(.pmo-table-action-button):not(.pmo-table-dropdown-action):not(.pmo-button) {
+    color: var(--accent-primary) !important;
+    font-size: 14px !important;
+    font-weight: var(--weight-semibold) !important;
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.pmo-data-table :is(.pmo-table-link, .pmo-table-action):hover,
+.pmo-data-table a[href]:not(.pmo-table-action-button):not(.pmo-table-dropdown-action):not(.pmo-button):hover {
+    color: var(--brand-primary) !important;
+}
+
+.pmo-data-table .pmo-table-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--ui-support);
+    font-size: 11px;
+    font-weight: var(--weight-bold);
+    line-height: 16px;
+}
+
+.pmo-data-table .pmo-table-status--success {
+    color: var(--success);
+}
+
+.pmo-data-table .pmo-table-status--warning {
+    color: var(--warning);
+}
+
+.pmo-data-table .pmo-table-status--danger {
+    color: var(--danger);
+}
+
+@media (max-width: 767.98px) {
+
+    .pmo-data-table thead th,
+    .pmo-data-table tbody td {
+        padding: 10px var(--space-2) !important;
+        font-size: 11px !important;
+    }
+}
+
+/* View Switcher Tabs (Returns View vs Info View) */
+.pmo-view-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.pmo-view-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 6px var(--space-1) var(--space-2) var(--space-1);
+    font-size: 14px;
+    font-weight: var(--weight-semibold);
+    color: var(--interactive-hover);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all var(--duration-short) var(--ease-default);
+    text-decoration: none;
+}
+
+.pmo-view-btn:hover {
+    color: var(--accent-primary);
+}
+
+.pmo-view-btn.active {
+    color: var(--accent-primary) !important;
+    border-bottom: 2px solid var(--accent-primary) !important;
+    font-weight: var(--weight-bold) !important;
+}
+
+/* Scheme Top Navigation */
+.pmo-scheme-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    border-bottom: 1px solid var(--line-subtle);
+}
+
+.pmo-scheme-tab-link {
+    font-size: 14px;
+    font-weight: var(--weight-semibold);
+    color: var(--accent-primary);
+    padding: 10px var(--space-1);
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: all var(--duration-short) var(--ease-default);
+}
+
+.pmo-scheme-tab-link:hover {
+    color: var(--accent-primary);
+}
+
+.pmo-scheme-tab-link.active {
+    color: var(--accent-primary) !important;
+    border-bottom: 2px solid var(--success) !important;
+    font-weight: var(--weight-bold) !important;
+}
+
+.pmo-action-btn-group {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: var(--space-2) !important;
+    flex-wrap: nowrap !important;
+}
+
+/* Average Cost Speech Bubble Badge */
+.pmo-avg-cost-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    background-color: var(--success);
+    color: var(--surface);
+    font-size: 10px;
+    font-weight: var(--weight-bold);
+    border-radius: 50% 50% 0 50%;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-left: var(--space-1);
+    line-height: 1;
+    transition: transform var(--duration-short) var(--ease-default), box-shadow var(--duration-short) var(--ease-default);
+}
+
+.pmo-avg-cost-badge:hover {
+    transform: scale(1.15);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--success) 35%, transparent);
+}
+
+/* ==========================================================================
+   PMO Multi-Step Wizard Stepper (Pro Max)
+   ========================================================================== */
+.pmo-wizard-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.pmo-wizard-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    cursor: default;
+}
+
+.pmo-wizard-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-circle);
+    background-color: var(--line-subtle);
+    color: var(--interactive-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--weight-bold);
+    font-size: 0.9rem;
+    border: 2px solid var(--line-subtle);
+    transition: all var(--duration-medium) var(--ease-default);
+}
+
+.pmo-wizard-step.active .pmo-wizard-circle {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--surface);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-primary) 35%, transparent);
+}
+
+.pmo-wizard-step.completed .pmo-wizard-circle {
+    background-color: var(--success) !important;
+    border-color: var(--success) !important;
+    color: var(--surface) !important;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--success) 28%, transparent) !important;
+}
+
+.pmo-wizard-label {
+    font-size: 0.85rem;
+    font-weight: var(--weight-semibold);
+    color: var(--interactive-hover);
+    transition: color var(--duration-medium) var(--ease-default);
+}
+
+.pmo-wizard-step.active .pmo-wizard-label {
+    color: var(--brand-navy);
+    font-weight: var(--weight-bold);
+}
+
+.pmo-wizard-step.completed .pmo-wizard-label {
+    color: var(--success);
+}
+
+.pmo-wizard-line {
+    height: 2px;
+    width: 60px;
+    background-color: var(--line-subtle);
+    margin: 0 var(--space-3);
+    transition: background-color var(--duration-medium) var(--ease-default);
+}
+
+.pmo-wizard-line.active {
+    background-color: var(--success);
+}
+
+@media (max-width: 576px) {
+    .pmo-wizard-line {
+        width: 25px;
+        margin: 0 6px;
+    }
+
+    .pmo-wizard-label {
+        display: none;
+    }
+}
+
+/* Shared What's New & Insights Heading Typography */
+.whats-new-heading h2,
+.whats-new-heading h3 {
+    margin: 0 0 10px !important;
+    color: var(--brand-navy) !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    letter-spacing: -.035em !important;
+}
+
+.whats-new-heading p {
+    margin: 0 !important;
+    color: var(--ui-support) !important;
+    font-size: 1.05rem !important;
+    font-weight: 500 !important;
+}
+
+/* Footer typography belongs to the local component layer on every page. */
+.bottom-footer {
+    background-color: var(--accent-primary);
+}
+
+:is(.bottom-footer, .corp-site-footer) p,
+:is(.bottom-footer, .corp-site-footer) li {
+    font-size: inherit;
+    padding: 0;
+}
+
+:is(.bottom-footer, .corp-site-footer) .copyright-text,
+.corp-site-footer .footer-copyright-statement {
+    font-size: 13px !important;
+}
+
+.corp-site-footer {
+    font-size: var(--font-size-meta);
+    line-height: var(--line-height-body);
+}
+
+.corp-site-footer,
+.corp-site-footer p,
+.corp-site-footer li,
+.corp-site-footer span {
+    color: color-mix(in srgb, var(--surface) 80%, transparent) !important;
+}
+
+.corp-site-footer .footer-section-title {
+    color: var(--surface);
+    font-size: 0.82rem;
+    font-weight: var(--weight-bold);
+    line-height: var(--line-height-tight);
+}
+
+.corp-site-footer a {
+    color: color-mix(in srgb, var(--surface) 85%, transparent) !important;
+}
+
+.corp-site-footer a:hover {
+    color: var(--surface) !important;
+    text-decoration: underline !important;
+}
+
+.corp-site-footer .footer-nav-links a,
+.corp-site-footer .footer-legal-links-list,
+.corp-site-footer .footer-legal-links-list a {
+    font-size: var(--font-size-meta);
+}
+
+:is(.bottom-footer, .corp-site-footer) .footer-social-label {
+    font-size: 13px !important;
+    font-weight: var(--weight-medium);
+}
+
+
+/* Inline login controls use the same local component contract as Corporate. */
+.btn-log-in-inline {
+    background-color: var(--brand-navy) !important;
+    color: var(--surface) !important;
+    font-weight: var(--weight-bold) !important;
+    border-radius: 30px !important;
+    padding: var(--space-3) var(--space-5) !important;
+    transition: all var(--duration-medium) var(--ease-default) !important;
+    border: none !important;
+    flex: 1;
+}
+
+.btn-clear-inline {
+    background-color: var(--surface-subtle) !important;
+    color: var(--accent-primary) !important;
+    font-weight: var(--weight-semibold) !important;
+    border-radius: 30px !important;
+    padding: var(--space-3) var(--space-5) !important;
+    border: 1px solid var(--line-subtle) !important;
+    transition: all var(--duration-medium) var(--ease-default) !important;
+    flex: 1;
+}

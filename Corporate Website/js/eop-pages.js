@@ -329,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const map = headerMap(h);
             if (map.name === undefined || map.nric === undefined || map.fund === undefined || map.amount === undefined) {
                 return {
-                    error: 'Need columns: Name, NRIC, FundName, Amount, and ContributionType (Salary Deduction IND). Optional: schemeType (Salary Deduction).',
+                    error: 'Need columns: Name, NRIC, FundName, Amount, and ContributionType (Salary Deduction (IND)). Optional: schemeType (Salary Deduction).',
                 };
             }
             const next = [];
@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!VALID_FUNDS.has(fund)) return { error: `Row ${li + 1}: Fund must be PRS-SR or PRS-EQF.` };
                 if (!validSalaryType(typeCell)) {
                     return {
-                        error: `Row ${li + 1}: Contribution type must be Salary Deduction IND (Salary Deduction).`,
+                        error: `Row ${li + 1}: Contribution type must be Salary Deduction (IND) (Salary Deduction).`,
                     };
                 }
                 if (map.scheme !== undefined) {
@@ -822,32 +822,32 @@ document.addEventListener('DOMContentLoaded', () => {
         // Sample Employee Lists for each reference batch
         const EMPLOYEE_DATA = {
             'RC00000000000124': [
-                { name: 'Ahmad bin Ridzuan', nric: '860512-14-5531', fund: 'PRS-SR', type: 'Salary Deduction IND', amount: '2,500.00' },
-                { name: 'Tan Kah Sheng', nric: '891104-08-6623', fund: 'PRS-EQF', type: 'Salary Deduction IND', amount: '3,000.00' },
-                { name: 'Priyah a/p Ganesan', nric: '920215-10-5884', fund: 'PRS-GRF', type: 'Salary Deduction IND', amount: '1,800.00' },
-                { name: 'Mohd Fadzil bin Razali', nric: '880820-09-5117', fund: 'PRS-IMDF', type: 'Salary Deduction IND', amount: '4,000.00' },
-                { name: 'Chew Mei Ling', nric: '910403-14-5332', fund: 'PRS-MDF', type: 'Salary Deduction IND', amount: '2,200.00' },
-                { name: 'Nurul Farhana binti Ismail', nric: '940608-03-5126', fund: 'PRS-CVF', type: 'Salary Deduction IND', amount: '3,500.00' },
-                { name: 'Syahrul bin Hassan', nric: '870125-08-5441', fund: 'PRS-SR', type: 'Salary Deduction IND', amount: '2,000.00' },
-                { name: 'Lim Wei Kiat', nric: '900518-10-5229', fund: 'PRS-EQF', type: 'Salary Deduction IND', amount: '2,800.00' },
-                { name: 'Saraswathy a/p Raman', nric: '851022-14-5996', fund: 'PRS-GRF', type: 'Salary Deduction IND', amount: '1,500.00' },
-                { name: 'Muhammad Zaim bin Yusof', nric: '931214-03-5221', fund: 'PRS-IMDF', type: 'Salary Deduction IND', amount: '3,200.00' },
-                { name: 'Wong Siew Lan', nric: '890730-14-5662', fund: 'PRS-MDF', type: 'Salary Deduction IND', amount: '2,400.00' },
-                { name: 'Amira binti Mansor', nric: '950311-09-5228', fund: 'PRS-CVF', type: 'Salary Deduction IND', amount: '1,900.00' },
-                { name: 'Khairul Anuar bin Zulkifli', nric: '860904-10-5663', fund: 'PRS-SR', type: 'Salary Deduction IND', amount: '2,100.00' },
-                { name: 'Ng Kok Leong', nric: '921105-08-5775', fund: 'PRS-EQF', type: 'Salary Deduction IND', amount: '3,100.00' },
-                { name: 'Divya a/p Murugan', nric: '940218-14-5882', fund: 'PRS-GRF', type: 'Salary Deduction IND', amount: '1,700.00' },
-                { name: 'Zulhelmi bin Osman', nric: '881229-03-5339', fund: 'PRS-IMDF', type: 'Salary Deduction IND', amount: '1,600.00' },
-                { name: 'Chan Yoke Wah', nric: '901002-14-5110', fund: 'PRS-MDF', type: 'Salary Deduction IND', amount: '2,300.00' },
-                { name: 'Hanim binti Mohd Nor', nric: '920807-09-5334', fund: 'PRS-CVF', type: 'Salary Deduction IND', amount: '900.00' }
+                { name: 'Ahmad bin Ridzuan', nric: '860512-14-5531', fund: 'PRS-SR', type: 'Salary Deduction (IND)', amount: '2,500.00' },
+                { name: 'Tan Kah Sheng', nric: '891104-08-6623', fund: 'PRS-EQF', type: 'Salary Deduction (IND)', amount: '3,000.00' },
+                { name: 'Priyah a/p Ganesan', nric: '920215-10-5884', fund: 'PRS-GRF', type: 'Salary Deduction (IND)', amount: '1,800.00' },
+                { name: 'Mohd Fadzil bin Razali', nric: '880820-09-5117', fund: 'PRS-IMDF', type: 'Salary Deduction (IND)', amount: '4,000.00' },
+                { name: 'Chew Mei Ling', nric: '910403-14-5332', fund: 'PRS-MDF', type: 'Salary Deduction (IND)', amount: '2,200.00' },
+                { name: 'Nurul Farhana binti Ismail', nric: '940608-03-5126', fund: 'PRS-CVF', type: 'Salary Deduction (IND)', amount: '3,500.00' },
+                { name: 'Syahrul bin Hassan', nric: '870125-08-5441', fund: 'PRS-SR', type: 'Salary Deduction (IND)', amount: '2,000.00' },
+                { name: 'Lim Wei Kiat', nric: '900518-10-5229', fund: 'PRS-EQF', type: 'Salary Deduction (IND)', amount: '2,800.00' },
+                { name: 'Saraswathy a/p Raman', nric: '851022-14-5996', fund: 'PRS-GRF', type: 'Salary Deduction (IND)', amount: '1,500.00' },
+                { name: 'Muhammad Zaim bin Yusof', nric: '931214-03-5221', fund: 'PRS-IMDF', type: 'Salary Deduction (IND)', amount: '3,200.00' },
+                { name: 'Wong Siew Lan', nric: '890730-14-5662', fund: 'PRS-MDF', type: 'Salary Deduction (IND)', amount: '2,400.00' },
+                { name: 'Amira binti Mansor', nric: '950311-09-5228', fund: 'PRS-CVF', type: 'Salary Deduction (IND)', amount: '1,900.00' },
+                { name: 'Khairul Anuar bin Zulkifli', nric: '860904-10-5663', fund: 'PRS-SR', type: 'Salary Deduction (IND)', amount: '2,100.00' },
+                { name: 'Ng Kok Leong', nric: '921105-08-5775', fund: 'PRS-EQF', type: 'Salary Deduction (IND)', amount: '3,100.00' },
+                { name: 'Divya a/p Murugan', nric: '940218-14-5882', fund: 'PRS-GRF', type: 'Salary Deduction (IND)', amount: '1,700.00' },
+                { name: 'Zulhelmi bin Osman', nric: '881229-03-5339', fund: 'PRS-IMDF', type: 'Salary Deduction (IND)', amount: '1,600.00' },
+                { name: 'Chan Yoke Wah', nric: '901002-14-5110', fund: 'PRS-MDF', type: 'Salary Deduction (IND)', amount: '2,300.00' },
+                { name: 'Hanim binti Mohd Nor', nric: '920807-09-5334', fund: 'PRS-CVF', type: 'Salary Deduction (IND)', amount: '900.00' }
             ],
             'RC00000000000320': [
-                { name: 'Syahrul bin Hassan', nric: '870125-08-5441', fund: 'PRS-SR', type: 'Salary Deduction IND', amount: '3,000.00' },
-                { name: 'Lim Wei Kiat', nric: '900518-10-5229', fund: 'PRS-EQF', type: 'Salary Deduction IND', amount: '4,500.00' },
-                { name: 'Saraswathy a/p Raman', nric: '851022-14-5996', fund: 'PRS-GRF', type: 'Salary Deduction IND', amount: '2,200.00' },
-                { name: 'Muhammad Zaim bin Yusof', nric: '931214-03-5221', fund: 'PRS-IMDF', type: 'Salary Deduction IND', amount: '5,000.00' },
-                { name: 'Wong Siew Lan', nric: '890730-14-5662', fund: 'PRS-MDF', type: 'Salary Deduction IND', amount: '1,500.00' },
-                { name: 'Amira binti Mansor', nric: '950311-09-5228', fund: 'PRS-CVF', type: 'Salary Deduction IND', amount: '2,000.00' }
+                { name: 'Syahrul bin Hassan', nric: '870125-08-5441', fund: 'PRS-SR', type: 'Salary Deduction (IND)', amount: '3,000.00' },
+                { name: 'Lim Wei Kiat', nric: '900518-10-5229', fund: 'PRS-EQF', type: 'Salary Deduction (IND)', amount: '4,500.00' },
+                { name: 'Saraswathy a/p Raman', nric: '851022-14-5996', fund: 'PRS-GRF', type: 'Salary Deduction (IND)', amount: '2,200.00' },
+                { name: 'Muhammad Zaim bin Yusof', nric: '931214-03-5221', fund: 'PRS-IMDF', type: 'Salary Deduction (IND)', amount: '5,000.00' },
+                { name: 'Wong Siew Lan', nric: '890730-14-5662', fund: 'PRS-MDF', type: 'Salary Deduction (IND)', amount: '1,500.00' },
+                { name: 'Amira binti Mansor', nric: '950311-09-5228', fund: 'PRS-CVF', type: 'Salary Deduction (IND)', amount: '2,000.00' }
             ],
             'RC00000000000502': [
                 { name: 'Ahmad bin Ridzuan', nric: '860512-14-5531', fund: 'PRS-SR', type: 'Revolving Vesting (VSR)', amount: '4,500.00' },
@@ -1008,7 +1008,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('eopPayOkBatches').textContent = ref;
                 document.getElementById('eopPayOkEmpCount').textContent = String(employees);
                 document.getElementById('eopPayOkAmount').textContent = fmtRmSen(amt);
-                document.getElementById('eopPayOkCompany').textContent = 'Ativa Studio Solution Sdn Bhd';
+                document.getElementById('eopPayOkCompany').textContent = 'Ativa Studio Solution SDN. BHD. (200901006231)';
                 document.getElementById('eopPayOkBank').textContent = bankSelect?.value || '—';
                 document.getElementById('eopPayOkTxn').textContent = txn;
                 document.getElementById('eopPayOkDt').textContent = dt;

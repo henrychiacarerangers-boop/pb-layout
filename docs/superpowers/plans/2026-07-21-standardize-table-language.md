@@ -11,8 +11,8 @@
 ## Global Constraints
 
 - Header: 12px / 700 / `#64748b` / `#f8fafc`.
-- Body: 13px / 500 / `#1f2937`; key values use 600 only.
-- Detail labels: 12px / 600 / `#64748b`; detail values: 13px / 600 / `#1f2937`.
+- Body: 13px / 500 / `#1b2a4a`; key values use 600 only.
+- Detail labels: 12px / 600 / `#64748b`; detail values: 13px / 600 / `#1b2a4a`.
 - Preserve all existing table data, controls, and responsive wrappers.
 
 ---

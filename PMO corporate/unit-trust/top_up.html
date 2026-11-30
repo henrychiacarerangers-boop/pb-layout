@@ -12,64 +12,20 @@
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="../css/iconoir.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
-    <style>
-        .brand-text-red {
-            color: var(--brand-red, #dc3545) !important;
-        }
 
-        .cursor-pointer {
-            cursor: pointer;
-        }
-
-        /* Print styles for summary printing */
-        @media print {
-            body {
-                background: white !important;
-                color: black !important;
-            }
-
-            .top-landing-wrapper,
-            .custom-sidebar,
-            .offcanvas,
-            .bottom-footer,
-            #btn-action-row,
-            .navbar,
-            .dashboard-header,
-            #pac-verification-card,
-            .print-hidden {
-                display: none !important;
-            }
-
-            main {
-                padding-top: 0 !important;
-                margin-top: 0 !important;
-            }
-
-            .card {
-                border: 1px solid #dee2e6 !important;
-                box-shadow: none !important;
-                margin-bottom: 20px !important;
-            }
-
-            .print-header {
-                display: flex !important;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="../css/table-system.css">
-    <link rel="stylesheet" href="../css/design-tokens.css">
-    <link rel="stylesheet" href="../css/pmo-core.css">
 </head>
 
-<body class="pmo-app-shell bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="ut"
-    data-pmo-base=".." data-pmo-footer-print="1">
+<body data-pmo-style="ut-transaction" class="pmo-app-shell bg-light d-flex flex-column min-vh-100" data-pmo-shell="true"
+    data-pmo-portal="ut" data-pmo-base=".." data-pmo-footer-print="1">
 
     <!-- Top Landing Section -->
     <div class="top-landing-wrapper position-relative">
@@ -91,7 +47,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0" href="dashboard.html"
                                         id="pmoShellBrandUt">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -119,18 +75,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -165,7 +121,7 @@
         </div>
 
         <!-- Header Section -->
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
                 <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto">
@@ -198,15 +154,14 @@
             <div class="print-header d-none align-items-center justify-content-between mb-4 pb-3 border-bottom">
                 <div class="d-flex align-items-center">
                     <img src="../images/logo.png" alt="Public Mutual" height="35">
-                    <div class="ms-3 ps-3 border-start border-2 h-100 d-flex align-items-center"
-                        style="border-color: #dee2e6 !important; height: 30px !important;">
+                    <div class="ms-3 ps-3 border-start border-2 h-100 d-flex align-items-center pmo-border-dee2e6">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO Logo" height="25">
                     </div>
                 </div>
                 <div class="text-end">
-                    <div class="fw-bold fs-7 text-dark">Top-Up Investment Advice</div>
+                    <div class="fw-bold fs-7 text-dark">Top-Up Investment</div>
                     <div class="text-muted fs-9">Corporate Public Mutual Online</div>
-                    <div class="text-muted fs-9" id="printDateTime"></div>
+                    <div class="text-muted fs-9" id="printDateTime">08 May 2026, 09:15:00</div>
                 </div>
             </div>
 
@@ -214,7 +169,7 @@
                 id="topUpHeaderBar">
                 <div class="d-flex align-items-center gap-3">
                     <a href="view_account.html" class="btn-back-circle" data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="Back to Account List">
+                        aria-label="Back to Account List" data-bs-original-title="Back to Account List">
                         <i class="iconoir-nav-arrow-left fs-5 text-dark"></i>
                     </a>
                     <div>
@@ -258,6 +213,20 @@
                         <div class="pmo-card__body">
                             <h5 class="fw-bold text-dark mb-4 pb-2 border-bottom">Top-Up Investment Details</h5>
                             <form id="topUpFormStep1" class="pmo-transaction-form">
+                                <div class="mb-4">
+                                    <label class="form-label fs-8 text-muted mb-2">Company Info</label>
+                                    <div class="input-group">
+
+
+                                        <input type="text"
+                                            class="form-control border-secondary rounded-2 px-3 py-2 fs-7 pmo-max-width-240px"
+                                            id="CompanyName" placeholder="Company info"
+                                            value="Ativa Studio Solution SDN. BHD. (200901006231" disabled>
+                                        <div class="invalid-feedback" id="units-error"> Ativa Studio Solution SDN. BHD.
+                                            (200901006231)</div>
+                                    </div>
+                                </div>
+
                                 <!-- 1. Select Account -->
                                 <div class="mb-4">
                                     <label class="form-label fs-8 text-muted mb-2">Select Account to Top-Up</label>
@@ -266,11 +235,6 @@
                                                 class="iconoir-user"></i></span>
                                         <select class="form-select form-select-lg fs-7" id="selectAccount">
                                             <option value="094766567" selected>094766567 PB FIXED INCOME FUND</option>
-                                            <option value="094766508">094766508 PUBLIC e-CASH DEPOSIT FUND - CLASS B
-                                            </option>
-                                            <option value="136252514">136252514 PB CASH PLUS FUND</option>
-                                            <option value="148822319">148822319 PB CASH MANAGEMENT FUND - CLASS B
-                                            </option>
                                         </select>
                                     </div>
                                 </div>
@@ -282,7 +246,8 @@
                                         <span
                                             class="input-group-text bg-light border-end-0 text-dark fw-bold">MYR</span>
                                         <input type="text" class="form-control form-control-lg fs-7"
-                                            id="investmentAmount" value="10,000.00" placeholder="e.g. 10,000.00">
+                                            id="investmentAmount" readonly value="10,000.00"
+                                            placeholder="e.g. 10,000.00">
                                         <div class="invalid-feedback" id="amount-error">Please enter a valid investment
                                             amount.</div>
                                     </div>
@@ -290,15 +255,13 @@
 
                                 <!-- 3. Select Bank Account for Payment -->
                                 <div class="mb-4">
-                                    <label class="form-label fs-8 text-muted mb-2">Select Bank Account for
-                                        Payment</label>
+                                    <label class="form-label fs-8 text-muted mb-2">
+                                        Account Type</label>
                                     <div class="input-group mb-2">
                                         <span class="input-group-text bg-light border-end-0 text-muted"><i
                                                 class="iconoir-building"></i></span>
                                         <select class="form-select form-select-lg fs-7" id="selectBank">
-                                            <option value="PUBLIC BANK BERHAD 891823092391" selected>PUBLIC BANK BERHAD
-                                                891823092391</option>
-                                            <option value="MAYBANK 112233445566">MAYBANK 112233445566</option>
+                                            <option value="Corporate Banking" selected>Corporate Banking</option>
                                         </select>
                                     </div>
                                     <div class="pmo-alert pmo-alert--info">
@@ -314,9 +277,8 @@
                                 <!-- 4. Execution-Only Checkbox (One button checkbox) -->
                                 <div class="mb-4 pt-3 border-top">
                                     <div class="d-flex align-items-start gap-3">
-                                        <input class="form-check-input m-0 flex-shrink-0" type="checkbox"
-                                            id="checkExecutionOnly" checked
-                                            style="width: 18px; height: 18px; min-width: 18px; margin: 0 !important; cursor: pointer;">
+                                        <input class="form-check-input m-0 flex-shrink-0 pmo-width-18px" type="checkbox"
+                                            id="checkExecutionOnly" checked>
                                         <label class="form-check-label fs-8 text-dark cursor-pointer m-0 ps-1"
                                             for="checkExecutionOnly">
                                             I agree and confirm that this investment is made based on
@@ -324,8 +286,8 @@
                                             made by Public Mutual Berhad.
                                         </label>
                                     </div>
-                                    <div class="invalid-feedback d-none mt-1" id="executionOnlyError"
-                                        style="color: var(--brand-red, #d3112b); font-size: 0.75rem;">
+                                    <div class="invalid-feedback d-none mt-1 pmo-color-brand-red-d3112b"
+                                        id="executionOnlyError">
                                         Please agree and confirm the Execution-Only Transaction declaration to proceed.
                                     </div>
                                 </div>
@@ -360,9 +322,10 @@
                                 <div class="col-6">
                                     <div class="text-muted fw-normal fs-9 mb-1">Unit Trust Consultant</div>
                                     <div class="fw-bold text-success fs-7 d-flex align-items-center gap-1">90000026
-                                        <div class="bg-success bg-opacity-25 rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width:16px;height:16px;"><i
-                                                class="iconoir-user fs-10 text-success"></i></div>
+                                        <div
+                                            class="bg-success bg-opacity-25 rounded-circle d-flex align-items-center justify-content-center pmo-size-16px-by-16px">
+                                            <i class="iconoir-user fs-10 text-success"></i>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -403,7 +366,7 @@
 
             <!-- STEP 2: Confirmation & Declarations Section -->
             <div id="topUpStep2" class="row g-4 justify-content-center d-none">
-                <div class="col-lg-9">
+                <div class="col-lg-12">
                     <section class="pmo-card mb-4">
                         <div class="pmo-card__body">
                             <div class="mb-4 pb-2 border-bottom">
@@ -417,7 +380,7 @@
                                 <table class="pmo-data-table pmo-data-table--details mb-0">
                                     <tbody>
                                         <tr>
-                                            <td style="width: 35%;">Fund Top-Up</td>
+                                            <td class="pmo-width-35pct">Fund Top-Up</td>
                                             <td class="fw-bold text-dark fs-7" id="step2FundName">PB FIXED INCOME FUND
                                             </td>
                                         </tr>
@@ -427,13 +390,13 @@
                                         </tr>
                                         <tr>
                                             <td>Investment Amount</td>
-                                            <td class="fw-bold text-success fs-5" id="step2InvestAmount">
-                                                MYR 10,000.00</td>
+                                            <td class="fw-bold text-success fs-5" id="step2InvestAmount">MYR 10,000.00
+                                            </td>
                                         </tr>
                                         <tr>
-                                            <td>Selected Bank for Payment</td>
-                                            <td class="fw-semibold text-dark" id="step2PaymentBank">PUBLIC BANK BERHAD
-                                                891823092391</td>
+                                            <td>Account Type</td>
+                                            <td class="fw-semibold text-dark" id="step2PaymentBank">Corporate Banking
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -441,207 +404,193 @@
 
                             <!-- Payment account guidance -->
                             <div class="pmo-payment-account mt-3 mb-4" role="note">
-                                <div class="pmo-payment-account__header">
-                                    <span class="pmo-payment-account__icon" aria-hidden="true">
-                                        <img class="pmo-payment-account__brand" id="topUpPaymentBankBrand"
-                                            src="../images/icon/pbe.png" alt="">
-                                        <i class="iconoir-building fs-5 d-none" id="topUpPaymentBankFallback"></i>
-                                    </span>
-                                    <div>
-                                        <span class="pmo-payment-account__label">Selected bank for payment</span>
-                                        <strong class="pmo-payment-account__value" id="step2AlertBank">PUBLIC BANK
-                                            BERHAD 891823092391</strong>
+
+                                <div class="pmo-payment-account mt-3" id="eopPayVisualBankCard">
+                                    <div class="pmo-payment-account__header">
+
+                                        <img class="pmo-payment-account__brand" id="eopPayVisualBankBrand"
+                                            src="../images/fpx-logo.jpg" alt="">
+                                        <div class="select-bank">
+                                            <label class="form-label fs-8 text-muted mb-2"
+                                                for="eopPayMethodSelect">Select Bank</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light border-end-0 text-muted"><i
+                                                        class="iconoir-credit-card"></i></span>
+                                                <select class="form-select form-select-lg fs-7" id="eopPayMethodSelect">
+                                                    <option value="fpx" selected>Agro Bank</option>
+                                                    <option value="fpx" selected>Alliance Bank(Business)</option>
+                                                    <option value="fpx" selected>Ambank</option>
+                                                    <option value="fpx" selected>Bank Islam</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="pmo-payment-account__note">*Maximum amount is subject to FPX's and
+                                        participating banks' transfer limit. By clicking on the "Confirm" button below,
+                                        you
+                                        agree to FPX's <a href="#"
+                                            class="text-danger fw-bold text-decoration-underline pmo-color-d3112b-variant">Terms
+                                            and Conditions</a>.</p>
+                                    <div class="pmo-alert pmo-alert--info mt-3">
+                                        <div class="pmo-alert__content pmo-alert__content--start">
+                                            <i class="iconoir-info-circle fs-5" aria-hidden="true"></i>
+                                            <span class="pmo-alert__body">Should you encounter any issues during the
+                                                payment
+                                                process, please check your bank account's transaction record to confirm
+                                                the
+                                                payment status before attempting another investment.</span>
+                                        </div>
                                     </div>
                                 </div>
-                                <p class="pmo-payment-account__note">*Maximum amount is subject to FPX's and
-                                    participating banks' transfer limit. By clicking on the "Confirm" button below, you
-                                    agree to FPX's <a href="#" class="text-danger fw-bold text-decoration-underline"
-                                        style="color: #d3112b !important;">Terms and Conditions</a>.</p>
-                                <div class="pmo-alert pmo-alert--info mt-3">
-                                    <div class="pmo-alert__content pmo-alert__content--start">
-                                        <i class="iconoir-info-circle fs-5" aria-hidden="true"></i>
-                                        <span class="pmo-alert__body">Should you encounter any issues during the payment
-                                            process, please check your bank account's transaction record to confirm the
-                                            payment status before attempting another investment.</span>
+
+                                <!-- Declarations & Disclaimers Section -->
+                                <div class="mb-4 pt-3 border-top" id="topUpTermsWrapper">
+
+                                    <label class="form-check-label fs-8 text-dark cursor-pointer m-0 ps-1">The contents
+                                        of
+                                        this website including the Product Highlights Sheet and prospectus is not an
+                                        offer
+                                        to sell or a solicitation of an offer to buy unit trust funds.
+                                        <br> <br>
+                                        A copy of the funds' Product Highlights Sheet and prospectus featured in this
+                                        website has been lodged with the Securities Commission.
+                                        <br><br>
+                                        The Securities Commission shall not be liable for any non-disclosure on the part
+                                        of
+                                        the management company and takes no responsibility for the contents of the
+                                        Product
+                                        Highlights Sheet and Prospectus/Information Memorandum, makes no respresentation
+                                        as
+                                        to its accuracy or completeness and expressly disclaims any liaibility whatsover
+                                        for
+                                        any loss arising from or in reliance upon the whole or any part of the contents
+                                        of
+                                        the Product Highlighte Sheet and Prospectus/Information Memorandum.
+                                        <br><br>
+                                        By clicking on the 'Agree' button, you:
+                                        <br><br>
+                                    </label>
+                                    <!-- Checkbox 1: PHS -->
+                                    <div class="d-flex align-items-start gap-3 mb-3">
+
+                                        <input class="form-check-input m-0 flex-shrink-0 pmo-width-18px" type="checkbox"
+                                            id="checkPHS" checked>
+                                        <label class="form-check-label fs-8 text-dark cursor-pointer m-0 ps-1"
+                                            for="checkPHS">
+                                            Have read and understood the above Product Highlights Sheet
+                                            I have read and understood the <a href="#"
+                                                class="text-danger fw-bold text-decoration-underline pmo-color-d3112b-variant">Product
+                                                Highlights Sheet</a>
+                                            and <span><a href="#"
+                                                    class="text-danger fw-bold text-decoration-underline pmo-color-d3112b-variant">Prospectus/Information
+                                                    Memorandum</a></span>.
+                                        </label>
+                                    </div>
+
+                                    <!-- Checkbox 2: Prospectus -->
+                                    <div class="d-flex align-items-start gap-3 mb-3">
+                                        <input class="form-check-input m-0 flex-shrink-0 pmo-width-18px" type="checkbox"
+                                            id="checkProspectus" checked>
+                                        <label class="form-check-label fs-8 text-dark cursor-pointer m-0 ps-1"
+                                            for="checkProspectus">
+                                            Have read, understood and agreed to the above statement, <a href="#"
+                                                class="text-danger fw-bold text-decoration-underline pmo-color-d3112b-variant">Investment
+                                                Disclaimer</a>, <a href="#"
+                                                class="text-danger fw-bold text-decoration-underline pmo-color-d3112b-variant">Terms
+                                                And Conditions</a> and notices
+                                            contained within.
+                                        </label>
+                                    </div>
+
+                                    <!-- Checkbox 3: Terms & Conditions -->
+                                    <div class="d-flex align-items-start gap-3 mb-2">
+                                        <input class="form-check-input m-0 flex-shrink-0 pmo-width-18px" type="checkbox"
+                                            id="checkTerms" checked>
+                                        <label class="form-check-label fs-8 text-dark cursor-pointer m-0 ps-1"
+                                            for="checkTerms">
+                                            Understand that should you cease to be a PMO subscriber, the Management may
+                                            redeem your entire account(s) under the Public e-Series of Funds.
+                                        </label>
+                                    </div>
+
+                                    <div class="invalid-feedback d-none mt-1 mb-2 pmo-color-brand-red-d3112b"
+                                        id="topUpDeclarationError">
+                                        Please read and agree to all declarations (Product Highlights Sheet, Prospectus,
+                                        and
+                                        Terms &amp; Conditions) to proceed.
+                                    </div>
+
+                                    <div class="text-muted fs-9 ps-1 mt-2">
+                                        * Note: Printed copy of the Prospectus / Information Memorandum can also be
+                                        obtained
+                                        from branches and distributors of Public Mutual Berhad.
+                                    </div>
+                                </div>
+
+                                <!-- Personal Authentication Code (PAC) Section -->
+                                <div id="pac-verification-card" class="pmo-verification-section pt-3 border-top">
+                                    <div class="mb-3 pmo-field">
+                                        <label class="form-label pmo-field__label text-dark fs-8 fw-semibold"
+                                            for="pacMethod">Verification
+                                            Method</label>
+                                        <select
+                                            class="form-select pmo-field__control border-secondary rounded-2 px-3 py-2 fs-8 fw-semibold text-dark pmo-max-width-380px"
+                                            id="pacMethod">
+                                            <option value="PAC" selected>SMS Personal Authentication Code (PAC)</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- PAC Method Container -->
+                                    <div id="pacContainer">
+                                        <h6 class="fw-bold text-primary mb-3 pmo-color-brand-navy">
+                                            PAC No</h6>
+
+                                        <div class="pac-group mb-2 pmo-field">
+                                            <input type="password"
+                                                class="form-control pmo-field__control border-secondary fs-7"
+                                                id="pacInput" placeholder="Enter 8-digit PAC" maxlength="8"
+                                                value="12345678" autocomplete="one-time-code"
+                                                aria-describedby="pac-error" aria-invalid="false">
+                                            <button type="button" class="btn-request-pac" id="btn-request-pac">REQUEST
+                                                PAC</button>
+                                        </div>
+                                        <div class="invalid-feedback pmo-field__feedback d-none mb-2 pmo-color-d3112b"
+                                            id="pac-error" role="alert" aria-live="polite">
+                                            Incorrect PAC No. Please click 'Request PAC' and use code 12345678.
+                                        </div>
+
+                                        <p class="text-secondary fs-8 mb-3 pmo-color-58595b">
+                                            * Please request for PAC and enter the number sent to your registered mobile
+                                            number.
+                                        </p>
+
+                                        <div class="d-flex align-items-center gap-3 mt-3 pt-1">
+                                            <div class="flex-shrink-0">
+                                                <svg width="34" height="48" viewBox="0 0 36 52" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <rect x="1.5" y="1.5" width="33" height="49" rx="6.5"
+                                                        stroke="#000000" stroke-width="2.5" fill="#ffffff" />
+                                                    <line x1="13" y1="5.5" x2="23" y2="5.5" stroke="#000000"
+                                                        stroke-width="2" stroke-linecap="round" />
+                                                    <rect x="4" y="9" width="28" height="34" rx="2" fill="#ffffff" />
+                                                    <text x="18" y="24" font-family="'Montserrat', sans-serif"
+                                                        font-size="10" font-weight="700" text-anchor="middle"
+                                                        fill="#000000">PAC</text>
+                                                    <text x="18" y="36" font-family="'Montserrat', sans-serif"
+                                                        font-size="14" font-weight="700" text-anchor="middle"
+                                                        fill="#000000">***</text>
+                                                    <circle cx="18" cy="47" r="1.5" fill="#000000" />
+                                                </svg>
+                                            </div>
+                                            <div class="fs-8 text-dark lh-base">
+                                                A 8-digit PAC will be sent to your registered mobile number
+                                                <strong>XXX46XXXXX8</strong>.<br>Please click Request PAC if you wish to
+                                                proceed.
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- Declarations & Disclaimers Section -->
-                            <div class="mb-4 pt-3 border-top" id="topUpTermsWrapper">
-
-                                <label class="form-check-label fs-8 text-dark cursor-pointer m-0 ps-1">The contents of
-                                    this website including the Product Highlights Sheet and prospectus is not an offer
-                                    to sell or a solicitation of an offer to buy unit trust funds.
-                                    <br> <br>
-                                    A copy of the funds' Product Highlights Sheet and prospectus featured in this
-                                    website has been lodged with the Securities Commission.
-                                    <br><br>
-                                    The Securities Commission shall not be liable for any non-disclosure on the part of
-                                    the management company and takes no responsibility for the contents of the Product
-                                    Highlights Sheet and Prospectus/Information Memorandum, makes no respresentation as
-                                    to its accuracy or completeness and expressly disclaims any liaibility whatsover for
-                                    any loss arising from or in reliance upon the whole or any part of the contents of
-                                    the Product Highlighte Sheet and Prospectus/Information Memorandum.
-                                    <br><br>
-                                    By clicking on the 'Agree' button, you:
-                                    <br><br>
-                                </label>
-                                <!-- Checkbox 1: PHS -->
-                                <div class="d-flex align-items-start gap-3 mb-3">
-
-                                    <input class="form-check-input m-0 flex-shrink-0" type="checkbox" id="checkPHS"
-                                        checked
-                                        style="width: 18px; height: 18px; min-width: 18px; margin: 0 !important; cursor: pointer;">
-                                    <label class="form-check-label fs-8 text-dark cursor-pointer m-0 ps-1"
-                                        for="checkPHS">
-                                        Have read and understood the above Product Highlights Sheet
-                                        I have read and understood the <a href="#"
-                                            class="text-danger fw-bold text-decoration-underline"
-                                            style="color: #d3112b !important;">Product Highlights Sheet</a>
-                                        and <span><a href="#" class="text-danger fw-bold text-decoration-underline"
-                                                style="color: #d3112b !important;">Prospectus/Information
-                                                Memorandum</a></span>.
-                                    </label>
-                                </div>
-
-                                <!-- Checkbox 2: Prospectus -->
-                                <div class="d-flex align-items-start gap-3 mb-3">
-                                    <input class="form-check-input m-0 flex-shrink-0" type="checkbox"
-                                        id="checkProspectus" checked
-                                        style="width: 18px; height: 18px; min-width: 18px; margin: 0 !important; cursor: pointer;">
-                                    <label class="form-check-label fs-8 text-dark cursor-pointer m-0 ps-1"
-                                        for="checkProspectus">
-                                        Have read, understood and agreed to the above statement, <a href="#"
-                                            class="text-danger fw-bold text-decoration-underline"
-                                            style="color: #d3112b !important;">Investment Disclaimer</a>, <a href="#"
-                                            class="text-danger fw-bold text-decoration-underline"
-                                            style="color: #d3112b !important;">Terms And Conditions</a> and notices
-                                        contained within.
-                                    </label>
-                                </div>
-
-                                <!-- Checkbox 3: Terms & Conditions -->
-                                <div class="d-flex align-items-start gap-3 mb-2">
-                                    <input class="form-check-input m-0 flex-shrink-0" type="checkbox" id="checkTerms"
-                                        checked
-                                        style="width: 18px; height: 18px; min-width: 18px; margin: 0 !important; cursor: pointer;">
-                                    <label class="form-check-label fs-8 text-dark cursor-pointer m-0 ps-1"
-                                        for="checkTerms">
-                                        Understand that should you cease to be a PMO subscriber, the Management may
-                                        redeem your entire account(s) under the Public e-Series of Funds.
-                                    </label>
-                                </div>
-
-                                <div class="invalid-feedback d-none mt-1 mb-2" id="topUpDeclarationError"
-                                    style="color: var(--brand-red, #d3112b); font-size: 0.75rem;">
-                                    Please read and agree to all declarations (Product Highlights Sheet, Prospectus, and
-                                    Terms &amp; Conditions) to proceed.
-                                </div>
-
-                                <div class="text-muted fs-9 ps-1 mt-2">
-                                    * Note: Printed copy of the Prospectus / Information Memorandum can also be obtained
-                                    from branches and distributors of Public Mutual Berhad.
-                                </div>
-                            </div>
-
-                            <!-- Personal Authentication Code (PAC) & SecureSign Section -->
-                            <div id="pac-verification-card" class="pmo-verification-section pt-3 border-top">
-                                <div class="mb-3 pmo-field">
-                                    <label class="form-label pmo-field__label text-dark fs-8 fw-semibold"
-                                        for="pacMethod">Verification
-                                        Method</label>
-                                    <select
-                                        class="form-select pmo-field__control border-secondary rounded-2 px-3 py-2 fs-8 fw-semibold text-dark"
-                                        id="pacMethod" style="max-width: 380px;">
-                                        <option value="PAC" selected>SMS Personal Authentication Code (PAC)</option>
-                                        <option value="SecureSign">SecureSign (PMO PLUS Mobile App)</option>
-                                    </select>
-                                </div>
-
-                                <!-- PAC Method Container -->
-                                <div id="pacContainer">
-                                    <h6 class="fw-bold text-primary mb-3" style="color: var(--brand-navy) !important;">
-                                        Personal Authentication Code (PAC)</h6>
-
-                                    <div class="d-flex align-items-center gap-2 mb-2 pmo-field">
-                                        <input type="password"
-                                            class="form-control pmo-field__control border-secondary rounded-2 px-3 py-2 fs-7"
-                                            id="pacInput" placeholder="PAC No" maxlength="8" value="12345678"
-                                            autocomplete="one-time-code" aria-describedby="pac-error"
-                                            aria-invalid="false" style="max-width: 240px;">
-                                        <button type="button" class="pmo-button pmo-button--secondary"
-                                            id="btn-request-pac" style="white-space: nowrap;">Request PAC</button>
-                                    </div>
-                                    <div class="invalid-feedback pmo-field__feedback d-none mb-2" id="pac-error"
-                                        role="alert" aria-live="polite" style="color: #d3112b; font-size: 0.75rem;">
-                                        Incorrect PAC No. Please click 'Request PAC' and use code 12345678.
-                                    </div>
-
-                                    <p class="text-secondary fs-8 mb-3" style="color: #58595b !important;">
-                                        * Please request for PAC and enter the number sent to your registered mobile
-                                        number.
-                                    </p>
-
-                                    <div class="d-flex align-items-center gap-3 mt-3 pt-1">
-                                        <div class="flex-shrink-0">
-                                            <svg width="34" height="48" viewBox="0 0 36 52" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <rect x="1.5" y="1.5" width="33" height="49" rx="6.5" stroke="#000000"
-                                                    stroke-width="2.5" fill="#ffffff" />
-                                                <line x1="13" y1="5.5" x2="23" y2="5.5" stroke="#000000"
-                                                    stroke-width="2" stroke-linecap="round" />
-                                                <rect x="4" y="9" width="28" height="34" rx="2" fill="#ffffff" />
-                                                <text x="18" y="24" font-family="'Montserrat', sans-serif"
-                                                    font-size="10" font-weight="700" text-anchor="middle"
-                                                    fill="#000000">PAC</text>
-                                                <text x="18" y="36" font-family="'Montserrat', sans-serif"
-                                                    font-size="14" font-weight="700" text-anchor="middle"
-                                                    fill="#000000">***</text>
-                                                <circle cx="18" cy="47" r="1.5" fill="#000000" />
-                                            </svg>
-                                        </div>
-                                        <div class="fs-8 text-dark lh-base">
-                                            A 8-digit PAC will be sent to your registered mobile number
-                                            <strong>XXX46XXXXX8</strong>.<br>Please click Request PAC if you wish to
-                                            proceed.
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- SecureSign Method Container -->
-                                <div id="secureSignContainer" class="d-none">
-                                    <h6 class="fw-bold text-primary mb-3" style="color: var(--brand-navy) !important;">
-                                        SecureSign Verification</h6>
-                                    <div class="p-3 bg-light rounded-3 border d-flex align-items-center gap-3 mb-2">
-                                        <div class="spinner-border text-primary flex-shrink-0"
-                                            style="width: 2rem; height: 2rem;" role="status">
-                                            <span class="visually-hidden">Loading...</span>
-                                        </div>
-                                        <div>
-                                            <div class="fs-8 fw-bold text-dark mb-1">Awaiting SecureSign Approval on PMO
-                                                PLUS...</div>
-                                            <p class="text-muted fs-9 mb-0">Please open your <strong>PMO PLUS</strong>
-                                                mobile app on registered device
-                                                (<strong>XXX46XXXXX8</strong>) and tap 'Approve' to authorize this
-                                                investment.</p>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-2 mt-3">
-                                        <span
-                                            class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold fs-9">
-                                            <i class="iconoir-check-circle me-1 align-middle"></i> Push Notification
-                                            Sent
-                                        </span>
-                                        <button type="button"
-                                            class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1 fs-9"
-                                            id="btnResendSecureSign">
-                                            Resend Notification
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </section>
 
                 </div>
@@ -661,13 +610,13 @@
 
             <!-- STEP 3: Completed / Payment Successfully Screen -->
             <div id="step3Form" class="d-none py-3 my-2">
-                <div class="mx-auto" style="max-width: 820px;">
+                <div class="mx-auto pmo-max-width-820px">
                     <div class="card pmo-card border-0 shadow-sm rounded-4 bg-white overflow-hidden mb-4">
                         <div class="card-body pmo-card__body p-4">
 
                             <div class="pmo-outcome-header">
-                                <div class="pmo-outcome-icon pmo-outcome-icon--success" id="statusIconBg"
-                                    style="background-color: #12a833;">
+                                <div class="pmo-outcome-icon pmo-outcome-icon--success pmo-background-12a833"
+                                    id="statusIconBg">
                                     <i class="iconoir-check" id="statusIcon"></i>
                                 </div>
                                 <div>
@@ -687,7 +636,7 @@
                                 <table class="pmo-data-table pmo-data-table--details mb-0">
                                     <tbody>
                                         <tr>
-                                            <td style="width: 40%;">Reference No.</td>
+                                            <td class="pmo-width-40pct">Reference No.</td>
                                             <td class="fw-bold text-dark" id="doneRefNo">OL12389128391923</td>
                                         </tr>
                                         <tr>
@@ -713,7 +662,7 @@
                                 <table class="pmo-data-table pmo-data-table--details mb-0">
                                     <tbody>
                                         <tr>
-                                            <td style="width: 40%;">Status</td>
+                                            <td class="pmo-width-40pct">Status</td>
                                             <td>
                                                 <span class="pmo-status pmo-status--success" id="doneStatusText">Pending
                                                     Payment</span>
@@ -725,8 +674,7 @@
                                         </tr>
                                         <tr>
                                             <td>Payment Bank</td>
-                                            <td class="text-dark" id="donePaymentBank">PUBLIC BANK BERHAD 891823092391
-                                            </td>
+                                            <td class="text-dark" id="donePaymentBank">Corporate Banking</td>
                                         </tr>
                                         <tr>
                                             <td>Unit Trust Consultant</td>
@@ -738,7 +686,7 @@
                                         </tr>
                                         <tr>
                                             <td>Submitted On</td>
-                                            <td class="pmo-table-date text-dark" id="doneDateTime">2026/05/11 14:42:00
+                                            <td class="pmo-table-date text-dark" id="doneDateTime">2026/11/30 10:23:02
                                             </td>
                                         </tr>
                                     </tbody>
@@ -750,9 +698,9 @@
 
                     <!-- Action Buttons -->
                     <div class="pmo-action-bar print-hidden">
-                        <button type="button" class="pmo-button pmo-button--secondary" onclick="window.print()">
+                        <a class="pmo-button pmo-button--secondary" role="link" tabindex="0" data-inert-file-action>
                             <i class="iconoir-printer" aria-hidden="true"></i> Print
-                        </button>
+                        </a>
                         <button type="button" class="pmo-button pmo-button--secondary"
                             onclick="location.href='dashboard.html'">Back
                             to Dashboard</button>
@@ -771,7 +719,7 @@
             aria-labelledby="sidebarMenuLabel">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -779,17 +727,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="sidebarMenuLabel"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="sidebarMenuLabel">Ahmad Razak
+                        bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -902,8 +850,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -946,9 +894,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -1015,8 +963,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -1035,8 +983,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"
@@ -1078,17 +1026,23 @@
 
     <!-- Footer (partials/footer-portal.html) -->
     <div id="pmoShellFooterMount">
-        <footer class="bottom-footer mt-auto">
+        <footer class="bottom-footer mt-auto print-hidden">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -1101,404 +1055,10 @@
     <!-- Bootstrap Bundle with Popper -->
     <script src="../js/bootstrap.bundle.min.js"></script>
     <script defer src="../js/app/layout-active.js"></script>
+    <script defer src="../js/app/unit-trust-demo.js"></script>
 
     <!-- Top Up 3-Step Wizard Script -->
-    <script>
-        (function () {
-            const MIN_AMOUNT = 100;
 
-            function getSelectedFundDetails() {
-                const selectAccount = document.getElementById('selectAccount');
-                if (!selectAccount) return { acctNo: '094766567', fundName: 'PB FIXED INCOME FUND' };
-                const selectedOpt = selectAccount.options[selectAccount.selectedIndex];
-                const acctNo = selectedOpt ? selectedOpt.value : '094766567';
-                const selectedText = selectedOpt ? selectedOpt.text : '094766567 PB FIXED INCOME FUND';
-                const fundName = selectedText.substring(selectedText.indexOf(' ') + 1);
-                return { acctNo, fundName };
-            }
-
-            function updateSummary() {
-                const selectAccount = document.getElementById('selectAccount');
-                const investmentAmount = document.getElementById('investmentAmount');
-                const selectBank = document.getElementById('selectBank');
-                const previewAccountNo = document.getElementById('previewAccountNo');
-                const previewAccountName = document.getElementById('previewAccountName');
-                const previewLastPrice = document.getElementById('previewLastPrice');
-                const previewTotalUnits = document.getElementById('previewTotalUnits');
-                const previewAvailableUnits = document.getElementById('previewAvailableUnits');
-                const summaryInvestmentAmount = document.getElementById('summaryInvestmentAmount');
-                const summaryPaymentBank = document.getElementById('summaryPaymentBank');
-                const priceTooltip = document.getElementById('priceTooltip');
-                const totalUnitsTooltip = document.getElementById('totalUnitsTooltip');
-                const availUnitsTooltip = document.getElementById('availUnitsTooltip');
-
-                if (!selectAccount) return;
-                const { acctNo, fundName } = getSelectedFundDetails();
-
-                if (previewAccountNo) previewAccountNo.textContent = acctNo;
-                if (previewAccountName) previewAccountName.textContent = fundName;
-
-                const fundData = {
-                    '094766567': { price: 'MYR 1.0337', totalUnits: '974.69.00', availableUnits: '974.69.00', asAt: '27/07/2026', avgCost: '0.4054 MYR' },
-                    '094766508': { price: 'MYR 1.0028', totalUnits: '17,883.37', availableUnits: '17,883.37', asAt: '28/07/2026', avgCost: '1.0000 MYR' },
-                    '136252514': { price: 'MYR 1.0037', totalUnits: '250,000.00', availableUnits: '250,000.00', asAt: '27/07/2026', avgCost: '1.0010 MYR' },
-                    '148822319': { price: 'MYR 0.9996', totalUnits: '50,000.00', availableUnits: '50,000.00', asAt: '28/07/2026', avgCost: '0.9980 MYR' }
-                };
-
-                const curData = fundData[acctNo] || fundData['094766567'];
-                if (previewLastPrice) previewLastPrice.textContent = curData.price;
-                if (previewTotalUnits) previewTotalUnits.textContent = curData.totalUnits;
-                if (previewAvailableUnits) previewAvailableUnits.textContent = curData.availableUnits;
-
-                if (priceTooltip) {
-                    const priceTipText = 'as at ' + curData.asAt + ' Avg Cost/Unit ' + curData.avgCost;
-                    priceTooltip.setAttribute('title', priceTipText);
-                    priceTooltip.setAttribute('data-bs-original-title', priceTipText);
-                }
-                if (totalUnitsTooltip) {
-                    const totalTipText = 'Loaded ' + curData.totalUnits;
-                    totalUnitsTooltip.setAttribute('title', totalTipText);
-                    totalUnitsTooltip.setAttribute('data-bs-original-title', totalTipText);
-                }
-                if (availUnitsTooltip) {
-                    availUnitsTooltip.setAttribute('title', 'Excludes float units');
-                    availUnitsTooltip.setAttribute('data-bs-original-title', 'Excludes float units');
-                }
-
-                const amt = (investmentAmount && investmentAmount.value.trim()) ? investmentAmount.value.trim() : '10,000.00';
-                if (summaryInvestmentAmount) summaryInvestmentAmount.textContent = 'MYR ' + amt;
-                if (summaryPaymentBank && selectBank) summaryPaymentBank.textContent = selectBank.value;
-            }
-
-            window.updateSummary = updateSummary;
-
-            window.goToStep2 = function (e) {
-                if (e && e.preventDefault) e.preventDefault();
-
-                const investmentAmount = document.getElementById('investmentAmount');
-                const amountError = document.getElementById('amount-error');
-                const checkExecutionOnly = document.getElementById('checkExecutionOnly');
-                const executionOnlyError = document.getElementById('executionOnlyError');
-                const selectBank = document.getElementById('selectBank');
-                const topUpStep1 = document.getElementById('topUpStep1');
-                const topUpStep2 = document.getElementById('topUpStep2');
-
-                const stepIndicator1 = document.getElementById('stepIndicator1');
-                const stepIndicator2 = document.getElementById('stepIndicator2');
-                const stepLine1 = document.getElementById('stepLine1');
-
-                // Validate Amount
-                const amt = investmentAmount ? investmentAmount.value.trim() : '';
-                const numAmt = parseFloat(amt.replace(/,/g, ''));
-                if (!amt || isNaN(numAmt) || numAmt <= 0) {
-                    if (investmentAmount) {
-                        investmentAmount.classList.add('is-invalid');
-                        investmentAmount.focus();
-                    }
-                    if (amountError) amountError.style.display = 'block';
-                    return false;
-                } else {
-                    if (investmentAmount) investmentAmount.classList.remove('is-invalid');
-                    if (amountError) amountError.style.display = 'none';
-                }
-
-                // Validate Execution-Only checkbox
-                if (checkExecutionOnly && !checkExecutionOnly.checked) {
-                    checkExecutionOnly.classList.add('is-invalid');
-                    if (executionOnlyError) executionOnlyError.classList.remove('d-none');
-                    checkExecutionOnly.focus();
-                    return false;
-                } else {
-                    if (checkExecutionOnly) checkExecutionOnly.classList.remove('is-invalid');
-                    if (executionOnlyError) executionOnlyError.classList.add('d-none');
-                }
-
-                // Populate Step 2 Confirmation details
-                const { acctNo, fundName } = getSelectedFundDetails();
-                const step2FundName = document.getElementById('step2FundName');
-                const step2AccountNo = document.getElementById('step2AccountNo');
-                const step2InvestAmount = document.getElementById('step2InvestAmount');
-                const step2PaymentBank = document.getElementById('step2PaymentBank');
-                const step2AlertBank = document.getElementById('step2AlertBank');
-                const topUpPaymentBankBrand = document.getElementById('topUpPaymentBankBrand');
-                const topUpPaymentBankFallback = document.getElementById('topUpPaymentBankFallback');
-                const bankVal = selectBank ? selectBank.value : 'PUBLIC BANK BERHAD 891823092391';
-                const isPublicBank = bankVal.toUpperCase().includes('PUBLIC');
-
-                if (step2FundName) step2FundName.textContent = fundName;
-                if (step2AccountNo) step2AccountNo.textContent = acctNo;
-                if (step2InvestAmount) step2InvestAmount.textContent = 'MYR ' + amt;
-                if (step2PaymentBank) step2PaymentBank.textContent = bankVal;
-                if (step2AlertBank) step2AlertBank.textContent = bankVal;
-                if (topUpPaymentBankBrand) topUpPaymentBankBrand.classList.toggle('d-none', !isPublicBank);
-                if (topUpPaymentBankFallback) topUpPaymentBankFallback.classList.toggle('d-none', isPublicBank);
-
-                document.querySelectorAll('.step2FundNameText').forEach(el => el.textContent = fundName);
-
-                // Stepper update
-                if (stepIndicator1) {
-                    stepIndicator1.classList.remove('active');
-                    stepIndicator1.classList.add('completed');
-                }
-                if (stepLine1) stepLine1.classList.add('active');
-                if (stepIndicator2) stepIndicator2.classList.add('active');
-
-                // View switch
-                if (topUpStep1) topUpStep1.classList.add('d-none');
-                if (topUpStep2) topUpStep2.classList.remove('d-none');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                return true;
-            };
-
-            window.goToStep1 = function (e) {
-                if (e && e.preventDefault) e.preventDefault();
-
-                const topUpStep1 = document.getElementById('topUpStep1');
-                const topUpStep2 = document.getElementById('topUpStep2');
-                const stepIndicator1 = document.getElementById('stepIndicator1');
-                const stepIndicator2 = document.getElementById('stepIndicator2');
-                const stepLine1 = document.getElementById('stepLine1');
-
-                if (stepIndicator1) {
-                    stepIndicator1.classList.add('active');
-                    stepIndicator1.classList.remove('completed');
-                }
-                if (stepLine1) stepLine1.classList.remove('active');
-                if (stepIndicator2) stepIndicator2.classList.remove('active');
-
-                if (topUpStep2) topUpStep2.classList.add('d-none');
-                if (topUpStep1) topUpStep1.classList.remove('d-none');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            };
-
-            window.requestPac = function () {
-                const pacInput = document.getElementById('pacInput');
-                const pacError = document.getElementById('pac-error');
-                if (pacInput) {
-                    pacInput.value = '12345678';
-                    pacInput.classList.remove('is-invalid');
-                }
-                if (pacError) pacError.classList.add('d-none');
-            };
-
-            window.confirmTopUp = function (e) {
-                if (e && e.preventDefault) e.preventDefault();
-
-                const investmentAmount = document.getElementById('investmentAmount');
-                const selectBank = document.getElementById('selectBank');
-                const checkPHS = document.getElementById('checkPHS');
-                const checkProspectus = document.getElementById('checkProspectus');
-                const checkTerms = document.getElementById('checkTerms');
-                const topUpDeclarationError = document.getElementById('topUpDeclarationError');
-                const pacMethod = document.getElementById('pacMethod');
-                const pacInput = document.getElementById('pacInput');
-                const pacError = document.getElementById('pac-error');
-                const topUpHeaderBar = document.getElementById('topUpHeaderBar');
-                const topUpStep2 = document.getElementById('topUpStep2');
-                const step3Form = document.getElementById('step3Form');
-                const stepIndicator2 = document.getElementById('stepIndicator2');
-                const stepIndicator3 = document.getElementById('stepIndicator3');
-                const stepLine2 = document.getElementById('stepLine2');
-
-                const amt = investmentAmount ? investmentAmount.value.trim() : '10,000.00';
-
-                // 1. Validate all 3 Declarations
-                const allDeclarationsChecked = checkPHS && checkPHS.checked &&
-                    checkProspectus && checkProspectus.checked &&
-                    checkTerms && checkTerms.checked;
-
-                if (!allDeclarationsChecked) {
-                    if (checkPHS && !checkPHS.checked) checkPHS.classList.add('is-invalid');
-                    if (checkProspectus && !checkProspectus.checked) checkProspectus.classList.add('is-invalid');
-                    if (checkTerms && !checkTerms.checked) checkTerms.classList.add('is-invalid');
-
-                    if (topUpDeclarationError) topUpDeclarationError.classList.remove('d-none');
-
-                    if (checkPHS && !checkPHS.checked) checkPHS.focus();
-                    else if (checkProspectus && !checkProspectus.checked) checkProspectus.focus();
-                    else if (checkTerms && !checkTerms.checked) checkTerms.focus();
-                    return false;
-                } else {
-                    if (checkPHS) checkPHS.classList.remove('is-invalid');
-                    if (checkProspectus) checkProspectus.classList.remove('is-invalid');
-                    if (checkTerms) checkTerms.classList.remove('is-invalid');
-                    if (topUpDeclarationError) topUpDeclarationError.classList.add('d-none');
-                }
-
-                // 2. Validate PAC or SecureSign
-                const isSecureSign = pacMethod && pacMethod.value === 'SecureSign';
-                if (!isSecureSign) {
-                    if (!pacInput || !pacInput.value.trim()) {
-                        if (pacInput) {
-                            pacInput.classList.add('is-invalid');
-                            pacInput.focus();
-                        }
-                        if (pacError) {
-                            pacError.textContent = "Please enter the 8-digit PAC.";
-                            pacError.classList.remove('d-none');
-                        }
-                        return false;
-                    }
-                    if (pacInput.value !== '12345678') {
-                        pacInput.classList.add('is-invalid');
-                        if (pacError) {
-                            pacError.textContent = "Incorrect PAC No. Please click 'REQUEST PAC' and use code 12345678.";
-                            pacError.classList.remove('d-none');
-                        }
-                        pacInput.focus();
-                        return false;
-                    } else {
-                        pacInput.classList.remove('is-invalid');
-                        if (pacError) pacError.classList.add('d-none');
-                    }
-                }
-
-                // Populate Step 3 receipt details
-                const { acctNo, fundName } = getSelectedFundDetails();
-                const now = new Date();
-                const formattedDateTime = now.getFullYear() + '/' +
-                    String(now.getMonth() + 1).padStart(2, '0') + '/' +
-                    String(now.getDate()).padStart(2, '0') + ' ' +
-                    String(now.getHours()).padStart(2, '0') + ':' +
-                    String(now.getMinutes()).padStart(2, '0') + ':' +
-                    String(now.getSeconds()).padStart(2, '0');
-
-                const doneFundName = document.getElementById('doneFundName');
-                const doneAccount = document.getElementById('doneAccount');
-                const doneInvestAmount = document.getElementById('doneInvestAmount');
-                const donePaymentBank = document.getElementById('donePaymentBank');
-                const doneDateTime = document.getElementById('doneDateTime');
-                const printDateTime = document.getElementById('printDateTime');
-
-                if (doneFundName) doneFundName.textContent = fundName;
-                if (doneAccount) doneAccount.textContent = acctNo;
-                if (doneInvestAmount) doneInvestAmount.textContent = 'MYR ' + amt;
-                if (donePaymentBank && selectBank) donePaymentBank.textContent = selectBank.value;
-                if (doneDateTime) doneDateTime.textContent = formattedDateTime;
-                if (printDateTime) printDateTime.textContent = 'Generated on: ' + formattedDateTime;
-
-                // Stepper update
-                if (stepIndicator2) {
-                    stepIndicator2.classList.remove('active');
-                    stepIndicator2.classList.add('completed');
-                }
-                if (stepLine2) stepLine2.classList.add('active');
-                if (stepIndicator3) {
-                    stepIndicator3.classList.remove('active');
-                    stepIndicator3.classList.add('completed');
-                }
-
-                // Hide header bar and step 2, show step 3 outcome screen
-                if (topUpHeaderBar) topUpHeaderBar.classList.add('d-none');
-                if (topUpStep2) topUpStep2.classList.add('d-none');
-                if (step3Form) step3Form.classList.remove('d-none');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                return true;
-            };
-
-            function initEvents() {
-                const selectAccount = document.getElementById('selectAccount');
-                const investmentAmount = document.getElementById('investmentAmount');
-                const amountError = document.getElementById('amount-error');
-                const selectBank = document.getElementById('selectBank');
-                const checkExecutionOnly = document.getElementById('checkExecutionOnly');
-                const executionOnlyError = document.getElementById('executionOnlyError');
-                const btnRequestPac = document.getElementById('btn-request-pac');
-                const pacMethod = document.getElementById('pacMethod');
-                const pacContainer = document.getElementById('pacContainer');
-                const secureSignContainer = document.getElementById('secureSignContainer');
-                const pacInput = document.getElementById('pacInput');
-                const pacError = document.getElementById('pac-error');
-                const checkPHS = document.getElementById('checkPHS');
-                const checkProspectus = document.getElementById('checkProspectus');
-                const checkTerms = document.getElementById('checkTerms');
-                const topUpDeclarationError = document.getElementById('topUpDeclarationError');
-
-                if (selectAccount) selectAccount.addEventListener('change', updateSummary);
-                if (selectBank) selectBank.addEventListener('change', updateSummary);
-
-                if (investmentAmount) {
-                    investmentAmount.addEventListener('input', function () {
-                        updateSummary();
-                        investmentAmount.classList.remove('is-invalid');
-                        if (amountError) amountError.style.display = 'none';
-                    });
-                }
-
-                if (checkExecutionOnly) {
-                    checkExecutionOnly.addEventListener('change', function () {
-                        if (this.checked) {
-                            this.classList.remove('is-invalid');
-                            if (executionOnlyError) executionOnlyError.classList.add('d-none');
-                        }
-                    });
-                }
-
-                if (btnRequestPac) {
-                    btnRequestPac.addEventListener('click', window.requestPac);
-                }
-
-                if (pacMethod) {
-                    pacMethod.addEventListener('change', function () {
-                        if (this.value === 'SecureSign') {
-                            if (pacContainer) pacContainer.classList.add('d-none');
-                            if (secureSignContainer) secureSignContainer.classList.remove('d-none');
-                        } else {
-                            if (pacContainer) pacContainer.classList.remove('d-none');
-                            if (secureSignContainer) secureSignContainer.classList.add('d-none');
-                        }
-                    });
-                }
-
-                if (pacInput) {
-                    pacInput.addEventListener('input', function () {
-                        if (pacInput.value.length === 8) {
-                            pacInput.classList.remove('is-invalid');
-                            if (pacError) pacError.classList.add('d-none');
-                        }
-                    });
-                }
-
-                function checkAllDeclarations() {
-                    if (checkPHS && checkProspectus && checkTerms) {
-                        const allChecked = checkPHS.checked && checkProspectus.checked && checkTerms.checked;
-                        if (allChecked) {
-                            checkPHS.classList.remove('is-invalid');
-                            checkProspectus.classList.remove('is-invalid');
-                            checkTerms.classList.remove('is-invalid');
-                            if (topUpDeclarationError) topUpDeclarationError.classList.add('d-none');
-                        }
-                    }
-                }
-
-                if (checkPHS) checkPHS.addEventListener('change', checkAllDeclarations);
-                if (checkProspectus) checkProspectus.addEventListener('change', checkAllDeclarations);
-                if (checkTerms) checkTerms.addEventListener('change', checkAllDeclarations);
-
-                const btnToStep2 = document.getElementById('btnToStep2');
-                if (btnToStep2) btnToStep2.addEventListener('click', window.goToStep2);
-
-                const btnBackToStep1 = document.getElementById('btnBackToStep1');
-                if (btnBackToStep1) btnBackToStep1.addEventListener('click', window.goToStep1);
-
-                const btnConfirmTopup = document.getElementById('btn-confirm-topup');
-                if (btnConfirmTopup) btnConfirmTopup.addEventListener('click', window.confirmTopUp);
-
-                // Initialize Bootstrap tooltips
-                document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
-                    new bootstrap.Tooltip(el, { trigger: 'hover' });
-                });
-
-                updateSummary();
-            }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initEvents);
-            } else {
-                initEvents();
-            }
-        })();
-    </script>
 </body>
 
 </html>

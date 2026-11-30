@@ -1,6 +1,3 @@
-@import url("../../design-tokens.css");
-@import url("../../pmo-core.css");
-
 /*
  * PMO data-table system
  * The only production source of table presentation.  Keep page CSS free of
@@ -10,10 +7,10 @@
 .table-responsive:has(> .pmo-data-table) {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--line-subtle);
   border-radius: 12px;
-  background: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  background: var(--surface);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-primary) 3%, transparent);
 }
 
 .pmo-table-frame.table-responsive {
@@ -26,8 +23,8 @@
   table-layout: auto;
   border-collapse: collapse;
   border-spacing: 0;
-  background: #FFFFFF;
-  color: #1f2937;
+  background: var(--surface);
+  color: var(--brand-navy);
   font-family: 'Montserrat', Arial, sans-serif;
   font-variant-numeric: tabular-nums;
 }
@@ -65,8 +62,8 @@
 }
 
 .pmo-data-table th.sortable-header:hover {
-  background-color: #f1f5f9 !important;
-  color: #000000 !important;
+  background-color: #24355a !important;
+  color: #ffffff !important;
 }
 
 .pmo-data-table th.sortable-header .sort-icon {
@@ -86,7 +83,7 @@
 .pmo-data-table th.sortable-header.sorted-asc .sort-icon,
 .pmo-data-table th.sortable-header.sorted-desc .sort-icon {
   opacity: 1;
-  color: #d3112b !important;
+  color: var(--brand-primary) !important;
 }
 
 /* Empty table messages are centered as a single full-width state. */
@@ -163,40 +160,69 @@
 }
 
 /* Avoid nested double borders when wrapped in container cards */
-.border.rounded-4 > .pmo-table-frame,
-.border.rounded-4 > .table-responsive:has(> .pmo-data-table),
-.border > .pmo-table-frame {
+.border.rounded-4>.pmo-table-frame,
+.border.rounded-4>.table-responsive:has(> .pmo-data-table),
+.border>.pmo-table-frame {
   border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 
+.pmo-data-table thead,
+.pmo-data-table thead tr {
+  background-color: var(--brand-navy) !important;
+  height: 52px !important;
+}
+
 .pmo-data-table thead th {
-  padding: 12px 14px !important;
-  background: #F8FAFC !important;
-  border-bottom: 1px solid #e2e8f0 !important;
-  color: #0f172a !important;
-  font-size: 11.5px !important;
-  font-weight: 700 !important;
-  line-height: 16px !important;
+  height: 52px !important;
+  padding: 8px 16px !important;
+  background-color: var(--brand-navy) !important;
+  border-bottom: 1px solid var(--line-subtle) !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
   white-space: nowrap !important;
   vertical-align: middle !important;
 }
 
+.pmo-data-table thead.sticky-top,
+.pmo-data-table thead.sticky-top th,
+.pmo-data-table thead th.sticky-top {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 5 !important;
+  background-color: var(--brand-navy) !important;
+}
+
 .pmo-data-table thead th span {
   font-weight: 500 !important;
-  font-size: 10.5px !important;
-  color: #64748b !important;
+  font-size: 11px !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  display: block;
+  line-height: 14px;
+}
+
+.pmo-data-table tbody tr {
+  height: 52px !important;
 }
 
 .pmo-data-table tbody :is(td, th) {
-  padding: 13px 14px !important;
-  border-bottom: 1px solid #edf2f7 !important;
+  height: 52px !important;
+  padding: 8px 16px !important;
+  border-bottom: 1px solid var(--line-subtle) !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
   background: transparent;
-  color: #1f2937 !important;
+  color: var(--brand-navy) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
-  line-height: 20px !important;
+  line-height: 18px !important;
   vertical-align: middle !important;
 }
 
@@ -204,17 +230,33 @@
   border-bottom: none !important;
 }
 
+/* Edge column padding standardization across all tables */
+.pmo-data-table thead th:first-child,
+.pmo-data-table tbody :is(td, th):first-child {
+  padding-left: 20px !important;
+}
+
+.pmo-data-table thead th:last-child,
+.pmo-data-table tbody :is(td, th):last-child {
+  padding-right: 20px !important;
+}
+
 .pmo-data-table tbody tr {
   transition: background-color 160ms ease;
 }
 
-.pmo-data-table tbody tr:hover {
-  background-color: rgba(0, 46, 119, 0.02) !important;
+.pmo-data-table tbody tr:hover,
+.pmo-data-table tbody tr:hover > :is(td, th) {
+  background-color: rgb(243, 247, 252) !important;
+}
+
+.pmo-data-table tbody tr:hover td.pmo-col-shaded {
+  background-color: #e8eef5 !important;
 }
 
 .pmo-data-table tbody tr:focus-visible> :is(td, th) {
-  background: #EAF2FF !important;
-  box-shadow: inset 3px 0 0 #0E0D3B;
+  background: color-mix(in srgb, var(--accent-primary) 8%, var(--surface)) !important;
+  box-shadow: inset 3px 0 0 var(--accent-primary);
 }
 
 .pmo-data-table tbody tr[role="link"] {
@@ -222,18 +264,29 @@
 }
 
 .pmo-data-table tbody tr[role="link"]:hover .pmo-table-link {
-  color: #001F52 !important;
+  color: var(--accent-primary) !important;
 }
 
-/* Analytical Column Shading */
-.pmo-data-table th.pmo-col-shaded,
+/* Analytical Column Shading (Strictly brand navy in header to avoid contrast issues) */
+.pmo-data-table thead th.pmo-col-shaded {
+  background-color: var(--brand-navy) !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+}
+
 .pmo-data-table td.pmo-col-shaded {
-  background-color: #f1f5f9 !important;
   white-space: nowrap;
 }
 
-.pmo-data-table tbody tr:hover td.pmo-col-shaded {
-  background-color: #e2e8f0 !important;
+/* Standardized horizontal divider rules ("table hr") */
+.pmo-table-frame hr,
+.pmo-data-table hr,
+hr.table-hr,
+.card hr {
+  border: 0 !important;
+  border-top: 1px solid var(--line-subtle) !important;
+  opacity: 1 !important;
+  margin: 12px 0 !important;
 }
 
 /* Dedicated Column Styling */
@@ -243,20 +296,20 @@
 
 .pmo-data-table .pmo-fund-code {
   font-weight: 700;
-  color: #002e77 !important;
+  color: var(--accent-primary) !important;
   text-decoration: none;
   font-size: 13px;
   transition: color 0.2s ease;
 }
 
 .pmo-data-table .pmo-fund-code:hover {
-  color: #d3112b !important;
+  color: var(--brand-primary) !important;
   text-decoration: underline !important;
 }
 
 .pmo-data-table .pmo-fund-name {
   font-weight: 700;
-  color: #0f172a !important;
+  color: var(--accent-primary) !important;
   font-size: 12px;
   letter-spacing: 0.2px;
   margin-top: 3px;
@@ -268,8 +321,8 @@
   display: inline-block;
   font-size: 11px;
   font-weight: 700;
-  color: #002e77;
-  background-color: rgba(0, 46, 119, 0.08);
+  color: var(--accent-primary);
+  background-color: color-mix(in srgb, var(--accent-primary) 8%, transparent);
   padding: 3px 8px;
   border-radius: 6px;
   letter-spacing: 0.5px;
@@ -282,9 +335,9 @@
 .pmo-category-badge[data-bs-title*="Money Market"],
 .pmo-category-badge[data-bs-original-title*="Money Market"],
 .pmo-badge-mm {
-  color: #047857 !important;
-  background-color: #e6f9f0 !important;
-  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  color: var(--success) !important;
+  background-color: color-mix(in srgb, var(--success) 16%, var(--surface)) !important;
+  border: 1px solid color-mix(in srgb, var(--success) 30%, transparent) !important;
 }
 
 .pmo-category-badge--bo,
@@ -295,9 +348,9 @@
 .pmo-category-badge[data-bs-original-title*="Bond"],
 .pmo-badge-bo,
 .pmo-badge-fi {
-  color: #b45309 !important;
-  background-color: #fef8ee !important;
-  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+  color: var(--warning) !important;
+  background-color: var(--bg-container) !important;
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent) !important;
 }
 
 .pmo-category-badge--eq,
@@ -305,9 +358,9 @@
 .pmo-category-badge[data-bs-title*="Equity"],
 .pmo-category-badge[data-bs-original-title*="Equity"],
 .pmo-badge-eq {
-  color: #0284c7 !important;
-  background-color: #f0f9ff !important;
-  border: 1px solid rgba(2, 132, 199, 0.3) !important;
+  color: var(--accent-primary) !important;
+  background-color: var(--surface-subtle) !important;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent) !important;
 }
 
 .pmo-category-badge--ma,
@@ -317,9 +370,9 @@
 .pmo-category-badge[data-bs-title*="Mixed"],
 .pmo-category-badge[data-bs-original-title*="Mixed"],
 .pmo-badge-ma {
-  color: #7c3aed !important;
-  background-color: #f5f3ff !important;
-  border: 1px solid rgba(124, 58, 237, 0.3) !important;
+  color: var(--accent-primary) !important;
+  background-color: var(--surface-subtle) !important;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent) !important;
 }
 
 .pmo-data-table .pmo-risk-meter {
@@ -360,8 +413,8 @@
 .badge.bg-success.bg-opacity-10,
 .badge.status-success,
 .badge.bg-success-subtle {
-  background-color: #dcfce7 !important;
-  color: #166534 !important;
+  background-color: rgb(220, 252, 231) !important;
+  color: rgb(22, 101, 52) !important;
 }
 
 .pmo-status--pending,
@@ -370,8 +423,8 @@
 .badge.status-warning,
 .badge.status-pending,
 .badge.bg-warning-subtle {
-  background-color: #ffedd5 !important;
-  color: #9a3412 !important;
+  background-color: rgb(255, 237, 213) !important;
+  color: rgb(154, 52, 18) !important;
 }
 
 .pmo-status--danger,
@@ -382,26 +435,26 @@
 .badge.status-failed,
 .badge.status-rejected,
 .badge.bg-danger-subtle {
-  background-color: #fee2e2 !important;
-  color: #991b1b !important;
+  background-color: rgb(254, 226, 226) !important;
+  color: rgb(153, 27, 27) !important;
 }
 
 .pmo-status--neutral,
 .pmo-status--muted {
-  background-color: #e2e8f0 !important;
-  color: #475569 !important;
+  background-color: rgb(226, 232, 240) !important;
+  color: rgb(71, 85, 105) !important;
 }
 
 .pmo-data-table--details tbody>tr> :first-child {
   width: 38%;
-  color: #64748B !important;
+  color: var(--ui-support) !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   text-align: left !important;
 }
 
 .pmo-data-table--details tbody>tr> :not(:first-child) {
-  color: #1f2937 !important;
+  color: var(--brand-navy) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   text-align: right !important;
@@ -437,14 +490,14 @@
 }
 
 .pmo-data-table .pmo-table-primary {
-  color: #0E0D3B !important;
+  color: var(--accent-primary) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   letter-spacing: -0.005em;
 }
 
 .pmo-data-table .pmo-table-meta {
-  color: #000000 !important;
+  color: var(--brand-navy) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   line-height: 18px;
@@ -452,7 +505,7 @@
 
 /* Dates are operational data, not secondary decoration. */
 .pmo-data-table .pmo-table-date {
-  color: #1f2937 !important;
+  color: var(--brand-navy) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   line-height: 20px;
@@ -460,7 +513,7 @@
 
 .pmo-data-table :is(.pmo-table-link, .pmo-table-action),
 .pmo-data-table a[href]:not(.pmo-table-action-button):not(.pmo-table-dropdown-action):not(.pmo-button) {
-  color: #002e77 !important;
+  color: var(--accent-primary) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   text-decoration: underline !important;
@@ -470,32 +523,33 @@
 
 .pmo-data-table :is(.pmo-table-link, .pmo-table-action):hover,
 .pmo-data-table a[href]:not(.pmo-table-action-button):not(.pmo-table-dropdown-action):not(.pmo-button):hover {
-  color: #d3112b !important;
+  color: var(--brand-primary) !important;
 }
 
 .pmo-data-table .pmo-table-status {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #64748B;
+  color: var(--ui-support);
   font-size: 11px;
   font-weight: 700;
   line-height: 16px;
 }
 
 .pmo-data-table .pmo-table-status--success {
-  color: #15803D;
+  color: var(--success);
 }
 
 .pmo-data-table .pmo-table-status--warning {
-  color: #A16207;
+  color: var(--warning);
 }
 
 .pmo-data-table .pmo-table-status--danger {
-  color: #B42318;
+  color: var(--danger);
 }
 
 @media (max-width: 767.98px) {
+
   .pmo-data-table thead th,
   .pmo-data-table tbody td {
     padding: 10px 8px !important;
@@ -517,7 +571,7 @@
   padding: 6px 4px 8px 4px;
   font-size: 13px;
   font-weight: 600;
-  color: #58595b;
+  color: var(--interactive-hover);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -527,12 +581,12 @@
 }
 
 .pmo-view-btn:hover {
-  color: #002e77;
+  color: var(--accent-primary);
 }
 
 .pmo-view-btn.active {
-  color: #002e77 !important;
-  border-bottom: 2px solid #002e77 !important;
+  color: var(--accent-primary) !important;
+  border-bottom: 2px solid var(--accent-primary) !important;
   font-weight: 700 !important;
 }
 
@@ -541,13 +595,13 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--line-subtle);
 }
 
 .pmo-scheme-tab-link {
   font-size: 13px;
   font-weight: 600;
-  color: #002e77;
+  color: var(--accent-primary);
   padding: 10px 4px;
   border-bottom: 2px solid transparent;
   text-decoration: none;
@@ -556,12 +610,12 @@
 }
 
 .pmo-scheme-tab-link:hover {
-  color: #002e77;
+  color: var(--accent-primary);
 }
 
 .pmo-scheme-tab-link.active {
-  color: #002e77 !important;
-  border-bottom: 2px solid #12a833 !important;
+  color: var(--accent-primary) !important;
+  border-bottom: 2px solid var(--success) !important;
   font-weight: 700 !important;
 }
 
@@ -580,8 +634,8 @@
   justify-content: center;
   width: 17px;
   height: 17px;
-  background-color: #12a833;
-  color: #ffffff;
+  background-color: var(--success);
+  color: var(--surface);
   font-size: 10px;
   font-weight: 700;
   border-radius: 50% 50% 0 50%;
@@ -594,7 +648,7 @@
 
 .pmo-avg-cost-badge:hover {
   transform: scale(1.15);
-  box-shadow: 0 2px 6px rgba(18, 168, 51, 0.35);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--success) 35%, transparent);
 }
 
 /* ==========================================================================
@@ -619,57 +673,57 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: #f1f3f5;
-  color: #58595b;
+  background-color: var(--line-subtle);
+  color: var(--interactive-hover);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 0.9rem;
-  border: 2px solid #dee2e6;
+  border: 2px solid var(--line-subtle);
   transition: all 0.3s ease;
 }
 
 .pmo-wizard-step.active .pmo-wizard-circle {
-  background-color: var(--brand-red, #d3112b);
-  border-color: var(--brand-red, #d3112b);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(211, 17, 43, 0.35);
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--surface);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-primary) 35%, transparent);
 }
 
 .pmo-wizard-step.completed .pmo-wizard-circle {
-  background-color: #12a833 !important;
-  border-color: #12a833 !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(18, 168, 51, 0.28) !important;
+  background-color: var(--success) !important;
+  border-color: var(--success) !important;
+  color: var(--surface) !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--success) 28%, transparent) !important;
 }
 
 .pmo-wizard-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #58595b;
+  color: var(--interactive-hover);
   transition: color 0.3s ease;
 }
 
 .pmo-wizard-step.active .pmo-wizard-label {
-  color: #000000;
+  color: var(--brand-navy);
   font-weight: 700;
 }
 
 .pmo-wizard-step.completed .pmo-wizard-label {
-  color: #12a833;
+  color: var(--success);
 }
 
 .pmo-wizard-line {
   height: 2px;
   width: 60px;
-  background-color: #dee2e6;
+  background-color: var(--line-subtle);
   margin: 0 12px;
   transition: background-color 0.3s ease;
 }
 
 .pmo-wizard-line.active {
-  background-color: #12a833;
+  background-color: var(--success);
 }
 
 @media (max-width: 576px) {
@@ -677,6 +731,7 @@
     width: 25px;
     margin: 0 6px;
   }
+
   .pmo-wizard-label {
     display: none;
   }

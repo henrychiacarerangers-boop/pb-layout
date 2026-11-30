@@ -12,71 +12,20 @@
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="../css/iconoir.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/styles.css">
-    <link rel="stylesheet" href="../css/app/dashboard-styles.css">
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/after-login.css">
+    <link rel="stylesheet" href="../css/core.css">
+
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
     <link rel="manifest" href="../images/favicon/site.webmanifest" />
-    <style>
-        /* Interactive Card Style Overrides */
-        .cursor-pointer {
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
 
-        .cursor-pointer:hover {
-            background-color: #ffffff !important;
-        }
-
-        /* Table Cell Link Styling */
-        .table-link {
-            color: #0d6efd;
-            text-decoration: underline;
-            font-weight: 700;
-            transition: color 0.15s ease;
-        }
-
-        .table-link:hover {
-            color: #0a58ca;
-        }
-
-        .tax-voucher-download {
-            color: #0E0D3B;
-            font-weight: 700;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-
-        .tax-voucher-download:hover {
-            color: #001f52;
-        }
-
-        .statement-row-downloadable tbody tr:not(.no-filter-data-row) {
-            cursor: pointer;
-        }
-
-        .statement-row-downloadable tbody tr:not(.no-filter-data-row):focus-visible {
-            outline: 2px solid #0E0D3B;
-            outline-offset: -2px;
-        }
-
-        .statement-download-date {
-            color: #0E0D3B !important;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            font-weight: 700;
-        }
-
-        .statement-row-downloadable tbody tr:hover .statement-download-date {
-            color: #001f52 !important;
-        }
-    </style>
-    <link rel="stylesheet" href="../css/table-system.css">
 </head>
 
-<body class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true" data-pmo-portal="ut" data-pmo-base="..">
+<body data-pmo-page="unit-trust/statements" class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true"
+    data-pmo-portal="ut" data-pmo-base="..">
 
     <!-- Top Landing Section -->
     <div class="top-landing-wrapper position-relative">
@@ -98,7 +47,7 @@
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0" href="dashboard.html"
                                         id="pmoShellBrandUt">
-                                        <img src="../images/logo.png" alt="Logo" height="35">
+                                        <img src="../images/logo.png" alt="Logo" height="55">
                                         <div class="portal-title h4 mb-0 d-none d-md-flex align-items-center">
                                             <img src="../images/pmo-logo-corporate.png" alt="PMO" height="40">
                                         </div>
@@ -126,18 +75,18 @@
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
-                                        aria-expanded="false" style="box-shadow: none;">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                                            style="width: 35px; height: 35px;" aria-hidden="true">
+                                        aria-expanded="false">
+                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                            aria-hidden="true">
                                             <i class="iconoir-user fs-5 text-dark"></i>
                                         </div>
 
                                         <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu"
-                                        aria-labelledby="userMenuDropdown" style="min-width: 200px;">
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                        aria-labelledby="userMenuDropdown">
                                         <li
                                             class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
                                             Account Settings</li>
@@ -172,7 +121,7 @@
         </div>
 
         <!-- Header Section -->
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1" style="background: transparent;">
+        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
 
@@ -365,26 +314,14 @@
                                         <h5 class="fw-bold text-dark mb-1">Annual / Interim Financial Reports</h5>
                                     </div>
                                     <!-- Sub-tabs for UT vs PRS -->
-                                    <!-- <div class="d-flex gap-1 bg-light p-1 rounded-pill border" style="width: auto;">
-                                    <button type="button"
-                                        class="btn btn-sm btn-dark rounded-pill px-3 py-1 fw-bold fs-9 border-0"
-                                        id="annualReportSubTabUt" style="font-size: 0.75rem;">Unit Trust Funds</button>
-                                    <button type="button"
-                                        class="btn btn-sm btn-light rounded-pill px-3 py-1 fw-bold fs-9 text-secondary border-0"
-                                        id="annualReportSubTabPrs"
-                                        style="font-size: 0.75rem; background: transparent;">PRS
-                                        Funds</button>
-                                </div> -->
+
                                 </div>
 
                                 <!-- Dropdowns -->
                                 <div id="utAnnualReportSelectContainer" class="mb-4">
-                                    <label for="utAnnualReportSelect"
-                                        class="form-label text-muted fs-8 fw-semibold mb-2">Select
-                                        Unit Trust Fund Name</label>
-                                    <select
-                                        class="form-select border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                        style="max-width: 450px; height: 38px;" id="utAnnualReportSelect">
+                                    <label for="utAnnualReportSelect" class="form-label mb-2">Select Unit Trust Fund
+                                        Name</label>
+                                    <select class="form-select pmo-max-width-450px" id="utAnnualReportSelect">
                                         <option value="" selected>-- Select a Unit Trust Fund --</option>
                                         <option value="pbfixed">PB FIXED INCOME FUND</option>
                                         <option value="ecashb">PUBLIC e-CASH DEPOSIT FUND - CLASS B</option>
@@ -394,11 +331,9 @@
                                 </div>
 
                                 <div id="prsAnnualReportSelectContainer" class="mb-4 d-none">
-                                    <label for="prsAnnualReportSelect"
-                                        class="form-label text-muted fs-8 fw-semibold mb-2">Select PRS Fund Name</label>
-                                    <select
-                                        class="form-select border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                        style="max-width: 450px; height: 38px;" id="prsAnnualReportSelect">
+                                    <label for="prsAnnualReportSelect" class="form-label mb-2">Select PRS Fund
+                                        Name</label>
+                                    <select class="form-select pmo-max-width-450px" id="prsAnnualReportSelect">
                                         <option value="" selected>-- Select a PRS Fund --</option>
                                         <option value="prs-growth">Public Mutual PRS Growth Fund (PMPGF)</option>
                                         <option value="prs-moderate">Public Mutual PRS Moderate Fund (PMPMF)</option>
@@ -430,8 +365,9 @@
                                                     <td class="py-3">Annual</td>
                                                     <td class="py-3 pmo-table-primary">PB FIXED INCOME FUND</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="pbfixed">
@@ -439,8 +375,9 @@
                                                     <td class="py-3">Interim</td>
                                                     <td class="py-3 pmo-table-primary">PB FIXED INCOME FUND</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="ecashb">
@@ -449,8 +386,9 @@
                                                     <td class="py-3 pmo-table-primary">PUBLIC e-CASH DEPOSIT FUND -
                                                         CLASS B</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="ecashb">
@@ -459,8 +397,9 @@
                                                     <td class="py-3 pmo-table-primary">PUBLIC e-CASH DEPOSIT FUND -
                                                         CLASS B</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="pbcashb">
@@ -469,8 +408,9 @@
                                                     <td class="py-3 pmo-table-primary">PB CASH MANAGEMENT FUND - CLASS B
                                                     </td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="emas">
@@ -478,15 +418,17 @@
                                                     <td class="py-3">Interim</td>
                                                     <td class="py-3 pmo-table-primary">PB CASH PLUS FUND</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="emas">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">31 Dec 2025</td>
                                                     <td class="py-3">Annual</td>
                                                     <td class="py-3 pmo-table-primary">PB CASH PLUS FUND</td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> PDF</a></td>
                                                 </tr>
                                                 <tr data-fund="pbcashb">
@@ -494,7 +436,8 @@
                                                     <td class="py-3">Interim</td>
                                                     <td class="py-3 pmo-table-primary">PB CASH MANAGEMENT FUND - CLASS B
                                                     </td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> PDF</a></td>
                                                 </tr>
                                                 <!-- PRS Funds -->
@@ -503,8 +446,9 @@
                                                     <td class="py-3">Annual</td>
                                                     <td class="py-3 pmo-table-primary">PMPGF</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="prs-growth">
@@ -512,8 +456,9 @@
                                                     <td class="py-3">Interim</td>
                                                     <td class="py-3 pmo-table-primary">PMPGF</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="prs-moderate">
@@ -521,8 +466,9 @@
                                                     <td class="py-3">Annual</td>
                                                     <td class="py-3 pmo-table-primary">PMPMF</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="prs-moderate">
@@ -530,8 +476,9 @@
                                                     <td class="py-3">Interim</td>
                                                     <td class="py-3 pmo-table-primary">PMPMF</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="prs-conservative">
@@ -539,8 +486,9 @@
                                                     <td class="py-3">Annual</td>
                                                     <td class="py-3 pmo-table-primary">PMPCF</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                                 <tr data-fund="prs-conservative">
@@ -548,8 +496,9 @@
                                                     <td class="py-3">Interim</td>
                                                     <td class="py-3 pmo-table-primary">PMPCF</td>
                                                     <td class="pe-4 py-3">
-                                                        <a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> PDF</a>
+                                                        <a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            PDF</a>
                                                     </td>
                                                 </tr>
                                             </tbody>
@@ -558,7 +507,7 @@
                                 </div>
 
                                 <!-- Prompt placeholder -->
-                                <div id="annualReportsPlaceholder" class="p-5 text-center bg-light rounded-4">
+                                <div id="annualReportsPlaceholder" class="p-5 text-center">
                                     <div class="d-flex justify-content-center mb-3">
                                         <i class="iconoir-page-search fs-1 text-muted"></i>
                                     </div>
@@ -597,8 +546,8 @@
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <td class="ps-4 py-1"><a href="#"
-                                                        class="tax-voucher-download pmo-table-link">PB FIXED INCOME
+                                                <td class="ps-4 py-1"><a class="tax-voucher-download pmo-table-link"
+                                                        role="link" tabindex="0" data-inert-file-action>PB FIXED INCOME
                                                         FUND</a></td>
                                                 <td class="py-3 pmo-table-primary">0193922094</td>
                                                 <td class="py-3">Semi-annual</td>
@@ -609,8 +558,9 @@
                                                 <td class="pe-4 py-3">328.84</td>
                                             </tr>
                                             <tr>
-                                                <td class="ps-4 py-1"><a href="#"
-                                                        class="tax-voucher-download pmo-table-link">PB CASH MANAGEMENT
+                                                <td class="ps-4 py-1"><a class="tax-voucher-download pmo-table-link"
+                                                        role="link" tabindex="0" data-inert-file-action>PB CASH
+                                                        MANAGEMENT
                                                         FUND - CLASS B</a></td>
                                                 <td class="py-3 pmo-table-primary">0193922094</td>
                                                 <td class="py-3">Annual</td>
@@ -621,8 +571,8 @@
                                                 <td class="pe-4 py-3">157.20</td>
                                             </tr>
                                             <tr>
-                                                <td class="ps-4 py-1"><a href="#"
-                                                        class="tax-voucher-download pmo-table-link">PUBLIC e-CASH
+                                                <td class="ps-4 py-1"><a class="tax-voucher-download pmo-table-link"
+                                                        role="link" tabindex="0" data-inert-file-action>PUBLIC e-CASH
                                                         DEPOSIT FUND - CLASS B</a></td>
                                                 <td class="py-3 pmo-table-primary">094766508</td>
                                                 <td class="py-3">Monthly</td>
@@ -633,8 +583,8 @@
                                                 <td class="pe-4 py-3">416.00</td>
                                             </tr>
                                             <tr>
-                                                <td class="ps-4 py-1"><a href="#"
-                                                        class="tax-voucher-download pmo-table-link">PB CASH PLUS
+                                                <td class="ps-4 py-1"><a class="tax-voucher-download pmo-table-link"
+                                                        role="link" tabindex="0" data-inert-file-action>PB CASH PLUS
                                                         FUND</a></td>
                                                 <td class="py-3 pmo-table-primary">136252514</td>
                                                 <td class="py-3">Monthly</td>
@@ -666,34 +616,21 @@
 
                                 <!-- Dropdowns -->
 
-                                <div id="utFundReportSelectContainer"
-                                    class="mb-4 d-flex align-items-end gap-3 flex-wrap">
-                                    <div>
-                                        <label for="utFundReportSelect"
-                                            class="form-label text-muted fs-8 fw-semibold mb-2">Fund Name</label>
-                                        <select
-                                            class="form-select border-secondary border-opacity-25 rounded-3 fs-8 fw-semibold px-3"
-                                            style="min-width: 360px; height: 44px;" id="utFundReportSelect">
-                                            <option value="" selected>-- Select a Unit Trust Fund --</option>
-                                            <option value="pbfixed">PB FIXED INCOME FUND</option>
-                                            <option value="ecashb">PUBLIC e-CASH DEPOSIT FUND - CLASS B</option>
-                                            <option value="emas">PB CASH PLUS FUND</option>
-                                            <option value="pbcashb">PB CASH MANAGEMENT FUND - CLASS B</option>
-                                        </select>
-
-                                    </div>
-                                    <button type="button"
-                                        class="btn btn-outline-dark fs-8 fw-semibold rounded-pill px-3 py-1.5 d-flex align-items-center gap-2"
-                                        style="height: 44px;" id="showFundReports">Show</button>
+                                <div id="utFundReportSelectContainer" class="mb-4">
+                                    <label for="utFundReportSelect" class="form-label mb-2">Fund Name</label>
+                                    <select class="form-select pmo-max-width-450px" id="utFundReportSelect">
+                                        <option value="" selected>-- Select a Unit Trust Fund --</option>
+                                        <option value="pbfixed">PB FIXED INCOME FUND</option>
+                                        <option value="ecashb">PUBLIC e-CASH DEPOSIT FUND - CLASS B</option>
+                                        <option value="emas">PB CASH PLUS FUND</option>
+                                        <option value="pbcashb">PB CASH MANAGEMENT FUND - CLASS B</option>
+                                    </select>
                                 </div>
 
                                 <div id="prsFundReportSelectContainer" class="mb-4 d-none">
-                                    <label for="prsFundReportSelect"
-                                        class="form-label text-muted fs-8 fw-semibold mb-2">Select
-                                        PRS Fund Name</label>
-                                    <select
-                                        class="form-select border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                        style="max-width: 450px; height: 38px;" id="prsFundReportSelect">
+                                    <label for="prsFundReportSelect" class="form-label mb-2">Select PRS Fund
+                                        Name</label>
+                                    <select class="form-select pmo-max-width-450px" id="prsFundReportSelect">
                                         <option value="" selected>-- Select a PRS Fund --</option>
                                         <option value="prs-growth">Public Mutual PRS Growth Fund</option>
                                         <option value="prs-moderate">Public Mutual PRS Moderate Fund</option>
@@ -724,142 +661,184 @@
                                                 <tr data-fund="pbfixed">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">31 Dec 2025</td>
                                                     <td class="py-3">Annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="pbfixed">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">30 Jun 2025</td>
                                                     <td class="py-3">Semi-annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="ecashb">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">31 Dec 2025</td>
                                                     <td class="py-3">Annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="ecashb">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">30 Jun 2025</td>
                                                     <td class="py-3">Semi-annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="emas">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">31 Dec 2025</td>
                                                     <td class="py-3">Annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="emas">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">30 Jun 2025</td>
                                                     <td class="py-3">Semi-annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="pbcashb">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">31 Dec 2025</td>
                                                     <td class="py-3">Annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="pbcashb">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">30 Jun 2025</td>
                                                     <td class="py-3">Semi-annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <!-- PRS Funds -->
                                                 <tr data-fund="prs-growth">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">31 Dec 2025</td>
                                                     <td class="py-3">Annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="prs-growth">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">30 Jun 2025</td>
                                                     <td class="py-3">Semi-annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="prs-moderate">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">31 Dec 2025</td>
                                                     <td class="py-3">Annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="prs-moderate">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">30 Jun 2025</td>
                                                     <td class="py-3">Semi-annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="prs-conservative">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">31 Dec 2025</td>
                                                     <td class="py-3">Annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                                 <tr data-fund="prs-conservative">
                                                     <td class="ps-4 py-3 pmo-table-meta pmo-table-date">30 Jun 2025</td>
                                                     <td class="py-3">Semi-annual</td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="py-3"><a href="#" class="pmo-table-link"><i
-                                                                class="iconoir-download me-1"></i> Download</a></td>
-                                                    <td class="pe-4 py-3"><a href="#" class="pmo-table-link"><i
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="py-3"><a class="pmo-table-link" role="link" tabindex="0"
+                                                            data-inert-file-action><i class="iconoir-download me-1"></i>
+                                                            Download</a></td>
+                                                    <td class="pe-4 py-3"><a class="pmo-table-link" role="link"
+                                                            tabindex="0" data-inert-file-action><i
                                                                 class="iconoir-download me-1"></i> Download</a></td>
                                                 </tr>
                                             </tbody>
@@ -868,7 +847,7 @@
                                 </div>
 
                                 <!-- Prompt placeholder -->
-                                <div id="fundReportsPlaceholder" class="p-5 text-center bg-light rounded-4">
+                                <div id="fundReportsPlaceholder" class="p-5 text-center">
                                     <div class="d-flex justify-content-center mb-3">
                                         <i class="iconoir-page-search fs-1 text-muted"></i>
                                     </div>
@@ -898,9 +877,8 @@
                                     <div class="d-flex align-items-center gap-2 me-md-2 mb-2">
                                         <span class="fs-8 fw-semibold text-muted text-nowrap"><i
                                                 class="iconoir-filter-list me-1"></i>Filter:</span>
-                                        <select
-                                            class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                            style="width: 130px; height: 36px;" id="utStmtFilterMonthEinv">
+                                        <select class="form-select form-select-sm pmo-filter-control-wide"
+                                            id="utStmtFilterMonthEinv">
                                             <option value="all" selected>All Months</option>
                                             <option value="Jan">January</option>
                                             <option value="Feb">February</option>
@@ -915,9 +893,8 @@
                                             <option value="Nov">November</option>
                                             <option value="Dec">December</option>
                                         </select>
-                                        <select
-                                            class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                            style="width: 110px; height: 36px;" id="utStmtFilterYearEinv">
+                                        <select class="form-select form-select-sm pmo-filter-control-compact"
+                                            id="utStmtFilterYearEinv">
                                             <option value="all" selected>All Years</option>
                                             <option value="2026">2026</option>
                                             <option value="2025">2025</option>
@@ -946,8 +923,9 @@
                                                         class="d-block">TR2600004083678</span></td>
                                                 <td class="py-3 pmo-table-meta pmo-table-date">28 Apr 2026</td>
                                                 <td class="py-3">e-Invoice</td>
-                                                <td class="pe-4 py-3"><a href="#" class="pmo-table-link"
-                                                        id="einvPdfLnk1"><i class="iconoir-download"></i> PDF</a></td>
+                                                <td class="pe-4 py-3"><a class="pmo-table-link" id="einvPdfLnk1"
+                                                        role="link" tabindex="0" data-inert-file-action><i
+                                                            class="iconoir-download"></i> PDF</a></td>
                                             </tr>
                                             <tr data-month="Apr" data-year="2026">
                                                 <td class="ps-4 py-3 pmo-table-link pmo-table-primary"><span
@@ -955,16 +933,18 @@
                                                 <td class="py-3 pmo-table-meta pmo-table-date">01 Apr 2026</td>
                                                 <td class="py-3">Self Billed e-Invoice
                                                 </td>
-                                                <td class="pe-4 py-3"><a href="#" class="pmo-table-link"
-                                                        id="einvPdfLnk2"><i class="iconoir-download"></i> PDF</a></td>
+                                                <td class="pe-4 py-3"><a class="pmo-table-link" id="einvPdfLnk2"
+                                                        role="link" tabindex="0" data-inert-file-action><i
+                                                            class="iconoir-download"></i> PDF</a></td>
                                             </tr>
                                             <tr data-month="Mar" data-year="2026">
                                                 <td class="ps-4 py-3 pmo-table-link pmo-table-primary"><span
                                                         class="d-block">TR2600004083680</span></td>
                                                 <td class="py-3 pmo-table-meta pmo-table-date">15 Mar 2026</td>
                                                 <td class="py-3">e-Invoice</td>
-                                                <td class="pe-4 py-3"><a href="#" class="pmo-table-link"
-                                                        id="einvPdfLnk3"><i class="iconoir-download"></i> PDF</a></td>
+                                                <td class="pe-4 py-3"><a class="pmo-table-link" id="einvPdfLnk3"
+                                                        role="link" tabindex="0" data-inert-file-action><i
+                                                            class="iconoir-download"></i> PDF</a></td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -984,9 +964,8 @@
                                     <div class="d-flex align-items-center gap-2 me-md-2 mb-2">
                                         <span class="fs-8 fw-semibold text-muted text-nowrap"><i
                                                 class="iconoir-filter-list me-1"></i>Filter:</span>
-                                        <select
-                                            class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                            style="width: 130px; height: 36px;" id="utStmtFilterMonthInv">
+                                        <select class="form-select form-select-sm pmo-filter-control-wide"
+                                            id="utStmtFilterMonthInv">
                                             <option value="all" selected>All Months</option>
                                             <option value="Jan">January</option>
                                             <option value="Feb">February</option>
@@ -1001,9 +980,8 @@
                                             <option value="Nov">November</option>
                                             <option value="Dec">December</option>
                                         </select>
-                                        <select
-                                            class="form-select form-select-sm border-secondary border-opacity-25 rounded-pill fs-8 fw-semibold px-3"
-                                            style="width: 110px; height: 36px;" id="utStmtFilterYearInv">
+                                        <select class="form-select form-select-sm pmo-filter-control-compact"
+                                            id="utStmtFilterYearInv">
                                             <option value="all" selected>All Years</option>
                                             <option value="2026">2026</option>
                                             <option value="2025">2025</option>
@@ -1033,8 +1011,8 @@
                                                 <td class="py-3 pmo-table-meta pmo-table-date">28 Apr 2026</td>
                                                 <td class="py-3">Invoice</td>
                                                 <td class="pe-4 py-3">
-                                                    <a href="#" class="pmo-table-link" id="invDwnld1"><i
-                                                            class="iconoir-download"></i> PDF</a>
+                                                    <a class="pmo-table-link" id="invDwnld1" role="link" tabindex="0"
+                                                        data-inert-file-action><i class="iconoir-download"></i> PDF</a>
                                                 </td>
                                             </tr>
                                             <tr data-month="Apr" data-year="2026">
@@ -1043,8 +1021,8 @@
                                                 <td class="py-3 pmo-table-meta pmo-table-date">01 Apr 2026</td>
                                                 <td class="py-3">Credit Note</td>
                                                 <td class="pe-4 py-3">
-                                                    <a href="#" class="pmo-table-link" id="invDwnld2"><i
-                                                            class="iconoir-download"></i> PDF</a>
+                                                    <a class="pmo-table-link" id="invDwnld2" role="link" tabindex="0"
+                                                        data-inert-file-action><i class="iconoir-download"></i> PDF</a>
                                                 </td>
                                             </tr>
                                             <tr data-month="Mar" data-year="2026">
@@ -1053,8 +1031,8 @@
                                                 <td class="py-3 pmo-table-meta pmo-table-date">15 Mar 2026</td>
                                                 <td class="py-3">Invoice</td>
                                                 <td class="pe-4 py-3">
-                                                    <a href="#" class="pmo-table-link" id="invDwnld3"><i
-                                                            class="iconoir-download"></i> PDF</a>
+                                                    <a class="pmo-table-link" id="invDwnld3" role="link" tabindex="0"
+                                                        data-inert-file-action><i class="iconoir-download"></i> PDF</a>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -1073,15 +1051,21 @@
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
-                    <a href="#">Terms and conditions</a>
-                    <a href="#">Privacy Policy</a>
-                    <a href="#">Internet Risk</a>
-                    <a href="#">Disclaimer</a>
-                    <a href="#">Investment Channels</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">FAQ</a>
-                    <a href="../Corporate Website/landing.html">Public Mutual Fund</a>
+                    <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
+                        rel="noopener">Terms And Conditions of Use</a>
+                    <a href="https://www.publicmutualonline.com.my/General/PMOinvdisc.html" target="_blank"
+                        rel="noopener">Disclaimer</a>
+                    <a href="https://www.publicmutualonline.com.my/General/policy.html" target="_blank"
+                        rel="noopener">Privacy Policy</a>
+                    <a href="https://www.publicmutualonline.com.my/General/Faq/Faq.html" target="_blank"
+                        rel="noopener">FAQ</a>
+                    <a href="https://www.publicmutualonline.com.my/General/ContactUs.html" target="_blank"
+                        rel="noopener">Contact Us</a>
+                    <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
+                        Berhad</a>
                 </div>
                 <div class="copyright-text fs-9">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
@@ -1097,7 +1081,7 @@
             aria-labelledby="sidebarMenuLabel">
             <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3" style="padding: 8px 16px !important;">
+                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
@@ -1105,17 +1089,17 @@
                         <i class="iconoir-menu fs-4" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div class="portal-sidebar-profile-card w-100" style="padding: 12px 16px 12px 20px !important;">
-                    <h6 class="profile-name fs-7 fw-bold mb-1" id="sidebarMenuLabel"
-                        style="color: #0E0D3B !important; margin-bottom: 2px !important;">Ahmad Razak bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution Sdn Bhd</div>
+                <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
+                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="sidebarMenuLabel">Ahmad Razak
+                        bin Osman</h6>
+                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
             <div class="offcanvas-body pt-4">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Unit Trust (UT)</li>
+                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
@@ -1225,8 +1209,8 @@
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Employer Online (EOP)</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
@@ -1269,9 +1253,9 @@
                                     <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
-                                        <span class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge"
-                                            id="eopNavBadgePay"
-                                            style="background-color: var(--brand-primary); color: #fff;">2</span>
+                                        <span
+                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
                             </ul>
@@ -1338,8 +1322,8 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">Analysis</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        Analysis</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
@@ -1358,8 +1342,8 @@
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold"
-                        style="letter-spacing: 0.8px; font-size: 10px; color: #373761;">System</li>
+                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                        System</li>
                     <li class="nav-item mb-1">
                         <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"
@@ -1402,6 +1386,7 @@
     <!-- Bootstrap Bundle with Popper -->
     <script src="../js/bootstrap.bundle.min.js"></script>
     <script defer src="../js/app/layout-active.js"></script>
+    <script defer src="../js/app/unit-trust-demo.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Fund Reports category selector & dropdown filter script
@@ -1412,6 +1397,7 @@
             var utSelect = document.getElementById('utFundReportSelect');
             var prsSelect = document.getElementById('prsFundReportSelect');
             var showFundReports = document.getElementById('showFundReports');
+            var showPrsFundReports = document.getElementById('showPrsFundReports');
             var reportsTableWrapper = document.getElementById('fundReportsTableWrapper');
             var reportsPlaceholder = document.getElementById('fundReportsPlaceholder');
             var placeholderText = document.getElementById('fundReportsPlaceholderText');
@@ -1434,7 +1420,7 @@
                     prsContainer.classList.remove('d-none');
                     utContainer.classList.add('d-none');
                     utSelect.value = ''; // reset UT selection
-                    placeholderText.textContent = 'Please select a PRS fund name from the dropdown above to view its stetements.';
+                    placeholderText.textContent = 'Please select a PRS fund name from the dropdown above to view its statements.';
                 }
                 reportsTableWrapper.classList.add('d-none');
                 reportsPlaceholder.classList.remove('d-none');
@@ -1465,16 +1451,16 @@
             }
 
             if (utSelect) {
-                utSelect.addEventListener('change', function () {
-                    reportsTableWrapper.classList.add('d-none');
-                    reportsPlaceholder.classList.remove('d-none');
-                });
+                utSelect.addEventListener('change', function () { handleFundSelectChange(utSelect); });
             }
             if (showFundReports) {
                 showFundReports.addEventListener('click', function () { handleFundSelectChange(utSelect); });
             }
             if (prsSelect) {
                 prsSelect.addEventListener('change', function () { handleFundSelectChange(prsSelect); });
+            }
+            if (showPrsFundReports) {
+                showPrsFundReports.addEventListener('click', function () { handleFundSelectChange(prsSelect); });
             }
 
             // Annual/Interim category selector & dropdown filter script
@@ -1640,7 +1626,7 @@
             setupLocalFilters('utStmtFilterMonthEinv', 'utStmtFilterYearEinv', 'einvoice');
             setupLocalFilters('utStmtFilterMonthInv', 'utStmtFilterYearInv', 'invoice');
 
-            function enableStatementRowDownloads() {
+            function styleStatementRows() {
                 document.querySelectorAll('#statementsTabContent table').forEach(function (table) {
                     if (table.hasAttribute('data-tax-voucher-register')) return;
                     Array.from(table.querySelectorAll('thead th')).forEach(function (header, index) {
@@ -1657,39 +1643,13 @@
                         row.setAttribute('role', 'link');
                         row.setAttribute('aria-label', 'Download statement PDF');
                         row.querySelector('td:first-child')?.classList.add('pmo-table-link');
-                        function downloadStatement(event) {
-                            if (event) event.preventDefault();
-                            var title = Array.from(row.querySelectorAll('td')).slice(0, 3).map(function (cell) { return cell.textContent.trim(); }).filter(Boolean).join(' — ');
-                            var blob = new Blob(['Public Mutual statement\n\n' + title + '\n'], { type: 'application/pdf' });
-                            var link = document.createElement('a');
-                            link.href = URL.createObjectURL(blob);
-                            link.download = (title || 'public-mutual-statement').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() + '.pdf';
-                            link.click();
-                            URL.revokeObjectURL(link.href);
-                        }
                         Array.from(row.querySelectorAll('td')).forEach(function (cell) {
                             if (/\b\d{1,2}\s+[A-Za-z]{3}\s+\d{4}\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{4}\b/.test(cell.textContent)) cell.classList.add('statement-download-date');
                         });
-                        row.addEventListener('click', downloadStatement);
-                        row.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ' ') downloadStatement(event); });
                     });
                 });
             }
-            enableStatementRowDownloads();
-
-            document.querySelectorAll('[data-tax-voucher-register] .tax-voucher-download').forEach(function (link) {
-                link.addEventListener('click', function (event) {
-                    event.preventDefault();
-                    var row = link.closest('tr');
-                    var title = Array.from(row.querySelectorAll('td')).slice(0, 3).map(function (cell) { return cell.textContent.trim(); }).join(' — ');
-                    var blob = new Blob(['Public Mutual Tax Voucher on Distribution\n\n' + title + '\n'], { type: 'application/pdf' });
-                    var download = document.createElement('a');
-                    download.href = URL.createObjectURL(blob);
-                    download.download = title.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() + '-tax-voucher.pdf';
-                    download.click();
-                    URL.revokeObjectURL(download.href);
-                });
-            });
+            styleStatementRows();
 
             // Re-align chevron icons when collapse events trigger
             const collapsibles = document.querySelectorAll('.collapse');

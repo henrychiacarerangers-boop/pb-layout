@@ -1,0 +1,1067 @@
+/* ==========================================================================
+   PUBLIC MUTUAL — HOMEPAGE STYLESHEET (style.css)
+   Inherits Master Design Tokens & Global Shell from master.css
+   Contains Homepage-Specific Modules: Hero Slider, Sticky Quick Links,
+   Fund Finder, Funds Insights, & What's New Carousel
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HERO CAROUSEL SECTION
+   -------------------------------------------------------------------------- */
+.hero-section {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+}
+
+.hero-slides-track {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.6s ease-in-out;
+}
+
+.hero-slide {
+    width: 33.3333%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-slide:nth-child(1) {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('home/new-corp-web-banner-01.png');
+}
+
+.hero-slide:nth-child(2) {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('home/new-corp-web-banner-03.png');
+}
+
+.hero-slide:nth-child(3) {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url('home/new-corp-web-banner-04.jpg');
+}
+
+.hero-content {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 5%;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: var(--fs-hero);
+    font-weight: 800;
+    color: var(--surface);
+    margin-bottom: var(--space-3);
+    max-width: 650px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: var(--fs-2xl);
+    font-weight: 400;
+    color: var(--surface-muted);
+    margin-bottom: var(--space-5);
+    max-width: 750px;
+    line-height: 1.5;
+}
+
+.hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--brand-primary);
+    color: var(--surface);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    transition: background var(--transition-fast);
+}
+
+.hero-arrow:hover {
+    background: var(--brand-primary-hover);
+}
+
+.hero-arrow.prev { left: 30px; }
+.hero-arrow.next { right: 30px; }
+
+.hero-radio-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--space-3);
+    z-index: 10;
+    padding: 8px 16px;
+}
+
+.hero-radio-btn {
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 50%;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: var(--surface);
+    opacity: 0.5;
+}
+
+.hero-radio-btn:hover {
+    opacity: 0.8;
+}
+
+.hero-radio-btn:checked {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* --------------------------------------------------------------------------
+   2. QUICK LINK BAR (STICKY)
+   -------------------------------------------------------------------------- */
+.quick-link-bar {
+    background-color: var(--surface-bar);
+    border-bottom: 1px solid var(--line-subtle);
+    padding: 18px 5%;
+    position: sticky;
+    top: 85px;
+    z-index: 999;
+    transition: all var(--transition-smooth);
+}
+
+.quick-link-bar.is-sticky {
+    backdrop-filter: blur(12px);
+    padding: 10px 5%;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: var(--shadow-md);
+}
+
+.quick-link-container {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.quick-link-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: var(--fs-lg);
+    flex: 1;
+    position: relative;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-smooth);
+}
+
+.quick-link-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 32px;
+    border-right: 1px dotted var(--line-border);
+    transition: opacity var(--transition-fast);
+}
+
+.quick-link-item:hover::after,
+.quick-link-item:hover + .quick-link-item::after {
+    opacity: 0;
+}
+
+.quick-link-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--brand-primary), var(--highlight-red));
+    border-radius: 3px;
+    transition: all var(--transition-smooth);
+    transform: translateX(-50%);
+    opacity: 0;
+}
+
+.quick-link-item:hover {
+    color: var(--brand-primary);
+    transform: translateY(-4px);
+}
+
+.quick-link-item:hover::before {
+    width: 60%;
+    opacity: 1;
+}
+
+.quick-link-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-navy);
+}
+
+.quick-link-icon img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.quick-link-item:hover .quick-link-icon img {
+    transform: scale(1.15) rotate(-3deg);
+}
+
+.quick-link-bar.is-sticky .quick-link-item {
+    flex-direction: row;
+    gap: 10px;
+    padding: 6px 14px;
+}
+
+.quick-link-bar.is-sticky .quick-link-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.quick-link-bar.is-sticky .quick-link-icon img {
+    width: 28px;
+    height: 28px;
+}
+
+.quick-link-bar.is-sticky .quick-link-item span {
+    font-size: var(--fs-base);
+}
+
+/* --------------------------------------------------------------------------
+   3. FUND FINDER SEARCH & FILTER BAR
+   -------------------------------------------------------------------------- */
+.fund-finder-section {
+    background: linear-gradient(180deg, var(--surface-subtle) 0%, var(--surface) 100%);
+    padding: 40px 20px;
+    border-bottom: 1px solid var(--line-subtle);
+}
+
+.fund-finder-container {
+    max-width: var(--container-content);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.fund-finder-header {
+    margin-bottom: 30px;
+}
+
+.fund-finder-title {
+    font-size: var(--fs-3xl);
+    color: var(--brand-navy-deep);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+    letter-spacing: -0.3px;
+}
+
+.fund-finder-subtitle {
+    font-size: var(--fs-md);
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.fund-finder-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 24px 30px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--line-subtle);
+}
+
+.fund-finder-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.fund-input-wrapper,
+.fund-select-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+.fund-finder-input,
+.fund-finder-select {
+    width: 100%;
+    height: 48px;
+    padding: 0 42px 0 18px;
+    font-size: var(--fs-base);
+    color: var(--text-dark);
+    background-color: var(--surface-subtle);
+    border: 1.5px solid var(--line-border);
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.fund-finder-select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.fund-finder-input:focus,
+.fund-finder-select:focus {
+    background-color: var(--surface);
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px rgba(237, 28, 36, 0.1);
+}
+
+.fund-input-icon,
+.fund-select-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.fund-input-icon {
+    color: var(--brand-primary);
+    font-size: var(--fs-md);
+}
+
+.fund-select-icon {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.fund-finder-or {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--surface-muted);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.fund-clear-btn {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: none;
+    font-size: var(--fs-base);
+}
+
+.fund-clear-btn:hover {
+    color: var(--brand-primary);
+}
+
+/* --------------------------------------------------------------------------
+   4. FUNDS INSIGHTS SECTION & SUB-PANELS
+   -------------------------------------------------------------------------- */
+.funds-insights {
+    padding: var(--space-8) 5%;
+    background: linear-gradient(180deg, var(--surface-subtle) 0%, #edf2f7 100%);
+}
+
+.insights-container-wrapper {
+    max-width: var(--container-max);
+    margin: 0 auto;
+}
+
+.insights-header-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--line-subtle);
+    padding-bottom: 20px;
+}
+
+.insights-filter-pills {
+    display: flex;
+    gap: var(--space-2);
+    background: var(--line-subtle);
+    padding: 5px;
+    border-radius: var(--radius-md);
+    margin-left: auto;
+}
+
+.insight-pill-btn {
+    background: transparent;
+    border: none;
+    padding: 10px 20px;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.insight-pill-btn:hover {
+    color: var(--brand-navy);
+}
+
+.insight-pill-btn.active {
+    background: var(--surface);
+    color: var(--brand-navy);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.insights-content-area {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.insight-panel-view {
+    display: none;
+    animation: fadeInPanel 0.3s ease-in-out;
+}
+
+.insight-panel-view.active {
+    display: block;
+}
+
+@keyframes fadeInPanel {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-heading-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.panel-heading-flex h4 {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    color: var(--brand-navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel-heading-flex h4 i {
+    color: var(--brand-primary);
+}
+
+.panel-heading-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Sub-Tabs (Daily / Weekly / Monthly) */
+.highlights-sub-tabs {
+    background: var(--line-subtle);
+    padding: var(--space-1);
+    border-radius: 10px;
+    display: flex;
+    gap: 6px;
+}
+
+.highlight-sub-pill-btn {
+    background: transparent;
+    border: none;
+    padding: 6px 14px;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.highlight-sub-pill-btn:hover {
+    color: var(--brand-navy);
+}
+
+.highlight-sub-pill-btn.active {
+    background: var(--surface);
+    color: var(--brand-navy);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.highlights-sub-content-area {
+    margin-top: 20px;
+}
+
+.highlight-sub-view {
+    display: none;
+}
+
+.highlight-sub-view.active {
+    display: block;
+}
+
+/* Highlights Board & Columns */
+.highlights-board {
+    background: var(--surface);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+}
+
+.highlights-board__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--line-border);
+    margin-bottom: var(--space-1);
+}
+
+.highlights-board__title {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--brand-navy-deep);
+    letter-spacing: -0.2px;
+}
+
+.highlights-board__subtitle {
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.highlights-board__date {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.highlights-board__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+}
+
+.highlights-board__col {
+    display: flex;
+    flex-direction: column;
+}
+
+.highlights-board__col--bordered {
+    border-left: 1px solid var(--line-subtle);
+    padding-left: 40px;
+}
+
+.highlights-footnote {
+    display: block;
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    margin-top: var(--space-2);
+}
+
+.highlight-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--surface-muted);
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-smooth);
+    cursor: pointer;
+}
+
+.highlight-row:last-child {
+    border-bottom: none;
+}
+
+.highlight-row:hover {
+    background-color: var(--surface-subtle);
+    transform: translateX(6px);
+    box-shadow: var(--shadow-sm);
+}
+
+.highlight-row__name {
+    font-size: var(--fs-lg);
+    font-weight: 600;
+}
+
+.highlight-row__name--bold {
+    font-weight: 700;
+}
+
+.fund-link-item {
+    color: var(--brand-navy);
+    transition: all var(--transition-smooth);
+    display: inline-block;
+}
+
+.highlight-row:hover .fund-link-item,
+.fund-link-item:hover {
+    color: var(--brand-primary);
+}
+
+.highlight-val {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--success);
+    transition: transform 0.25s ease;
+}
+
+.highlight-row:hover .highlight-val {
+    transform: scale(1.08);
+}
+
+/* Spotlight Cards & Carousel */
+.panel-sub-tag {
+    font-size: var(--fs-base);
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--surface-subtle);
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--line-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.spotlight-carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 5px 0;
+}
+
+.spotlight-track {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+    width: 200%;
+}
+
+.spotlight-slide-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 50%;
+    flex-shrink: 0;
+}
+
+.spotlight-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.insight-data-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-md);
+    padding: 22px;
+    transition: all var(--transition-fast);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.insight-data-card:hover {
+    border-color: var(--line-border);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.04);
+    transform: translateY(-3px);
+    background: var(--surface);
+}
+
+.card-fund-name {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--brand-navy);
+    line-height: 1.4;
+}
+
+.card-metrics {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed var(--line-subtle);
+    padding-bottom: 5px;
+}
+
+.metric-label {
+    font-size: var(--fs-lg);
+    color: var(--text-secondary);
+}
+
+.returns {
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--success);
+}
+
+.spotlight-footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    margin-top: 15px;
+}
+
+/* Popular Funds Panel */
+.popular-funds-container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+}
+
+.popular-funds-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-5);
+}
+
+.popular-funds-header h4 {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    color: var(--brand-navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: var(--space-1);
+}
+
+.popular-funds-header h4 i {
+    color: var(--brand-primary);
+}
+
+.popular-funds-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 20px;
+}
+
+.popular-fund-card {
+    background: var(--surface);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-lg);
+    padding-bottom: 28px;
+    overflow: hidden;
+    transition: all var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.popular-fund-card:hover {
+    border-color: var(--line-border);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    transform: translateY(-5px);
+}
+
+.popular-fund-metric-value {
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    color: var(--brand-navy);
+    background: var(--light-blue);
+    padding: 16px 28px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid var(--line-subtle);
+}
+
+.popular-fund-risk-tag {
+    font-size: var(--fs-base);
+    font-weight: 700;
+}
+
+.popular-fund-card-body {
+    padding: 16px 24px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.popular-fund-name {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--brand-navy);
+    line-height: 1.4;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: var(--surface-subtle);
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+}
+
+.popular-fund-name:hover {
+    background-color: var(--surface);
+    border-color: var(--line-subtle);
+    box-shadow: var(--shadow-sm);
+}
+
+.popular-fund-name .fund-link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.popular-fund-name .fund-link-item i {
+    margin-left: auto;
+    transition: transform var(--transition-fast);
+}
+
+.popular-fund-name:hover .fund-link-item i {
+    transform: translateX(4px);
+}
+
+.popular-funds-footer-date {
+    font-size: var(--fs-base);
+    color: var(--text-secondary);
+    margin-top: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   5. WHAT'S NEW CAROUSEL SECTION
+   -------------------------------------------------------------------------- */
+.whats-new-section-wrapper {
+    background-color: var(--surface-subtle);
+    width: 100%;
+}
+
+.whats-new-section {
+    padding: var(--space-8) 2%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+}
+
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.whats-new-subtitle {
+    font-size: var(--fs-lg);
+    color: var(--text-secondary);
+    margin-top: 6px;
+}
+
+.carousel-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.whats-new-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding: 5px;
+}
+
+.whats-new-track {
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+    gap: 20px;
+}
+
+.whats-new-card {
+    flex: 0 0 calc(33.333% - 14px);
+    max-width: calc(33.333% - 14px);
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    display: flex;
+    flex-direction: column;
+}
+
+.whats-new-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.whats-new-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--line-subtle);
+}
+
+.whats-new-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.whats-new-title {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    color: var(--brand-navy);
+    line-height: 1.4;
+}
+
+.whats-new-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--brand-primary);
+    font-weight: 600;
+    font-size: var(--fs-lg);
+    margin-top: 10px;
+    transition: gap var(--transition-fast);
+}
+
+.whats-new-link:hover {
+    gap: 12px;
+}
+
+.whats-new-link i {
+    font-size: var(--fs-xs);
+}
+
+/* --------------------------------------------------------------------------
+   6. HOMEPAGE RESPONSIVE MEDIA QUERIES
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+    .popular-funds-grid,
+    .spotlight-slide-group {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .spotlight-track {
+        width: 300%;
+    }
+
+    .spotlight-slide-group {
+        width: 33.333%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .quick-link-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .quick-link-item:not(:last-child)::after {
+        display: none;
+    }
+
+    .quick-link-bar.is-sticky .quick-link-item {
+        flex-direction: column;
+    }
+
+    .whats-new-card {
+        flex: 0 0 calc(50% - 10px);
+        max-width: calc(50% - 10px);
+    }
+}
+
+@media (max-width: 992px) {
+    .fund-finder-card {
+        padding: 20px;
+    }
+
+    .fund-finder-form {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .fund-input-wrapper,
+    .fund-select-wrapper {
+        width: 100%;
+    }
+
+    .fund-finder-or {
+        margin: -4px 0;
+    }
+
+    .highlights-board__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .highlights-board__col--bordered {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--line-subtle);
+        margin-top: var(--space-2);
+        padding-top: var(--space-2);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: var(--fs-lg);
+    }
+
+    .whats-new-card {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .popular-funds-grid,
+    .spotlight-slide-group {
+        grid-template-columns: 1fr;
+    }
+
+    .spotlight-track {
+        width: 600%;
+    }
+
+    .spotlight-slide-group {
+        width: 16.666%;
+    }
+
+    .insights-header-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .quick-link-item {
+        font-size: var(--fs-base);
+        flex: 0 0 45%;
+        padding: 8px;
+    }
+}

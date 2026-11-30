@@ -1,5 +1,5 @@
 /**
- * Registration — UI / display only (prototype). No validation or backend.
+ * Registration — UI / display only (prototype). 3-Step Corporate PMO Activation Wizard.
  */
 document.addEventListener('DOMContentLoaded', function () {
     const step1Card = document.getElementById('step-1-card');
@@ -11,14 +11,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const line1 = document.getElementById('line-1');
     const line2 = document.getElementById('line-2');
 
-    const btnNext1 = document.getElementById('btn-next-1');
-    const step2Form = document.getElementById('step2Form');
+    const step1Form = document.getElementById('step1Form');
     const btnBack1 = document.getElementById('btn-back-1');
     const refreshCaptchaBtn = document.getElementById('refresh-captcha');
     const captchaBox = document.getElementById('captcha-box');
     const captchaInput = document.getElementById('captchaInput');
 
-    const step3Form = document.getElementById('step3Form');
+    const step2Form = document.getElementById('step2Form');
     const btnBack2 = document.getElementById('btn-back-2');
     const passwordInputReg = document.getElementById('passwordInputReg');
     const confirmPasswordInputReg = document.getElementById('confirmPasswordInputReg');
@@ -29,7 +28,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const pacInput = document.getElementById('pacInput');
     const btnRequestPac = document.getElementById('btn-request-pac');
-    const regPacDemoHint = document.getElementById('regPacDemoHint');
+    const pacSuccess = document.getElementById('pac-success');
+    const pacError = document.getElementById('pac-error');
+    const pacMessage = document.getElementById('pac-message');
+    const pacTimer = document.getElementById('pac-timer');
+    const timerSeconds = document.getElementById('timer-seconds');
+    const smsToast = document.getElementById('smsToast');
+    let timerInterval = null;
+    let countdownValue = 60;
+    const correctPAC = '12345678';
 
     const btnComplete = document.getElementById('btn-complete');
     const regCompleteSpinner = document.getElementById('regCompleteSpinner');
@@ -50,26 +57,36 @@ document.addEventListener('DOMContentLoaded', function () {
         if (line1) line1.classList.remove('active');
         if (line2) line2.classList.remove('active');
 
-        if (step >= 1 && indStep1) indStep1.classList.add('active');
+        if (step >= 1 && indStep1) {
+            indStep1.classList.add('active');
+            var ic1 = indStep1.querySelector('.step-circle i');
+            if (ic1) ic1.className = step > 1 ? 'iconoir-check' : 'iconoir-user';
+        }
+
         if (step >= 2 && indStep2) {
             indStep2.classList.add('active');
             if (line1) line1.classList.add('active');
-            var icon1 = indStep1 && indStep1.querySelector('.step-circle i');
-            if (icon1) icon1.className = 'iconoir-check';
-        } else {
-            var ic1 = indStep1 && indStep1.querySelector('.step-circle i');
-            if (ic1) ic1.className = 'iconoir-page';
+            var ic2 = indStep2.querySelector('.step-circle i');
+            if (ic2) ic2.className = step > 2 ? 'iconoir-check' : 'iconoir-smartphone-device';
+        } else if (indStep2) {
+            var ic2b = indStep2.querySelector('.step-circle i');
+            if (ic2b) ic2b.className = 'iconoir-smartphone-device';
         }
 
         if (step >= 3 && indStep3) {
             indStep3.classList.add('active');
             if (line2) line2.classList.add('active');
-            var icon2 = indStep2 && indStep2.querySelector('.step-circle i');
-            if (icon2) icon2.className = 'iconoir-check';
-        } else {
-            var ic2 = indStep2 && indStep2.querySelector('.step-circle i');
-            if (ic2) ic2.className = 'iconoir-user';
+            var ic3 = indStep3.querySelector('.step-circle i');
+            if (ic3) ic3.className = 'iconoir-check-circle';
+        } else if (indStep3) {
+            var ic3b = indStep3.querySelector('.step-circle i');
+            if (ic3b) ic3b.className = 'iconoir-check-circle';
         }
+
+        var a1 = document.getElementById('step1Alert');
+        var a2 = document.getElementById('step2Alert');
+        if (a1) a1.classList.add('d-none');
+        if (a2) a2.classList.add('d-none');
 
         if (step === 1) step1Card.classList.remove('d-none');
         if (step === 2) step2Card.classList.remove('d-none');
@@ -78,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function syncStep3Summary() {
+    function syncStep2Summary() {
         var regNoEl = document.getElementById('companyRegNo') || document.getElementById('NewcompanyRegNo');
         var displayCompany = document.getElementById('display-company');
         var roleUt = document.getElementById('regRoleUt');
@@ -89,7 +106,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (displayCompany && regNoEl) {
             var id = regNoEl.value.trim();
             const companyRegistry = {
-                '1i2020-2-A': 'Ativa Studio Solution Sdn Bhd',
+                '1i2020-2-A': 'Ativa Studio Solution SDN. BHD. (200901006231)',
                 '2b2021-3-C': 'Global Tech Consulting Sdn Bhd',
                 '3c2022-4-D': 'Quantum Logistics Berhad'
             };
@@ -114,7 +131,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // --- Password rule checklist: visual feedback ---
+    // --- User ID & Password rule checklist: visual feedback ---
+    var ruleUsernameAlphanumeric = document.getElementById('rule-username-alphanumeric');
     var ruleCasing = document.getElementById('rule-casing');
     var ruleNumeric = document.getElementById('rule-numeric');
     var ruleLength = document.getElementById('rule-length');
@@ -132,6 +150,13 @@ document.addEventListener('DOMContentLoaded', function () {
             element.classList.add('invalid');
             if (icon) icon.className = 'iconoir-check-circle';
         }
+    }
+
+    function checkUsernameComplexity(username) {
+        var val = username ? username.trim() : '';
+        var isAlphanumeric = val.length > 0 && /^[a-zA-Z0-9]+$/.test(val);
+        updateRuleUI(ruleUsernameAlphanumeric, isAlphanumeric);
+        return isAlphanumeric;
     }
 
     function checkPasswordComplexity(pass) {
@@ -160,29 +185,88 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    if (btnNext1) {
-        btnNext1.addEventListener('click', function () {
+    if (step1Form) {
+        step1Form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            var alertEl = document.getElementById('step1Alert');
+            var hasError = false;
+
+            var regNoEl = document.getElementById('companyRegNo') || document.getElementById('NewcompanyRegNo');
+            var fullNameEl = document.getElementById('fullName');
+            var idNoEl = document.getElementById('idNo');
+            var mobileNoEl = document.getElementById('mobileNo');
+
+            if (regNoEl && !regNoEl.value.trim()) {
+                regNoEl.classList.add('is-invalid');
+                hasError = true;
+            } else if (regNoEl) {
+                regNoEl.classList.remove('is-invalid');
+            }
+
+            if (fullNameEl && !fullNameEl.value.trim()) {
+                fullNameEl.classList.add('is-invalid');
+                hasError = true;
+            } else if (fullNameEl) {
+                fullNameEl.classList.remove('is-invalid');
+            }
+
+            if (idNoEl && !idNoEl.value.trim()) {
+                idNoEl.classList.add('is-invalid');
+                hasError = true;
+            } else if (idNoEl) {
+                idNoEl.classList.remove('is-invalid');
+            }
+
+            if (mobileNoEl && !mobileNoEl.value.trim()) {
+                mobileNoEl.classList.add('is-invalid');
+                hasError = true;
+            } else if (mobileNoEl) {
+                mobileNoEl.classList.remove('is-invalid');
+            }
+
+            // Validate Captcha
+            var enteredCaptcha = captchaInput ? captchaInput.value.replace(/\s+/g, '').toUpperCase() : '';
+            var expectedCaptcha = captchaBox ? captchaBox.textContent.replace(/\s+/g, '').toUpperCase() : '';
+            if (enteredCaptcha !== expectedCaptcha) {
+                if (captchaInput) captchaInput.classList.add('is-invalid');
+                hasError = true;
+            } else if (captchaInput) {
+                captchaInput.classList.remove('is-invalid');
+            }
+
+            if (hasError) {
+                if (alertEl) {
+                    alertEl.classList.remove('d-none');
+                    alertEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                return;
+            }
+
+            if (alertEl) alertEl.classList.add('d-none');
+
+            syncStep2Summary();
             showStep(2);
         });
     }
 
-    if (step2Form) {
-        step2Form.addEventListener('submit', function (e) {
-            e.preventDefault();
-            
-            // Validate Captcha
-            if (captchaInput && captchaInput.value.toUpperCase() !== captchaBox.textContent.trim()) {
-                if (captchaInput) captchaInput.classList.add('is-invalid');
-                alert("Incorrect captcha code.");
-                return;
-            } else {
-                if (captchaInput) captchaInput.classList.remove('is-invalid');
-            }
-
-            syncStep3Summary();
-            showStep(3);
-        });
-    }
+    var regInputsStep1 = [
+        document.getElementById('companyRegNo'),
+        document.getElementById('NewcompanyRegNo'),
+        document.getElementById('fullName'),
+        document.getElementById('idNo'),
+        document.getElementById('mobileNo'),
+        captchaInput
+    ];
+    regInputsStep1.forEach(function (input) {
+        if (input) {
+            input.addEventListener('input', function () {
+                input.classList.remove('is-invalid');
+                var alertEl = document.getElementById('step1Alert');
+                if (alertEl) alertEl.classList.add('d-none');
+            });
+        }
+    });
 
     if (togglePasswordReg && passwordInputReg) {
         togglePasswordReg.addEventListener('click', function () {
@@ -204,6 +288,14 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    var usernameInput = document.getElementById('username');
+    if (usernameInput) {
+        usernameInput.addEventListener('input', function () {
+            checkUsernameComplexity(this.value);
+        });
+        checkUsernameComplexity(usernameInput.value);
+    }
+
     if (passwordInputReg) {
         passwordInputReg.addEventListener('input', function () {
             paintPasswordRules(this.value);
@@ -212,30 +304,109 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (btnRequestPac) {
-        btnRequestPac.addEventListener('click', function () {
-            if (pacInput) pacInput.value = '12345678';
-            if (regPacDemoHint) regPacDemoHint.classList.remove('d-none');
+        btnRequestPac.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            // Show loading text state
             btnRequestPac.disabled = true;
-            var label = btnRequestPac.textContent;
-            btnRequestPac.textContent = 'Sent (demo)';
-            window.setTimeout(function () {
-                btnRequestPac.disabled = false;
-                btnRequestPac.textContent = label;
-            }, 1200);
+            btnRequestPac.textContent = 'REQUESTING...';
+
+            setTimeout(() => {
+                btnRequestPac.textContent = 'REQUEST PAC';
+
+                // Enable PAC input field
+                if (pacInput) {
+                    pacInput.removeAttribute('disabled');
+                    pacInput.value = correctPAC; // Pre-populate standard demo PAC code
+                    pacInput.classList.remove('is-valid', 'is-invalid');
+                    pacInput.focus();
+                }
+
+                // Display Push Notification Toast with animation
+                if (smsToast) {
+                    smsToast.classList.remove('d-none');
+                    smsToast.offsetHeight; // force reflow
+                    smsToast.classList.add('show');
+                    setTimeout(() => {
+                        smsToast.classList.remove('show');
+                        setTimeout(() => {
+                            smsToast.classList.add('d-none');
+                        }, 500);
+                    }, 8000);
+                }
+
+                // Clear existing timer if any
+                if (timerInterval) clearInterval(timerInterval);
+
+                // Countdown timer
+                countdownValue = 60;
+                if (pacTimer) pacTimer.style.display = 'block';
+                if (timerSeconds) timerSeconds.textContent = countdownValue;
+
+                timerInterval = setInterval(() => {
+                    countdownValue--;
+                    if (timerSeconds) timerSeconds.textContent = countdownValue;
+                    if (countdownValue <= 0) {
+                        clearInterval(timerInterval);
+                        btnRequestPac.disabled = false;
+                        if (pacTimer) pacTimer.style.display = 'none';
+                        btnRequestPac.textContent = 'RESEND PAC';
+                    }
+                }, 1000);
+
+                // Update text inside pac-message box
+                if (pacMessage) {
+                    pacMessage.innerHTML = 'PAC Sent to XXX12XXXXX3<br>Security Number: QD5788156';
+                }
+
+                // Trigger input event to run validation instantly
+                if (pacInput) {
+                    pacInput.dispatchEvent(new Event('input'));
+                }
+
+            }, 1000);
         });
     }
 
-    if (step3Form) {
-        step3Form.addEventListener('submit', function (e) {
+    if (pacInput) {
+        pacInput.addEventListener('input', function () {
+            const val = pacInput.value.trim();
+
+            if (val.length === 8) {
+                if (val === correctPAC) {
+                    // Success verification
+                    pacInput.classList.add('is-valid');
+                    pacInput.classList.remove('is-invalid');
+                    if (pacSuccess) pacSuccess.style.display = 'block';
+                    if (pacError) pacError.style.display = 'none';
+                } else {
+                    // Failed verification
+                    pacInput.classList.add('is-invalid');
+                    pacInput.classList.remove('is-valid');
+                    if (pacError) pacError.style.display = 'block';
+                    if (pacSuccess) pacSuccess.style.display = 'none';
+                }
+            } else {
+                // Reset validation styling when editing
+                pacInput.classList.remove('is-valid', 'is-invalid');
+                if (pacError) pacError.style.display = 'none';
+                if (pacSuccess) pacSuccess.style.display = 'none';
+            }
+        });
+    }
+
+    if (step2Form) {
+        step2Form.addEventListener('submit', function (e) {
             e.preventDefault();
+
+            var alertEl = document.getElementById('step2Alert');
+            var hasError = false;
 
             // Validate User ID
             const usernameInput = document.getElementById('username');
-            if (usernameInput && usernameInput.value.trim() === '') {
+            if (usernameInput && (!usernameInput.value.trim() || !checkUsernameComplexity(usernameInput.value))) {
                 usernameInput.classList.add('is-invalid');
-                alert("Please enter a User ID.");
-                usernameInput.focus();
-                return;
+                hasError = true;
             } else if (usernameInput) {
                 usernameInput.classList.remove('is-invalid');
             }
@@ -244,41 +415,78 @@ document.addEventListener('DOMContentLoaded', function () {
             if (passwordInputReg && confirmPasswordInputReg) {
                 if (passwordInputReg.value !== confirmPasswordInputReg.value) {
                     confirmPasswordInputReg.classList.add('is-invalid');
-                    alert("Passwords do not match. Please ensure both fields are identical.");
-                    confirmPasswordInputReg.focus();
-                    return;
+                    hasError = true;
                 } else {
                     confirmPasswordInputReg.classList.remove('is-invalid');
                 }
 
                 if (!checkPasswordComplexity(passwordInputReg.value)) {
-                    alert("Password does not meet the complexity requirements.");
-                    passwordInputReg.focus();
-                    return;
+                    passwordInputReg.classList.add('is-invalid');
+                    hasError = true;
+                } else {
+                    passwordInputReg.classList.remove('is-invalid');
                 }
             }
 
             // Validate PAC
-            if (pacInput && pacInput.value.trim() !== '12345678') {
+            if (pacInput && pacInput.value.trim() !== correctPAC) {
                 pacInput.classList.add('is-invalid');
-                alert("Incorrect PAC code. Please use 12345678.");
-                pacInput.focus();
-                return;
+                pacInput.classList.remove('is-valid');
+                if (pacError) pacError.style.display = 'block';
+                if (pacSuccess) pacSuccess.style.display = 'none';
+                hasError = true;
             } else if (pacInput) {
                 pacInput.classList.remove('is-invalid');
+                pacInput.classList.add('is-valid');
+                if (pacSuccess) pacSuccess.style.display = 'block';
+                if (pacError) pacError.style.display = 'none';
             }
+
+            if (hasError) {
+                if (alertEl) {
+                    alertEl.classList.remove('d-none');
+                    alertEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                return;
+            }
+
+            if (alertEl) alertEl.classList.add('d-none');
 
             if (btnComplete) btnComplete.disabled = true;
             if (regCompleteSpinner) regCompleteSpinner.classList.remove('d-none');
             if (regCompleteLabel) regCompleteLabel.textContent = 'Processing…';
 
             window.setTimeout(function () {
-                if (regCompleteLabel) regCompleteLabel.textContent = 'Redirecting…';
-                window.location.href = 'index.html';
-            }, 1400);
+                if (btnComplete) btnComplete.disabled = false;
+                if (regCompleteSpinner) regCompleteSpinner.classList.add('d-none');
+                if (regCompleteLabel) regCompleteLabel.textContent = 'Complete';
+
+                // Sync registered User ID to Completed Screen
+                const completedUseridVal = document.getElementById('completed-userid-val');
+                if (completedUseridVal) {
+                    completedUseridVal.textContent = (usernameInput && usernameInput.value.trim()) ? usernameInput.value.trim() : 'franklinjunior01';
+                }
+
+                showStep(3);
+            }, 600);
         });
     }
 
-    if (btnBack1) btnBack1.addEventListener('click', function () { showStep(1); });
-    if (btnBack2) btnBack2.addEventListener('click', function () { showStep(2); });
+    var regInputsStep2 = [
+        document.getElementById('username'),
+        passwordInputReg,
+        confirmPasswordInputReg,
+        pacInput
+    ];
+    regInputsStep2.forEach(function (input) {
+        if (input) {
+            input.addEventListener('input', function () {
+                input.classList.remove('is-invalid');
+                var alertEl = document.getElementById('step2Alert');
+                if (alertEl) alertEl.classList.add('d-none');
+            });
+        }
+    });
+
+    if (btnBack2) btnBack2.addEventListener('click', function () { showStep(1); });
 });
