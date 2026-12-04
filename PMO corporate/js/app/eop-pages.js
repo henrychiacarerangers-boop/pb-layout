@@ -84,7 +84,4 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         el('eopPayTabCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(target => {
-        if (window.bootstrap?.Tooltip) bootstrap.Tooltip.getOrCreateInstance(target);
-    });
 });

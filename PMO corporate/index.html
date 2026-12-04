@@ -12,12 +12,11 @@
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="css/iconoir.css">
     <!-- Custom CSS (Before Login Auth) -->
-    <link rel="stylesheet" href="css/design.css">
+    <link rel="stylesheet" href="css/master-pmb-style.css">
     <link rel="stylesheet" href="css/before-login.css">
-    <link rel="stylesheet" href="css/core.css">
-
     <link rel="icon" type="image/png" href="images/favicon/favicon-96x96.png" sizes="96x96" />
 
+    <script src="js/pmo-tooltips.js" defer></script>
 </head>
 
 <body class="premium-login-body pmo-app-shell pmo-auth-shell pmo-login-page" data-pm-platform="corporate">
@@ -33,7 +32,7 @@
             </div>
             <!-- Corporate PMO Logo on the Right -->
             <div class="header-right-logo d-flex align-items-center">
-                <a href="index.html"><img src="images/pmo-logo-corporate.png" alt="PMO Corporate Logo" height="66"
+                <a href="index.html"><img src="images/pmo-logo-corporate.png" alt="PMO Corporate Logo" height="56"
                         class="brand-logo-corporate"></a>
             </div>
         </div>
@@ -47,8 +46,8 @@
                     <!-- Left: Hero Static Text & Mockups -->
                     <div class="col-lg-7 text-start position-relative login-hero-copy index-hero-layout">
                         <div class="w-100">
-                            <h1 class="hero-title mb-3">Corporate strength.<br>Confident growth.</h1>
-                            <p class="hero-subtitle mb-4">A smarter way to manage corporate investments, backed by
+                            <h1 class="hero-title mb-4">Corporate strength.<br>Confident growth.</h1>
+                            <p class="hero-subtitle mb-5">A smarter way to manage corporate investments, backed by
                                 the expertise and trust of Public Mutual.</p>
 
                         </div>
@@ -57,30 +56,30 @@
                     <!-- Right: Inline Login Form Card -->
                     <div class="col-lg-5 login-form-column">
                         <div class="inline-login-card">
-                            <h3 class="fw-bold mb-3 text-center">PMO Corporate Login</h3>
+                            <h3 class="font-bold mb-4 text-center">PMO Corporate Login</h3>
                             <form id="loginForm" class="pmo-auth-form">
-                                <div class="mb-3 text-start">
+                                <div class="mb-4 text-start">
                                     <label class="form-label text-secondary">User ID</label>
                                     <div class="input-group">
-                                        <span class="input-group-text"><i class="iconoir-user fs-6"></i></span>
+                                        <span class="input-group-text"><i class="iconoir-user fs-lg"></i></span>
                                         <input type="text" id="usernameInput" class="form-control border-start-0"
                                             value="">
                                     </div>
                                 </div>
-                                <div class="mb-3 text-start">
+                                <div class="mb-4 text-start">
                                     <label class="form-label text-secondary">Password</label>
                                     <div class="input-group">
-                                        <span class="input-group-text"><i class="iconoir-lock fs-6"></i></span>
+                                        <span class="input-group-text"><i class="iconoir-lock fs-lg"></i></span>
                                         <input type="password" id="passwordInput"
                                             class="form-control border-start-0 border-end-0" value="">
-                                        <span class="input-group-text bg-white border-start-0 cursor-pointer"
+                                        <span class="input-group-text bg-surface border-start-0 cursor-pointer"
                                             id="togglePassword">
                                             <i class="iconoir-eye text-primary" id="eyeIcon"></i>
                                         </span>
                                     </div>
                                 </div>
 
-                                <div class="d-flex gap-3 mb-3">
+                                <div class="d-flex gap-4 mb-4">
                                     <button type="button" id="clearBtn" class="btn btn-clear-inline">Clear</button>
 
                                     <button type="submit" id="loginBtn" class="btn btn-log-in-inline">
@@ -98,7 +97,7 @@
                                             class="iconoir-warning-triangle text-danger"></i>Activate Kill
                                             Switch</a>-->
                                 </div>
-                                <section class="pmo-security-notice mb-3 text-start"
+                                <section class="pmo-security-notice mb-4 text-start"
                                     aria-labelledby="securityNoticeTitle">
                                     <div class="pmo-security-notice-heading">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
@@ -129,37 +128,53 @@
             </div>
         </div>
 
-		<div class="alert-banner py-2 bg-danger text-white text-center position-relative" id="pmoAlertBanner" style="z-index: 1050; width: 100%; color: #ffffff !important; background-color: #d3112b !important;">
-            <div class="container-fluid px-5" style="color: #ffffff !important;">
-                <div id="alertCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" style="color: #ffffff !important;">
-                    <div class="carousel-inner" style="color: #ffffff !important;">
-                        <div class="carousel-item" style="color: #ffffff !important;">
-                            <small class="fw-medium" style="color: #ffffff !important;">
-                                <i class="iconoir-warning-triangle me-2 align-middle" style="color: #ffffff !important;"></i>
-                                We'll be carrying out system maintenance of Public Mutual's online services on 15/03/2026, 12:00am-08:00am. Stay tuned!
+        <div class="alert-banner py-2 bg-danger text-surface text-center position-relative" id="pmoAlertBanner"
+            style="z-index: 1050; width: 100%; color: var(--surface) !important; background-color: var(--brand-primary) !important;">
+            <div class="container-fluid px-7" style="color: var(--surface) !important;">
+                <div id="alertCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000"
+                    style="color: var(--surface) !important;">
+                    <div class="carousel-inner" style="color: var(--surface) !important;">
+                        <div class="carousel-item" style="color: var(--surface) !important;">
+                            <small class="font-medium" style="color: var(--surface) !important;">
+                                <i class="iconoir-warning-triangle me-2 align-middle"
+                                    style="color: var(--surface) !important;"></i>
+                                We'll be carrying out system maintenance of Public Mutual's online services on
+                                15/03/2026, 12:00am-08:00am. Stay tuned!
                             </small>
                         </div>
-                        <div class="carousel-item active" style="color: #ffffff !important;">
-                            <small class="fw-medium" style="color: #ffffff !important;">
-                                <i class="iconoir-info-circle me-2 align-middle" style="color: #ffffff !important;"></i>
-                                Notice: Never share your User ID, Password or TAC/OTP with anyone, including Public Mutual staff.
+                        <div class="carousel-item active" style="color: var(--surface) !important;">
+                            <small class="font-medium" style="color: var(--surface) !important;">
+                                <i class="iconoir-info-circle me-2 align-middle"
+                                    style="color: var(--surface) !important;"></i>
+                                Notice: Never share your User ID, Password or TAC/OTP with anyone, including Public
+                                Mutual staff.
                             </small>
                         </div>
-                        <div class="carousel-item" style="color: #ffffff !important;">
-                            <small class="fw-medium" style="color: #ffffff !important;">
-                                <i class="iconoir-graph-up me-2 align-middle" style="color: #ffffff !important;"></i>
+                        <div class="carousel-item" style="color: var(--surface) !important;">
+                            <small class="font-medium" style="color: var(--surface) !important;">
+                                <i class="iconoir-graph-up me-2 align-middle"
+                                    style="color: var(--surface) !important;"></i>
                                 Explore our latest Shariah-Compliant and Equity Funds now open for subscription.
                             </small>
                         </div>
                     </div>
-                    <button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#alertCarousel" data-bs-slide="prev" style="width: 30px; border: none; background: transparent; position: absolute; left: 15px; top: 0; bottom: 0; color: #ffffff !important;">
-                        <i class="iconoir-nav-arrow-left text-white fs-6" style="color: #ffffff !important;"></i>
+                    <button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#alertCarousel"
+                        data-bs-slide="prev"
+                        style="width: 30px; border: none; background: transparent; position: absolute; left: 15px; top: 0; bottom: 0; color: var(--surface) !important;">
+                        <i class="iconoir-nav-arrow-left text-surface fs-lg"
+                            style="color: var(--surface) !important;"></i>
                     </button>
-                    <button class="carousel-control-next d-none d-md-flex" type="button" data-bs-target="#alertCarousel" data-bs-slide="next" style="width: 30px; border: none; background: transparent; position: absolute; right: 45px; top: 0; bottom: 0; color: #ffffff !important;">
-                        <i class="iconoir-nav-arrow-right text-white fs-6" style="color: #ffffff !important;"></i>
+                    <button class="carousel-control-next d-none d-md-flex" type="button" data-bs-target="#alertCarousel"
+                        data-bs-slide="next"
+                        style="width: 30px; border: none; background: transparent; position: absolute; right: 45px; top: 0; bottom: 0; color: var(--surface) !important;">
+                        <i class="iconoir-nav-arrow-right text-surface fs-lg"
+                            style="color: var(--surface) !important;"></i>
                     </button>
                 </div>
-                <button type="button" class="btn-close btn-close-white position-absolute end-0 top-50 translate-middle-y me-3" aria-label="Close" onclick="document.getElementById('pmoAlertBanner').style.display='none'" style="box-shadow: none; border: none; background-color: transparent; color: #ffffff !important;"></button>
+                <button type="button"
+                    class="btn-close btn-close-white position-absolute end-0 top-50 translate-middle-y me-4"
+                    aria-label="Close" onclick="document.getElementById('pmoAlertBanner').style.display='none'"
+                    style="box-shadow: none; border: none; background-color: transparent; color: var(--surface) !important;"></button>
             </div>
         </div>
         <!-- Public Bank Style Top Utility Bar -->
@@ -179,13 +194,13 @@
                 <a href="https://www.publicmutual.com.my/pmb/contact-us" target="_blank" rel="noopener"
                     class="top-link-item">Contact Us</a>
                 <div class="top-social-icons">
-                    <a href="https://www.facebook.com/publicmutualmy/" target="_blank" title="Facebook"><i
+                    <a href="https://www.facebook.com/publicmutualmy/" target="_blank" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Facebook" aria-label="Facebook"><i
                             class="iconoir-facebook text-black"></i></a>
-                    <a href="http://tiktok.com/@publicmutualmy" target="_blank" title="TikTok"><i
+                    <a href="http://tiktok.com/@publicmutualmy" target="_blank" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="TikTok" aria-label="TikTok"><i
                             class="iconoir-tiktok text-black"></i></a>
-                    <a href="https://www.instagram.com/publicmutualmy/" target="_blank" title="Instagram"><i
+                    <a href="https://www.instagram.com/publicmutualmy/" target="_blank" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Instagram" aria-label="Instagram"><i
                             class="iconoir-instagram text-black"></i></a>
-                    <a href="https://www.linkedin.com/company/public-mutual-berhad/" target="_blank" title="LinkedIn"><i
+                    <a href="https://www.linkedin.com/company/public-mutual-berhad/" target="_blank" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="LinkedIn" aria-label="LinkedIn"><i
                             class="iconoir-linkedin text-black"></i></a>
                 </div>
             </div>
@@ -195,10 +210,10 @@
 
     <!-- News & Hightlight Section -->
     <!-- News & Hightlight Section -->
-    <section class="py-5 bg-fin-dot-grid-white w-100 border-bottom text-start old-whats-new-section">
-        <div class="container px-4">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="fw-bold mb-0 whats-new-title">What's New</h2>
+    <section class="py-7 bg-fin-dot-grid-white w-100 border-bottom text-start old-whats-new-section">
+        <div class="container px-5">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <h2 class="font-bold mb-0 whats-new-title">What's New</h2>
                 <div class="d-flex gap-2 d-none">
                     <button
                         class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center slider-nav-btn"><i
@@ -211,40 +226,40 @@
             <div class="row g-4">
                 <!-- Card 1 -->
                 <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden news-card-border">
+                    <div class="card h-100 border-0 shadow-sm radius-lg overflow-hidden news-card-border">
                         <div
-                            class="position-relative text-white p-4 d-flex flex-column justify-content-end news-img-banner-1">
+                            class="position-relative text-surface p-5 d-flex flex-column justify-content-end news-img-banner-1">
 
                         </div>
-                        <div class="card-body p-3 bg-white">
+                        <div class="card-body p-4 bg-surface">
 
-                            <h6 class="fw-bold text-dark mb-1">Behind Every Award is a story like yours</h6>
+                            <h6 class="font-bold text-dark mb-1">Behind Every Award is a story like yours</h6>
                         </div>
                     </div>
                 </div>
                 <!-- Card 2 -->
                 <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden news-card-border">
+                    <div class="card h-100 border-0 shadow-sm radius-lg overflow-hidden news-card-border">
                         <div
-                            class="position-relative text-white p-4 d-flex flex-column justify-content-end news-img-banner-2">
+                            class="position-relative text-surface p-5 d-flex flex-column justify-content-end news-img-banner-2">
 
                         </div>
-                        <div class="card-body p-3 bg-white">
+                        <div class="card-body p-4 bg-surface">
 
-                            <h6 class="fw-bold text-dark mb-1">Win the Most Award</h6>
+                            <h6 class="font-bold text-dark mb-1">Win the Most Award</h6>
                         </div>
                     </div>
                 </div>
                 <!-- Card 3 -->
                 <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden news-card-border">
+                    <div class="card h-100 border-0 shadow-sm radius-lg overflow-hidden news-card-border">
                         <div
-                            class="position-relative text-white p-4 d-flex flex-column justify-content-end news-img-banner-3">
+                            class="position-relative text-surface p-5 d-flex flex-column justify-content-end news-img-banner-3">
 
                         </div>
-                        <div class="card-body p-3 bg-white">
+                        <div class="card-body p-4 bg-surface">
 
-                            <h6 class="fw-bold text-dark mb-1">Birthday Special Promo 2026</h6>
+                            <h6 class="font-bold text-dark mb-1">Birthday Special Promo 2026</h6>
 
                         </div>
                     </div>
@@ -257,7 +272,7 @@
 
 
     <section class="whats-new-section">
-        <div class="container px-4">
+        <div class="container px-5">
             <div class="whats-new-heading">
                 <div>
                     <h3>Public Mutual Insights</h3>
@@ -271,7 +286,9 @@
                                 alt="Public Mutual Privilege Circle"></div>
                         <div class="whats-new-content">
                             <h3>LSEG lipper fund awards 2026</h3>
-                            <p>True prestige is not won; it is nurtured. We are honoured by the recognition, but our greatest reward is the gentle confidence of the families who entrust us with their tomorrow.</p>
+                            <p>True prestige is not won; it is nurtured. We are honoured by the recognition, but our
+                                greatest reward is the gentle confidence of the families who entrust us with their
+                                tomorrow.</p>
                             <strong>View <i class="iconoir-arrow-right"></i></strong>
                         </div>
                     </a></article>
@@ -285,9 +302,8 @@
                             <strong>View <i class="iconoir-arrow-right"></i></strong>
                         </div>
                     </a></article>
-                <article class="whats-new-card"><a
-                        href="https://www.publicmutual.com.my/pmb/cybersecurity-awareness" target="_blank"
-                        rel="noopener">
+                <article class="whats-new-card"><a href="https://www.publicmutual.com.my/pmb/cybersecurity-awareness"
+                        target="_blank" rel="noopener">
                         <div class="whats-new-media"><img src="images/promotion/cybersecurity-awareness.webp"
                                 alt="Public Mutual cybersecurity awareness"></div>
                         <div class="whats-new-content">
@@ -302,34 +318,37 @@
 
 
     <!-- Bottom Utility Footer -->
-    <footer class="bottom-footer py-4 w-100 bg-navy text-white">
-        <div class="container text-center text-md-start px-4">
+    <footer class="bottom-footer py-5 w-100 bg-brand-navy text-surface">
+        <div class="container text-center text-md-start px-5">
 
 
-            <p class="mb-3 text-start text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total
+            <p class="mb-4 text-start text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total
                 retail fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
             <!-- 3-Column Corporate Disclosures (Internet Risk, Investment Channels, Transaction Notice) -->
-            <div class="vanguard-disclosures mb-4 text-start text-white-50 footer-legal-grid">
-                <div class="row g-4 mb-3">
+            <div class="vanguard-disclosures mb-5 text-start text-white-50 footer-legal-grid">
+                <div class="row g-4 mb-4">
                     <!-- Column 1: Internet Risk -->
                     <div class="col-lg-4">
-                        <h6 class="text-white fw-bold mb-2 footer-col-title"><u>Internet Risk</u></h6>
+                        <h6 class="text-surface font-bold mb-2 footer-col-title"><u>Internet Risk</u></h6>
                         <p class="mb-2">Public Mutual Online is an online facility that provides online transactions
                             &amp; account enquiries, as such you may be exposed to the risks associated with hardware
                             &amp; software failure. You are also aware and acknowledge the risks involved when you make
                             any transaction or enquiry online.</p>
-                        <p class="mb-0">Click <a class="text-white fw-bold text-decoration-none" id="hplTermsAndConditions" href="javascript:void(0)" onclick="window.open('general/risk.html', 'popupwindow','width=650,height=600');return false;" 
-                    rel="noopener"
-                    class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Here</a> to find out
+                        <p class="mb-0">Click <a class="text-surface font-bold text-decoration-none"
+                                id="hplTermsAndConditions" href="javascript:void(0)"
+                                onclick="window.open('general/risk.html', 'popupwindow','width=650,height=600');return false;"
+                                rel="noopener"
+                                class="text-surface text-decoration-none small opacity-75 pmo-footer-link transition-fast duration-short">Here</a>
+                            to find out
                             more</p>
                     </div>
 
                     <!-- Column 2: Investment Channels -->
-                    <div class="col-lg-4 ps-lg-4 footer-col-bordered">
-                        <h6 class="text-white fw-bold mb-2 footer-col-title"><u>Investment Channels</u></h6>
+                    <div class="col-lg-4 ps-lg-5 footer-col-bordered">
+                        <h6 class="text-surface font-bold mb-2 footer-col-title"><u>Investment Channels</u></h6>
                         <p class="mb-2">Existing corporate investors could make their investment thru various channels
                             namely:</p>
-                        <ol class="ps-3 mb-0 footer-ordered-list">
+                        <ol class="ps-4 mb-0 footer-ordered-list">
                             <li>Online via Corporate Public Mutual Online</li>
                             <li>Contact their servicing unit trust consultant</li>
                             <li>Go to the nearest Public Bank branch</li>
@@ -337,8 +356,8 @@
                     </div>
 
                     <!-- Column 3: Transaction Notice -->
-                    <div class="col-lg-4 ps-lg-4 footer-col-bordered">
-                        <h6 class="text-white fw-bold mb-2 footer-col-title"><u>Transaction Notice</u></h6>
+                    <div class="col-lg-4 ps-lg-5 footer-col-bordered">
+                        <h6 class="text-surface font-bold mb-2 footer-col-title"><u>Transaction Notice</u></h6>
                         <p class="mb-0">If an applicant applied for units in the funds and a supplementary prospectus or
                             replacement prospectus is delivered to the Securities Commission for registration before the
                             issuance or transfer of units to the applicant, the applicant will be given the opportunity
@@ -352,38 +371,44 @@
 
             </div>
 
-            <hr class="border-white opacity-10 my-3 footer-hr">
+            <hr class="border-white opacity-10 my-4 footer-hr">
             <!-- Links -->
             <div
                 class="bottom-links d-flex flex-wrap gap-1 gap-md-1 justify-content-center justify-content-md-start footer-nav-links">
-                <a id="hplTermsAndConditions" href="javascript:void(0)" onclick="window.open('general/termofuse.html', 'popupwindow','width=650,height=600');return false;" 
+                <a id="hplTermsAndConditions" href="javascript:void(0)"
+                    onclick="window.open('general/termofuse.html', 'popupwindow','width=650,height=600');return false;"
                     rel="noopener"
-                    class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Terms
+                    class="text-surface text-decoration-none small opacity-75 pmo-footer-link transition-fast duration-short">Terms
                     And Conditions of Use</a>
                 <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
-                <a id="ucFooter_hplInvestmentDisclaimer" href="javascript:void(0)" onclick="window.open('general/PMOinvdis.html', 'popupwindow','width=650,height=600');return false;" 
+                <a id="ucFooter_hplInvestmentDisclaimer" href="javascript:void(0)"
+                    onclick="window.open('general/PMOinvdis.html', 'popupwindow','width=650,height=600');return false;"
                     rel="noopener"
-                    class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Disclaimer</a>
+                    class="text-surface text-decoration-none small opacity-75 pmo-footer-link transition-fast duration-short">Disclaimer</a>
                 <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
-                 <a id="" href="javascript:void(0)" onclick="window.open('general/PrivacyPolicy.html', 'popupwindow','width=650,height=600');return false;" 
+                <a id="" href="javascript:void(0)"
+                    onclick="window.open('general/PrivacyPolicy.html', 'popupwindow','width=650,height=600');return false;"
                     rel="noopener"
-                    class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Privacy Policy</a>
+                    class="text-surface text-decoration-none small opacity-75 pmo-footer-link transition-fast duration-short">Privacy
+                    Policy</a>
                 <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
-                <a id="" href="javascript:void(0)" onclick="window.open('general/faq.html', 'popupwindow','width=650,height=600');return false;" 
+                <a id="" href="javascript:void(0)"
+                    onclick="window.open('general/faq.html', 'popupwindow','width=650,height=600');return false;"
                     rel="noopener"
-                    class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">FAQ</a>
+                    class="text-surface text-decoration-none small opacity-75 pmo-footer-link transition-fast duration-short">FAQ</a>
                 <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
-                <a id="" href="javascript:void(0)" onclick="window.open('https://www.publicmutual.com.my/pmb/contact-us', 'popupwindow','width=650,height=600');return false;" 
+                <a id="" href="javascript:void(0)"
+                    onclick="window.open('https://www.publicmutual.com.my/pmb/contact-us', 'popupwindow','width=650,height=600');return false;"
                     rel="noopener"
-                    class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Contact Us</a>
+                    class="text-surface text-decoration-none small opacity-75 pmo-footer-link transition-fast duration-short">Contact
+                    Us</a>
                 <span class="text-white-50 opacity-25 d-none d-md-inline footer-nav-divider">|</span>
-                <a id="" href="https://www.publicmutual.com.my/Home" target="_blank"
-                    rel="noopener"
-                    class="text-white text-decoration-none small opacity-75 hover-opacity-100 transition-all duration-200">Public
+                <a id="" href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener"
+                    class="text-surface text-decoration-none small opacity-75 pmo-footer-link transition-fast duration-short">Public
                     Mutual Berhad</a>
             </div>
             <!-- Copyright and Social Buttons -->
-            <div class="mt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+            <div class="mt-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-4">
                 <div class="copyright-text small opacity-75 text-center text-md-start footer-copyright-text">
                     <span>Copyright © Public Mutual Berhad 197501001842 (23419-A) ALL RIGHTS RESERVED.</span>
                 </div>
@@ -391,20 +416,15 @@
                     <span class="small opacity-75 me-2 footer-social-label">Connect with
                         us:</span>
                     <a href="https://www.facebook.com" target="_blank"
-                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle footer-social-btn"
-                        title="Facebook"><i class="iconoir-facebook footer-social-icon"></i></a>
+                        class="text-surface pmo-footer-link opacity-75 transition-fast d-flex align-items-center justify-content-center rounded-circle footer-social-btn" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Facebook" aria-label="Facebook"><i class="iconoir-facebook footer-social-icon"></i></a>
                     <a href="https://www.instagram.com" target="_blank"
-                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle footer-social-btn"
-                        title="Instagram"><i class="iconoir-instagram footer-social-icon"></i></a>
+                        class="text-surface pmo-footer-link opacity-75 transition-fast d-flex align-items-center justify-content-center rounded-circle footer-social-btn" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Instagram" aria-label="Instagram"><i class="iconoir-instagram footer-social-icon"></i></a>
                     <a href="https://www.youtube.com" target="_blank"
-                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle footer-social-btn"
-                        title="YouTube"><i class="iconoir-youtube footer-social-icon"></i></a>
+                        class="text-surface pmo-footer-link opacity-75 transition-fast d-flex align-items-center justify-content-center rounded-circle footer-social-btn" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="YouTube" aria-label="YouTube"><i class="iconoir-youtube footer-social-icon"></i></a>
                     <a href="https://www.tiktok.com" target="_blank"
-                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle footer-social-btn"
-                        title="TikTok"><i class="iconoir-tiktok footer-social-icon"></i></a>
+                        class="text-surface pmo-footer-link opacity-75 transition-fast d-flex align-items-center justify-content-center rounded-circle footer-social-btn" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="TikTok" aria-label="TikTok"><i class="iconoir-tiktok footer-social-icon"></i></a>
                     <a href="https://www.linkedin.com" target="_blank"
-                        class="text-white hover-opacity-100 opacity-75 transition-all d-flex align-items-center justify-content-center rounded-circle footer-social-btn"
-                        title="LinkedIn"><i class="iconoir-linkedin footer-social-icon"></i></a>
+                        class="text-surface pmo-footer-link opacity-75 transition-fast d-flex align-items-center justify-content-center rounded-circle footer-social-btn" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="LinkedIn" aria-label="LinkedIn"><i class="iconoir-linkedin footer-social-icon"></i></a>
                 </div>
             </div>
         </div>
@@ -412,7 +432,7 @@
     <!-- Sitemap Offcanvas (Sleek Investor Navigation) -->
     <div class="offcanvas offcanvas-start border-0 shadow-lg text-start sitemap-offcanvas-custom" tabindex="-1"
         id="sitemapOffcanvas" aria-labelledby="sitemapOffcanvasLabel">
-        <div class="offcanvas-header border-bottom px-4 py-3 bg-light">
+        <div class="offcanvas-header border-bottom px-5 py-4 bg-surface-subtle">
             <div class="logo-box">
                 <img src="images/logo.png" alt="Logo" height="30">
                 <span class="logo-box-text">PUBLIC MUTUAL</span>

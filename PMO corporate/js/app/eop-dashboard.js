@@ -32,13 +32,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
-        try {
-            if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
-                new bootstrap.Tooltip(el);
-            }
-        } catch (_) {
-            /* ignore */
-        }
-    });
 });

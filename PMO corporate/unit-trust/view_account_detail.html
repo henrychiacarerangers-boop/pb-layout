@@ -12,19 +12,17 @@
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="../css/iconoir.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/master-pmb-style.css">
     <link rel="stylesheet" href="../css/after-login.css">
-    <link rel="stylesheet" href="../css/core.css">
-
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
-    <!-- <link rel="manifest" href="../images/favicon/site.webmanifest" /> -->
 
+    <script src="../js/pmo-tooltips.js" defer></script>
 </head>
 
-<body data-pmo-page="unit-trust/view_account_detail" class="bg-light d-flex flex-column min-vh-100"
+<body data-pmo-page="unit-trust/view_account_detail" class="bg-surface-subtle d-flex flex-column min-vh-100"
     data-pmo-shell="true" data-pmo-portal="ut" data-pmo-base="..">
 
     <!-- Top Landing Section -->
@@ -35,15 +33,15 @@
         <div class="pmo-shell-topnav-bleed w-100">
             <div id="pmoShellTopNavMount">
                 <header class="top-nav pmo-shell-dashboard-topnav w-100">
-                    <div class="container-fluid px-3 px-md-4 py-2">
+                    <div class="container-fluid px-4 px-md-5 py-2">
                         <nav class="navbar navbar-expand-lg bg-transparent p-0 shadow-none rounded-0 align-items-center w-100"
                             aria-label="Portal primary">
                             <div class="d-flex align-items-center justify-content-between w-100 position-relative">
-                                <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center gap-4">
                                     <button class="btn btn-link border-0 p-0 text-decoration-none" type="button"
                                         data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"
                                         aria-controls="sidebarMenu" id="pmoShellBtnOpenSidebarUt">
-                                        <i class="iconoir-menu fs-4 text-dark" aria-hidden="true"></i>
+                                        <i class="iconoir-menu fs-3xl text-dark" aria-hidden="true"></i>
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0" href="dashboard.html"
                                         id="pmoShellBrandUt">
@@ -54,61 +52,61 @@
                                     </a>
                                 </div>
                                 <div
-                                    class="d-none d-lg-flex align-items-center gap-2 gap-md-3 position-absolute start-50 translate-middle-x">
+                                    class="d-none d-lg-flex align-items-center gap-2 gap-md-4 position-absolute start-50 translate-middle-x">
                                     <a href="dashboard.html"
-                                        class="nav-pill active-pill d-flex align-items-center px-4 py-2 rounded-pill text-decoration-none"
+                                        class="nav-pill active-pill d-flex align-items-center px-5 py-2 radius-pill text-decoration-none"
                                         id="pmoShellPillUt">
-                                        <span class="fs-8 fw-bold text-dark">Unit Trust</span>
+                                        <span class="fs-sm font-bold text-dark">Unit Trust</span>
 
                                     </a>
                                     <a href="../eop/dashboard.html"
-                                        class="nav-pill d-flex align-items-center px-4 py-2 rounded-pill text-decoration-none border bg-light text-muted"
+                                        class="nav-pill d-flex align-items-center px-5 py-2 radius-pill text-decoration-none border bg-surface-subtle text-muted"
                                         id="pmoShellPillEopFromUt">
-                                        <span class="fs-8 fw-semibold text-dark">Employer Online Portal (EOP)</span>
+                                        <span class="fs-sm font-semibold text-dark">Employer Online Portal (EOP)</span>
 
                                     </a>
                                     <a href="../analytics/unit-trust.html"
-                                        class="nav-pill d-flex align-items-center px-4 py-2 rounded-pill text-decoration-none border bg-light text-muted"
+                                        class="nav-pill d-flex align-items-center px-5 py-2 radius-pill text-decoration-none border bg-surface-subtle text-muted"
                                         id="pmoShellPillAnalyticsFromUt">
-                                        <span class="fs-8 fw-semibold text-dark">Analytics</span>
+                                        <span class="fs-sm font-semibold text-dark">Analytics</span>
                                     </a>
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
                                         aria-expanded="false">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                        <div class="bg-surface-subtle rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
                                             aria-hidden="true">
-                                            <i class="iconoir-user fs-5 text-dark"></i>
+                                            <i class="iconoir-user fs-2xl text-dark"></i>
                                         </div>
 
-                                        <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
+                                        <i class="iconoir-nav-arrow-down fs-base ms-1 align-middle" aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg radius-lg p-2 mt-2 fs-sm animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
                                         aria-labelledby="userMenuDropdown">
                                         <li
-                                            class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
+                                            class="dropdown-header text-muted font-bold fs-xs text-uppercase px-4 py-1 border-bottom">
                                             Account Settings</li>
                                         <li>
-                                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 px-3 py-2 mt-1 pmo-user-dropdown-item"
+                                            <a class="dropdown-item radius-sm d-flex align-items-center gap-2 px-4 py-2 mt-1 pmo-user-dropdown-item"
                                                 href="settings.html" id="dropLnkProfile">
-                                                <i class="iconoir-user fs-6"></i> User Profile Details
+                                                <i class="iconoir-user fs-lg"></i> User Profile Details
                                             </a>
                                         </li>
                                         <li>
-                                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 px-3 py-2 pmo-user-dropdown-item"
+                                            <a class="dropdown-item radius-sm d-flex align-items-center gap-2 px-4 py-2 pmo-user-dropdown-item"
                                                 href="settings.html#password" id="dropLnkPassword">
-                                                <i class="iconoir-lock fs-6"></i> Change Password
+                                                <i class="iconoir-lock fs-lg"></i> Change Password
                                             </a>
                                         </li>
                                         <li>
                                             <hr class="dropdown-divider my-1">
                                         </li>
                                         <li>
-                                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 text-danger px-3 py-2 pmo-user-dropdown-item"
+                                            <a class="dropdown-item radius-sm d-flex align-items-center gap-2 text-danger px-4 py-2 pmo-user-dropdown-item"
                                                 href="../index.html" id="dropLnkLogout">
-                                                <i class="iconoir-log-out fs-6"></i> Log Out
+                                                <i class="iconoir-log-out fs-lg"></i> Log Out
                                             </a>
                                         </li>
                                     </ul>
@@ -121,49 +119,57 @@
         </div>
 
         <!-- Header Section -->
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
+        <header class="dashboard-header text-surface pt-0 pb-0 position-relative z-1 bg-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
 
-                <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto">
+                <ul class="pmo-primary-nav dashboard-tabs border-0 flex-nowrap overflow-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                        <a class="pmo-primary-nav__link nav-link" href="dashboard.html"><i
+                                class="fs-2xl me-2 text-dark" aria-hidden="true"><img
+                                    src="../images/icon/home.svg" width="20" alt=""></i>Dashboard</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="view_account.html">View Account</a>
+                        <a class="pmo-primary-nav__link nav-link active" href="view_account.html" aria-current="page"><i
+                                class="fs-2xl me-2 text-dark" aria-hidden="true"><img
+                                    src="../images/icon/view-acccount.svg" width="20" alt=""></i>View Account</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="authorise.html">Authorise </a>
+                        <a class="pmo-primary-nav__link nav-link" href="authorise.html"><i
+                                class="fs-2xl me-2 text-dark" aria-hidden="true"><img
+                                    src="../images/icon/authorise.svg" width="20" alt=""></i>Authorise</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="transactions.html">Transactions</a>
+                        <a class="pmo-primary-nav__link nav-link" href="transactions.html"><i
+                                class="fs-2xl me-2 text-dark" aria-hidden="true"><img
+                                    src="../images/icon/transaction-history.svg" width="20" alt=""></i>Transactions</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="statements.html">Statements</a>
+                        <a class="pmo-primary-nav__link nav-link" href="statements.html"><i
+                                class="fs-2xl me-2 text-dark" aria-hidden="true"><img
+                                    src="../images/icon/statement.svg" width="20" alt=""></i>Statements</a>
                     </li>
-
                 </ul>
             </div>
         </header>
     </div>
 
     <!-- Main Dashboard Content -->
-    <main class="dashboard-content py-4">
+    <main class="dashboard-content py-5">
         <div class="container">
 
             <!-- Breadcrumbs / Top Header Actions -->
             <div
-                class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
-                <div class="d-flex align-items-center gap-3">
-                    <a href="view_account.html" class="btn-back-circle" data-bs-toggle="tooltip" data-bs-placement="top"
-                        title="Back to Account List">
-                        <i class="iconoir-nav-arrow-left fs-5 text-dark"></i>
+                class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-4 mb-5">
+                <div class="d-flex align-items-center gap-4">
+                    <a href="view_account.html" class="btn-back-circle" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Back to Account List" aria-label="Back to Account List">
+                        <i class="iconoir-nav-arrow-left fs-2xl text-dark"></i>
                     </a>
                     <div>
-                        <h2 class="fw-bold text-dark fs-3 m-0 d-flex align-items-center flex-wrap gap-2">
-                            <span class="text-dark fw-medium" id="detailAcctNo">094766567</span>
-                            <span class="text-primary fw-bold" id="detailFundName">PB FIXED INCOME FUND</span>
+                        <h2 class="font-bold text-dark fs-4xl m-0 d-flex align-items-center flex-wrap gap-2">
+                            <span class="text-dark font-medium" id="detailAcctNo">094766567</span>
+                            <span class="text-primary font-bold" id="detailFundName">PB FIXED INCOME FUND</span>
                         </h2>
-                        <span class="text-dark fs-8 fw-semibold mt-1 d-block" id="detailInitialDate">Initial Investment
+                        <span class="text-dark fs-sm font-semibold mt-1 d-block" id="detailInitialDate">Initial Investment
                             on 20/12/2021</span>
                     </div>
                 </div>
@@ -172,14 +178,14 @@
                         <button
                             class="btn btn-primary btn-action-premium shadow-sm d-flex align-items-center gap-2 dropdown-toggle"
                             type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="iconoir-flash fs-6"></i> Transact
+                            <i class="iconoir-flash fs-lg"></i> Transact
                         </button>
                         <ul
-                            class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 fs-8 p-2 pmo-min-width-140px">
+                            class="dropdown-menu dropdown-menu-end shadow-sm border-0 radius-sm fs-sm p-2 pmo-min-width-140px">
                             <li><a class="dropdown-item rounded-2 py-2" href="top_up.html"><i
-                                        class="me-2 fs-7 align-middle"></i>Top Up</a></li>
+                                        class="me-2 fs-base align-middle"></i>Top Up</a></li>
                             <li><a class="dropdown-item rounded-2 py-2" href="redemption.html"><i
-                                        class="me-2 fs-7 align-middle"></i>Redeem</a></li>
+                                        class="me-2 fs-base align-middle"></i>Redeem</a></li>
                         </ul>
                     </div>
                     <a class="btn btn-outline-dark pmo-btn-toolbar" role="link" tabindex="0" data-inert-file-action>
@@ -193,64 +199,59 @@
                 <div class="row g-4 align-items-center">
 
                     <!-- Left Column: Metrics -->
-                    <div class="col-lg-5 border-end-lg pe-lg-4">
+                    <div class="col-lg-5 border-end-lg pe-lg-5">
                         <div class="row g-3">
                             <div class="col-6">
                                 <div class="financial-label">Market Value</div>
                                 <div class="d-flex align-items-center mt-1">
                                     <span class="financial-val" id="detailMarketValue">MYR 1,007.54</span>
-                                    <span class="pmo-avg-cost-badge" id="detailCostTooltip" data-bs-toggle="tooltip"
-                                        data-bs-placement="top" title="Investment Cost 250,000.00 MYR">$</span>
+                                    <span class="pmo-avg-cost-badge" id="detailCostTooltip" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Investment Cost 250,000.00 MYR" tabindex="0">$</span>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="financial-label">Last Price</div>
                                 <div class="d-flex align-items-center mt-1">
                                     <span class="financial-val text-dark" id="detailLastPrice">MYR 1.0337</span>
-                                    <span class="pmo-avg-cost-badge" id="detailPriceTooltip" data-bs-toggle="tooltip"
-                                        data-bs-placement="top"
-                                        title="as at 21/08/2026 Avg Cost/Unit 0.4054 MYR">$</span>
+                                    <span class="pmo-avg-cost-badge" id="detailPriceTooltip" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="as at 21/08/2026 Avg Cost/Unit 0.4054 MYR" tabindex="0">$</span>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="financial-label">Total Balance Units</div>
                                 <div class="d-flex align-items-center mt-1">
-                                    <span class="financial-val fs-5 text-dark" id="detailTotalUnits">974.69.00</span>
-                                    <span class="bubble-info" id="detailLoadedTooltip" data-bs-toggle="tooltip"
-                                        title="Loaded 974.69.00"><i class="iconoir-info-circle"></i></span>
+                                    <span class="financial-val fs-2xl text-dark" id="detailTotalUnits">974.69.00</span>
+                                    <span class="info-tooltip-wrapper" id="detailLoadedTooltip" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Loaded 974.69.00" aria-label="Loaded 974.69.00" tabindex="0"><span class="info-icon-btn" aria-hidden="true">i</span></span>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="financial-label">Available Units</div>
                                 <div class="d-flex align-items-center mt-1">
-                                    <span class="financial-val fs-5 text-dark" id="detailAvailUnits">974.69.00</span>
-                                    <span class="bubble-info" data-bs-toggle="tooltip" title="Excludes float units"><i
-                                            class="iconoir-info-circle"></i></span>
+                                    <span class="financial-val fs-2xl text-dark" id="detailAvailUnits">974.69.00</span>
+                                    <span class="info-tooltip-wrapper" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Excludes float units" aria-label="Excludes float units" tabindex="0"><span class="info-icon-btn" aria-hidden="true">i</span></span>
                                 </div>
                             </div>
                             <!-- <div class="col-12 mt-2">
                                 <div class="financial-label">MGQP</div>
-                                <div class="financial-val fs-5 text-secondary mt-1">10,074.56</div>
+                                <div class="financial-val fs-2xl text-secondary mt-1">10,074.56</div>
                             </div> -->
                         </div>
                     </div>
 
                     <!-- Middle Column: Distribution & Consultant -->
-                    <div class="col-lg-4 border-end-lg px-lg-4">
-                        <div class="mb-3">
+                    <div class="col-lg-4 border-end-lg px-lg-5">
+                        <div class="mb-4">
                             <span class="financial-label">Distribution</span>
-                            <div class="fw-semibold text-dark fs-7 mt-1">Initial Investment</div>
+                            <div class="font-semibold text-dark fs-base mt-1">Initial Investment</div>
                         </div>
 
                         <div>
                             <span class="financial-label">Unit Trust Consultant</span>
-                            <div class="fw-bold text-primary fs-7 mt-1" id="detailUtcDisplay">WONG xxxx xxxxx 90000026
+                            <div class="font-bold text-primary fs-base mt-1" id="detailUtcDisplay">WONG xxxx xxxxx 90000026
                             </div>
                         </div>
                     </div>
 
                     <!-- Right Column: Direct Debit Authorisation (DDA) -->
-                    <div class="col-lg-3 ps-lg-4">
+                    <div class="col-lg-3 ps-lg-5">
                         <div class="dda-banner">
                             <div class="dda-title">Direct Debit Authorisation (DDA)</div>
                             <p class="dda-desc">You do not have DDA enrolled for this account</p>
@@ -263,15 +264,15 @@
 
 
             <!-- SECTION 1: Summary of Returns -->
-            <div class="border rounded-3 overflow-hidden mb-4 shadow-sm bg-white">
+            <div class="border radius-sm overflow-hidden mb-5 shadow-sm bg-surface">
                 <div class="accordion-header-custom" data-bs-toggle="collapse" data-bs-target="#collapseSummary"
                     aria-expanded="true" aria-controls="collapseSummary">
-                    <span class="fw-bold text-dark fs-7 d-flex align-items-center gap-2">
-                        Summary of Returns <span class="text-secondary fw-normal fs-8">as at 06 May 2026</span>
+                    <span class="font-bold text-dark fs-base d-flex align-items-center gap-2">
+                        Summary of Returns <span class="text-secondary font-normal fs-sm">as at 06 May 2026</span>
                     </span>
-                    <div class="d-flex align-items-center gap-3">
-                        <span class="fw-bold text-dark fs-8">MYR</span>
-                        <i class="iconoir-nav-arrow-up fs-5 text-dark accordion-icon transition-transform"
+                    <div class="d-flex align-items-center gap-4">
+                        <span class="font-bold text-dark fs-sm">MYR</span>
+                        <i class="iconoir-nav-arrow-up fs-2xl text-dark accordion-icon transition-transform"
                             aria-hidden="true"></i>
                     </div>
                 </div>
@@ -297,39 +298,39 @@
                             <span>Total Returns</span>
                             <span id="summaryTotalReturns">7.54</span>
                         </div>
-                        <div class="summary-row border-0 mt-3 align-items-start flex-column flex-sm-row gap-2">
+                        <div class="summary-row border-0 mt-4 align-items-start flex-column flex-sm-row gap-2">
                             <div>
-                                <span class="fw-bold text-dark">Unrealised Returns</span>
-                                <span class="text-muted fs-8 ms-2" id="summaryUnrealisedDesc">0.75% of Investment Cost
+                                <span class="font-bold text-dark">Unrealised Returns</span>
+                                <span class="text-muted fs-sm ms-2" id="summaryUnrealisedDesc">0.75% of Investment Cost
                                     of Holdings MYR 1,000.00</span>
                             </div>
-                            <span class="fw-bold text-dark fs-7" id="summaryUnrealisedReturns">7.54</span>
+                            <span class="font-bold text-dark fs-base" id="summaryUnrealisedReturns">7.54</span>
                         </div>
                         <div class="summary-row border-0 pb-0">
-                            <span class="fw-bold text-dark">Realised Returns</span>
-                            <span class="fw-bold text-dark fs-7" id="summaryRealisedReturns">0.00</span>
+                            <span class="font-bold text-dark">Realised Returns</span>
+                            <span class="font-bold text-dark fs-base" id="summaryRealisedReturns">0.00</span>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- SECTION 2: Account Transactions -->
-            <div class="border rounded-3 overflow-hidden mb-4 shadow-sm bg-white">
+            <div class="border radius-sm overflow-hidden mb-5 shadow-sm bg-surface">
                 <div class="accordion-header-custom" data-bs-toggle="collapse" data-bs-target="#collapseTransactions"
                     aria-expanded="true" aria-controls="collapseTransactions">
-                    <span class="fw-bold text-dark fs-7">Account Transactions</span>
-                    <div class="d-flex align-items-center gap-3">
-                        <span class="text-secondary fs-8 fw-semibold">Total Balance Units <strong class="text-dark"
+                    <span class="font-bold text-dark fs-base">Account Transactions</span>
+                    <div class="d-flex align-items-center gap-4">
+                        <span class="text-secondary fs-sm font-semibold">Total Balance Units <strong class="text-dark"
                                 id="txHeaderTotalUnits">974.69.00</strong></span>
-                        <i class="iconoir-nav-arrow-up fs-5 text-dark accordion-icon transition-transform"
+                        <i class="iconoir-nav-arrow-up fs-2xl text-dark accordion-icon transition-transform"
                             aria-hidden="true"></i>
                     </div>
                 </div>
                 <div class="collapse show" id="collapseTransactions">
                     <div class="accordion-body-custom">
-                        <div class="d-flex align-items-center gap-2 mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-5">
                             <select
-                                class="form-select w-auto fs-8 fw-semibold border rounded-3 py-2 ps-3 pe-5 shadow-sm pmo-border-dee2e6-variant">
+                                class="form-select w-auto fs-sm font-semibold border radius-sm py-2 ps-4 pe-7 shadow-sm border-color-line-subtle">
                                 <option>Current Month</option>
                                 <option>Past 6 Months</option>
                                 <option>Past 1 Year</option>
@@ -337,98 +338,90 @@
                                 <option>Past 3 Years</option>
                                 <option>Since Inception</option>
                             </select>
-                            <span class="bubble-info" data-bs-toggle="tooltip"
-                                title="Transactions submitted but not processed into your account are not reflected here"><i
-                                    class="iconoir-info-circle"></i></span>
+                            <span class="info-tooltip-wrapper" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Transactions submitted but not processed into your account are not reflected here" aria-label="Transactions submitted but not processed into your account are not reflected here" tabindex="0"><span class="info-icon-btn" aria-hidden="true">i</span></span>
                         </div>
 
-                        <div class="table-responsive pmo-table-frame">
+                        <div class="pmo-table-frame table-responsive">
                             <table class="pmo-data-table">
                                 <thead>
                                     <tr>
-                                        <th class="ps-4 py-3 text-start">Tran Date</th>
-                                        <th class="py-3 text-start">Description</th>
-                                        <th class="py-3 text-end">Paid/(Redeemed)<br>MYR</th>
-                                        <th class="py-3 text-end">Invested/(Received)<br>MYR</th>
-                                        <th class="py-3 text-end">Total Balance Units</th>
-                                        <th class="py-3 text-end">Price/Unit<br>MYR</th>
-                                        <th class="py-3 text-end">Sales/Switch Charge<br>MYR</th>
-                                        <th class="pe-4 py-3 text-end">GST/SST Charges<br>MYR</th>
+                                        <th class="pmo-table-date" scope="col">Tran Date</th>
+                                        <th class="pmo-table-text" scope="col">Description</th>
+                                        <th class="pmo-table-number" scope="col">Paid/(Redeemed)<br>MYR</th>
+                                        <th class="pmo-table-number" scope="col">Invested/(Received)<br>MYR</th>
+                                        <th class="pmo-table-number" scope="col">Total Balance Units</th>
+                                        <th class="pmo-table-number" scope="col">Price/Unit<br>MYR</th>
+                                        <th class="pmo-table-number" scope="col">Sales/Switch Charge<br>MYR</th>
+                                        <th class="pmo-table-number" scope="col">GST/SST Charges<br>MYR</th>
                                     </tr>
                                 </thead>
                                 <tbody id="txTableBody">
                                     <tr>
-                                        <td class="ps-4 py-3 text-start pmo-table-meta pmo-table-date">01/08/2026</td>
-                                        <td class="py-3 text-start pmo-table-meta">
+                                        <td class="pmo-table-date">01/08/2026</td>
+                                        <td class="pmo-table-text">
                                             <div class="d-flex align-items-center gap-1">
-                                                <span class="fw-semibold">AI</span>
-                                                <span class="bubble-info" data-bs-toggle="tooltip"
-                                                    aria-label="Additional Investment"
-                                                    data-bs-original-title="Additional Investment">
-                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                <span class="font-semibold">AI</span>
+                                                <span class="info-tooltip-wrapper"
+                                                    aria-label="Additional Investment" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Additional Investment" tabindex="0">
+                                                    <span class="info-icon-btn" aria-hidden="true">i</span>
                                                 </span>
                                             </div>
                                         </td>
-                                        <td class="py-3 text-end">74.56</td>
-                                        <td class="py-3 text-end">74.56</td>
-                                        <td class="py-3 text-end">
+                                        <td class="pmo-table-number">74.56</td>
+                                        <td class="pmo-table-number">74.56</td>
+                                        <td class="pmo-table-number">
                                             <div class="d-inline-flex align-items-center gap-1">
                                                 <span>889.02</span>
-                                                <span class="bubble-info" data-bs-toggle="tooltip"
-                                                    aria-label="Type of Units : Loaded"
-                                                    data-bs-original-title="Type of Units : Loaded">
-                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                <span class="info-tooltip-wrapper"
+                                                    aria-label="Type of Units : Loaded" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Type of Units : Loaded" tabindex="0">
+                                                    <span class="info-icon-btn" aria-hidden="true">i</span>
                                                 </span>
                                             </div>
                                         </td>
-                                        <td class="py-3 text-end">1.0337</td>
-                                        <td class="py-3 text-end">
+                                        <td class="pmo-table-number">1.0337</td>
+                                        <td class="pmo-table-number">
                                             <div class="d-inline-flex align-items-center gap-1">
                                                 <span>0.00</span>
-                                                <span class="bubble-info" data-bs-toggle="tooltip" aria-label="0%"
-                                                    data-bs-original-title="0%">
-                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                <span class="info-tooltip-wrapper" aria-label="0%" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="0%" tabindex="0">
+                                                    <span class="info-icon-btn" aria-hidden="true">i</span>
                                                 </span>
                                             </div>
                                         </td>
-                                        <td class="pe-4 py-3 text-end">0.00</td>
+                                        <td class="pmo-table-number">0.00</td>
                                     </tr>
 
                                     <tr>
-                                        <td class="ps-4 py-3 text-start pmo-table-meta pmo-table-date">20/08/2026</td>
-                                        <td class="py-3 text-start pmo-table-meta">
+                                        <td class="pmo-table-date">20/08/2026</td>
+                                        <td class="pmo-table-text">
                                             <div class="d-flex align-items-center gap-1">
-                                                <span class="fw-semibold">AI</span>
-                                                <span class="bubble-info" data-bs-toggle="tooltip"
-                                                    aria-label="Initial Investment"
-                                                    data-bs-original-title="Initial Investment">
-                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                <span class="font-semibold">AI</span>
+                                                <span class="info-tooltip-wrapper"
+                                                    aria-label="Initial Investment" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Initial Investment" tabindex="0">
+                                                    <span class="info-icon-btn" aria-hidden="true">i</span>
                                                 </span>
                                             </div>
                                         </td>
-                                        <td class="py-3 text-end">800.00</td>
-                                        <td class="py-3 text-end">730.00</td>
-                                        <td class="py-3 text-end">
+                                        <td class="pmo-table-number">800.00</td>
+                                        <td class="pmo-table-number">730.00</td>
+                                        <td class="pmo-table-number">
                                             <div class="d-inline-flex align-items-center gap-1">
                                                 <span>45.61</span>
-                                                <span class="bubble-info" data-bs-toggle="tooltip"
-                                                    aria-label="Type of Units : Loaded"
-                                                    data-bs-original-title="Type of Units : Loaded">
-                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                <span class="info-tooltip-wrapper"
+                                                    aria-label="Type of Units : Loaded" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="Type of Units : Loaded" tabindex="0">
+                                                    <span class="info-icon-btn" aria-hidden="true">i</span>
                                                 </span>
                                             </div>
                                         </td>
-                                        <td class="py-3 text-end">1.0337</td>
-                                        <td class="py-3 text-end">
+                                        <td class="pmo-table-number">1.0337</td>
+                                        <td class="pmo-table-number">
                                             <div class="d-inline-flex align-items-center gap-1">
                                                 <span>0.00</span>
-                                                <span class="bubble-info" data-bs-toggle="tooltip" aria-label="0%"
-                                                    data-bs-original-title="0%">
-                                                    <i class="iconoir-info-circle text-primary"></i>
+                                                <span class="info-tooltip-wrapper" aria-label="0%" data-pmo-tooltip="tooltip" data-pmo-tooltip-text="0%" tabindex="0">
+                                                    <span class="info-icon-btn" aria-hidden="true">i</span>
                                                 </span>
                                             </div>
                                         </td>
-                                        <td class="pe-4 py-3 text-end">0.00</td>
+                                        <td class="pmo-table-number">0.00</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -438,18 +431,18 @@
             </div>
 
             <!-- SECTION 3: Distribution -->
-            <div class="border rounded-3 overflow-hidden mb-4 shadow-sm bg-white">
+            <div class="border radius-sm overflow-hidden mb-5 shadow-sm bg-surface">
                 <div class="accordion-header-custom" data-bs-toggle="collapse" data-bs-target="#collapseDistribution"
                     aria-expanded="true" aria-controls="collapseDistribution">
-                    <span class="fw-bold text-dark fs-7">Distribution</span>
-                    <i class="iconoir-nav-arrow-up fs-5 text-dark accordion-icon transition-transform"
+                    <span class="font-bold text-dark fs-base">Distribution</span>
+                    <i class="iconoir-nav-arrow-up fs-2xl text-dark accordion-icon transition-transform"
                         aria-hidden="true"></i>
                 </div>
                 <div class="collapse show" id="collapseDistribution">
                     <div class="accordion-body-custom">
-                        <div class="mb-4">
+                        <div class="mb-5">
                             <select
-                                class="form-select w-auto fs-8 fw-semibold border rounded-3 py-2 ps-3 pe-5 shadow-sm pmo-border-dee2e6-variant">
+                                class="form-select w-auto fs-sm font-semibold border radius-sm py-2 ps-4 pe-7 shadow-sm border-color-line-subtle">
                                 <option>Past 1 Year</option>
                                 <option>Past 2 Years</option>
                                 <option>Past 3 Years</option>
@@ -457,28 +450,28 @@
                             </select>
                         </div>
 
-                        <div class="table-responsive pmo-table-frame">
+                        <div class="pmo-table-frame table-responsive">
                             <table class="pmo-data-table">
                                 <thead>
                                     <tr>
-                                        <th class="ps-4 py-3 text-start">Financial Year</th>
-                                        <th class="py-3 text-center">Distribution Date</th>
-                                        <th class="py-3 text-end">Distribution<br>(sen/unit)</th>
-                                        <th class="py-3 text-end">Distribution Amount<br>MYR</th>
-                                        <th class="py-3 text-center">Distribution Instruction</th>
-                                        <th class="pe-4 py-3 text-center">Type</th>
+                                        <th class="pmo-table-date" scope="col">Financial Year</th>
+                                        <th class="pmo-table-date" scope="col">Distribution Date</th>
+                                        <th class="pmo-table-number" scope="col">Distribution<br>(sen/unit)</th>
+                                        <th class="pmo-table-number" scope="col">Distribution Amount<br>MYR</th>
+                                        <th class="pmo-table-text" scope="col">Distribution Instruction</th>
+                                        <th class="pmo-table-text" scope="col">Type</th>
                                     </tr>
                                 </thead>
                                 <tbody id="distTableBody">
                                     <tr>
-                                        <td class="ps-4 py-3 text-start fw-bold text-dark">2026</td>
-                                        <td class="py-3 text-center pmo-table-meta pmo-table-date">30/08/2026</td>
-                                        <td class="py-3 text-end">0.30</td>
-                                        <td class="py-3 text-end fw-semibold text-dark">74.56</td>
-                                        <td class="py-3 text-center">
+                                        <td class="pmo-table-date">2026</td>
+                                        <td class="pmo-table-date">30/08/2026</td>
+                                        <td class="pmo-table-number">0.30</td>
+                                        <td class="pmo-table-number">74.56</td>
+                                        <td class="pmo-table-text">
                                             <span class="pmo-category-badge">Initial Investment</span>
                                         </td>
-                                        <td class="pe-4 py-3 text-center fw-semibold">FINAL</td>
+                                        <td class="pmo-table-text">FINAL</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -494,8 +487,6 @@
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
-                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
-                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
                     <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
                         rel="noopener">Terms And Conditions of Use</a>
@@ -510,7 +501,9 @@
                     <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
                         Berhad</a>
                 </div>
-                <div class="copyright-text fs-9">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
+                <div class="copyright-text fs-xs">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
                 </div>
             </div>
@@ -522,66 +515,66 @@
     <div id="pmoShellSidebarMount">
         <div class="offcanvas offcanvas-start custom-sidebar border-end-0 shadow" tabindex="-1" id="sidebarMenu"
             aria-labelledby="sidebarMenuLabel">
-            <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
-                <div class="d-flex justify-content-between align-items-center mb-3 w-100">
-                    <div class="d-flex align-items-center bg-white rounded-3 pmo-nav-item-spacing">
+            <div class="offcanvas-header border-0 pb-0 pt-5 align-items-stretch flex-column w-100">
+                <div class="d-flex justify-content-between align-items-center mb-4 w-100">
+                    <div class="d-flex align-items-center bg-surface radius-sm pmo-nav-item-spacing">
                         <img src="../images/pmo-logo-corporate.png" alt="PMO" height="36">
                     </div>
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
                         aria-label="Close" id="pmoShellSidebarCloseUt">
-                        <i class="iconoir-menu fs-4" aria-hidden="true"></i>
+                        <i class="iconoir-menu fs-3xl" aria-hidden="true"></i>
                     </button>
                 </div>
                 <div class="portal-sidebar-profile-card w-100 pmo-menu-heading-spacing">
-                    <h6 class="profile-name fs-7 fw-bold mb-1 pmo-menu-heading-label" id="sidebarMenuLabel">Ahmad Razak
+                    <h6 class="profile-name fs-base font-bold mb-1 pmo-menu-heading-label" id="sidebarMenuLabel">Ahmad Razak
                         bin Osman</h6>
-                    <div class="fs-8 text-muted fw-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
+                    <div class="fs-sm text-muted font-medium">Ativa Studio Solution SDN. BHD. (200901006231)</div>
                 </div>
             </div>
-            <div class="offcanvas-body pt-4">
+            <div class="offcanvas-body pt-5">
                 <ul class="nav flex-column sidebar-nav">
                     <!-- Section: Unit Trust -->
-                    <li class="sidebar-section-header px-3 mt-2 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                    <li class="sidebar-section-header px-4 mt-2 mb-2 text-uppercase fs-xs font-bold pmo-user-role-label">
                         Unit Trust (UT)</li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark"
                             href="../unit-trust/dashboard.html" id="pmoUtSideDash">
-                            <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark" src="../images/icon/home.svg"
+                            <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark" src="../images/icon/home.svg"
                                     width="20"></img></i>
-                            <span class="fw-medium">Dashboard</span>
+                            <span class="font-medium">Dashboard</span>
                         </a>
                     </li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark"
                             href="../unit-trust/view_account.html" id="pmoUtSideViewAcct">
-                            <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                            <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                     src="../images/icon/view-acccount.svg" width="20"></img></i> <span
-                                class="fw-medium">View Account</span>
+                                class="font-medium">View Account</span>
                         </a>
                     </li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#AuthoriseCollapse" role="button" aria-expanded="false"
                             aria-controls="AuthoriseCollapse" id="pmoUtSideAuthToggle">
                             <div class="d-flex align-items-center">
-                                <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                                <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                         src="../images/icon/authorise.svg" width="20"></img></i> <span
-                                    class="fw-medium">Authorise</span>
+                                    class="font-medium">Authorise</span>
                             </div>
                             <div class="d-flex align-items-center gap-1">
-                                <span class="badge bg-danger rounded-circle px-2 py-1 fs-9">5</span>
-                                <i class="iconoir-nav-arrow-down text-muted fs-7 transition-transform"
+                                <span class="badge bg-danger rounded-circle px-2 py-1 fs-xs">5</span>
+                                <i class="iconoir-nav-arrow-down text-muted fs-base transition-transform"
                                     aria-hidden="true"></i>
                             </div>
                         </a>
-                        <div class="collapse ps-4 mt-1" id="AuthoriseCollapse">
-                            <ul class="nav flex-column border-start ps-3 ms-2">
+                        <div class="collapse ps-5 mt-1" id="AuthoriseCollapse">
+                            <ul class="nav flex-column border-start ps-4 ms-2">
                                 <li class="nav-item mb-1"><a href="../unit-trust/authorise.html"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideAuthTopup">
                                         Top-Up Investment </a></li>
                                 <li class="nav-item mb-1"><a href="../unit-trust/authorise.html"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideAuthRedeem">
                                         Redemption </a>
                                 </li>
@@ -589,118 +582,118 @@
                         </div>
                     </li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#transactionEnquiryCollapse" role="button"
                             aria-expanded="false" aria-controls="transactionEnquiryCollapse" id="pmoUtSideTxnToggle">
                             <div class="d-flex align-items-center">
-                                <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                                <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                         src="../images/icon/transaction-history.svg" width="20"></img></i> <span
-                                    class="fw-medium">Transaction</span>
+                                    class="font-medium">Transaction</span>
                             </div>
-                            <i class="iconoir-nav-arrow-down text-muted fs-7 transition-transform"
+                            <i class="iconoir-nav-arrow-down text-muted fs-base transition-transform"
                                 aria-hidden="true"></i>
                         </a>
-                        <div class="collapse ps-4 mt-1" id="transactionEnquiryCollapse">
-                            <ul class="nav flex-column border-start ps-3 ms-2">
+                        <div class="collapse ps-5 mt-1" id="transactionEnquiryCollapse">
+                            <ul class="nav flex-column border-start ps-4 ms-2">
                                 <li class="nav-item mb-1"><a href="../unit-trust/transactions.html"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideTxnPast">Past Transactions</a></li>
                                 <li class="nav-item mb-1"><a href="../unit-trust/transactions.html?tab=pending"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideTxnPending">Pending Requests</a></li>
                                 <li class="nav-item mb-1"><a href="../unit-trust/transactions.html?tab=online"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideTxnOnline">Online Activities</a></li>
                             </ul>
                         </div>
                     </li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#statementCollapse" role="button" aria-expanded="false"
                             aria-controls="statementCollapse" id="pmoUtSideStmtToggle">
                             <div class="d-flex align-items-center">
-                                <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                                <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                         src="../images/icon/statement.svg" width="20"></img></i> <span
-                                    class="fw-medium">Statement</span>
+                                    class="font-medium">Statement</span>
                             </div>
                             <div class="d-flex align-items-center gap-2">
                                 <span
-                                    class="badge bg-secondary bg-opacity-25 text-dark rounded-pill px-2 py-1 fs-9 fw-bold">NEW</span>
-                                <i class="iconoir-nav-arrow-down text-muted fs-7 transition-transform"
+                                    class="badge bg-secondary bg-opacity-25 text-dark radius-pill px-2 py-1 fs-xs font-bold">NEW</span>
+                                <i class="iconoir-nav-arrow-down text-muted fs-base transition-transform"
                                     aria-hidden="true"></i>
                             </div>
                         </a>
-                        <div class="collapse ps-4 mt-1" id="statementCollapse">
-                            <ul class="nav flex-column border-start ps-3 ms-2">
+                        <div class="collapse ps-5 mt-1" id="statementCollapse">
+                            <ul class="nav flex-column border-start ps-4 ms-2">
                                 <li class="nav-item mb-1"><a href="../unit-trust/statements.html?tab=transactions"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmt1">Transactions</a></li>
                                 <li class="nav-item mb-1"><a href="../unit-trust/statements.html?tab=annual"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmt2">Annual/Interim</a></li>
                                 <li class="nav-item mb-1"><a href="../unit-trust/statements.html?tab=tax"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmtTax">Tax Voucher</a></li>
                                 <li class="nav-item mb-1"><a href="../unit-trust/statements.html?tab=fund"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmt3">Fund Reports</a></li>
                                 <li class="nav-item mb-1"><a href="../unit-trust/statements.html?tab=einv"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmt4">e-Invoice</a></li>
                                 <li class="nav-item mb-1"><a href="../unit-trust/statements.html?tab=inv"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmt5">Invoice</a></li>
                             </ul>
                         </div>
                     </li>
 
                     <!-- Section: EOP -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                    <li class="sidebar-section-header px-4 mt-5 mb-2 text-uppercase fs-xs font-bold pmo-user-role-label">
                         Employer Online (EOP)</li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../eop/dashboard.html"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark" href="../eop/dashboard.html"
                             id="eopSideHome">
-                            <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark" src="../images/icon/home.svg"
+                            <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark" src="../images/icon/home.svg"
                                     width="20"></img></i>
-                            <span class="fw-medium">Dashboard</span>
+                            <span class="font-medium">Dashboard</span>
                         </a>
                     </li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#eopSidebarContribCollapse" role="button"
                             aria-expanded="false" aria-controls="eopSidebarContribCollapse"
                             id="eopSidebarContribToggle">
                             <div class="d-flex align-items-center">
-                                <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                                <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                         src="../images/icon/contribution.svg" width="20"></img></i>
-                                <span class="fw-medium">Contributions</span>
+                                <span class="font-medium">Contributions</span>
                             </div>
-                            <i class="iconoir-nav-arrow-down text-muted fs-7 transition-transform"
+                            <i class="iconoir-nav-arrow-down text-muted fs-base transition-transform"
                                 aria-hidden="true"></i>
                         </a>
-                        <div class="collapse ps-4 mt-1" id="eopSidebarContribCollapse">
-                            <ul class="nav flex-column border-start ps-3 ms-2">
+                        <div class="collapse ps-5 mt-1" id="eopSidebarContribCollapse">
+                            <ul class="nav flex-column border-start ps-4 ms-2">
                                 <li class="nav-item mb-1">
-                                    <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                    <a class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         href="../eop/contribution.html" id="eopSideMake">Make Contribution</a>
                                 </li>
                                 <li class="nav-item mb-1">
-                                    <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                    <a class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         href="../eop/upload.html" id="eopSideUpload">Upload Contribution</a>
                                 </li>
                                 <li class="nav-item mb-1">
-                                    <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
+                                    <a class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/authorise.html" id="eopSideAuthorise">
                                         <span>Authorise Contribution</span>
-                                        <span class="badge bg-danger rounded-pill fs-10" id="eopNavBadgeAuth">3</span>
+                                        <span class="badge bg-danger radius-pill fs-xs" id="eopNavBadgeAuth">3</span>
                                     </a>
                                 </li>
                                 <li class="nav-item mb-1">
-                                    <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark d-flex align-items-center justify-content-between"
+                                    <a class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark d-flex align-items-center justify-content-between"
                                         href="../eop/payment.html" id="eopSidePayment">
                                         <span>Make Payment</span>
                                         <span
-                                            class="badge rounded-pill fs-10 fw-bold eop-pending-pay-badge pmo-profile-avatar"
+                                            class="badge radius-pill fs-xs font-bold eop-pending-pay-badge pmo-profile-avatar"
                                             id="eopNavBadgePay">2</span>
                                     </a>
                                 </li>
@@ -708,28 +701,28 @@
                         </div>
                     </li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#eopSidebarRecordsCollapse" role="button"
                             aria-expanded="false" aria-controls="eopSidebarRecordsCollapse"
                             id="eopSidebarRecordsToggle">
                             <div class="d-flex align-items-center">
-                                <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                                <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                         src="../images/icon/transaction-history.svg" width="20"></img></i>
-                                <span class="fw-medium">Transactions</span>
+                                <span class="font-medium">Transactions</span>
                             </div>
-                            <i class="iconoir-nav-arrow-down text-muted fs-7 transition-transform"
+                            <i class="iconoir-nav-arrow-down text-muted fs-base transition-transform"
                                 aria-hidden="true"></i>
                         </a>
-                        <div class="collapse ps-4 mt-1" id="eopSidebarRecordsCollapse">
-                            <ul class="nav flex-column border-start ps-3 ms-2">
+                        <div class="collapse ps-5 mt-1" id="eopSidebarRecordsCollapse">
+                            <ul class="nav flex-column border-start ps-4 ms-2">
                                 <li class="nav-item mb-1">
-                                    <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                    <a class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         href="../eop/transactions.html" id="eopSideTxnPast">
                                         Past Transaction
                                     </a>
                                 </li>
                                 <li class="nav-item mb-1">
-                                    <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                    <a class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         href="../eop/transactions.html?tab=pending" id="eopSideTxnPending">
                                         Pending Transaction
                                     </a>
@@ -738,29 +731,29 @@
                         </div>
                     </li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#eopSidebarStmtCollapse" role="button" aria-expanded="false"
                             aria-controls="eopSidebarStmtCollapse" id="eopSidebarStmtToggle">
                             <div class="d-flex align-items-center">
-                                <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                                <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                         src="../images/icon/statement.svg" width="20"></img></i>
-                                <span class="fw-medium">Statements</span>
+                                <span class="font-medium">Statements</span>
                             </div>
-                            <i class="iconoir-nav-arrow-down text-muted fs-7 transition-transform"
+                            <i class="iconoir-nav-arrow-down text-muted fs-base transition-transform"
                                 aria-hidden="true"></i>
                         </a>
-                        <div class="collapse ps-4 mt-1" id="eopSidebarStmtCollapse">
-                            <ul class="nav flex-column border-start ps-3 ms-2">
+                        <div class="collapse ps-5 mt-1" id="eopSidebarStmtCollapse">
+                            <ul class="nav flex-column border-start ps-4 ms-2">
                                 <li class="nav-item mb-1">
-                                    <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                    <a class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         href="../eop/statements.html" id="eopSideStmt"> Contribution Statements</a>
                                 </li>
                                 <li class="nav-item mb-1">
-                                    <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                    <a class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         href="../eop/statements.html?tab=einv" id="eopSideEinv">e-Invoice</a>
                                 </li>
                                 <li class="nav-item mb-1">
-                                    <a class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                    <a class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         href="../eop/statements.html?tab=inv" id="eopSideInv">Invoice</a>
                                 </li>
                             </ul>
@@ -768,59 +761,59 @@
                     </li>
 
                     <!-- Section: Analysis -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                    <li class="sidebar-section-header px-4 mt-5 mb-2 text-uppercase fs-xs font-bold pmo-user-role-label">
                         Analysis</li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark"
                             href="../analytics/unit-trust.html" id="pmoSideUtAnalytics">
-                            <i class="fs-5 me-3 text-dark" aria-hidden="true"><img clas="fs-5 me-3 text-dark"
+                            <i class="fs-2xl me-4 text-dark" aria-hidden="true"><img clas="fs-2xl me-4 text-dark"
                                     src="../images/icon/unit-trust.svg" width="20"></img></i> <span
-                                class="fw-medium">Unit Trust Analytics</span>
+                                class="font-medium">Unit Trust Analytics</span>
                         </a>
                     </li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../analytics/eop.html"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark" href="../analytics/eop.html"
                             id="pmoSideEopAnalytics">
-                            <i class="fs-5 me-3 text-dark" aria-hidden="true"><img clas="fs-5 me-3 text-dark"
-                                    src="../images/icon/prs.svg" width="20"></img></i> <span class="fw-medium">PRS
+                            <i class="fs-2xl me-4 text-dark" aria-hidden="true"><img clas="fs-2xl me-4 text-dark"
+                                    src="../images/icon/prs.svg" width="20"></img></i> <span class="font-medium">PRS
                                 Analytics</span>
                         </a>
                     </li>
 
                     <!-- Section: System -->
-                    <li class="sidebar-section-header px-3 mt-4 mb-2 text-uppercase fs-9 fw-bold pmo-user-role-label">
+                    <li class="sidebar-section-header px-4 mt-5 mb-2 text-uppercase fs-xs font-bold pmo-user-role-label">
                         System</li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#settingsCollapse" role="button" aria-expanded="false"
                             aria-controls="settingsCollapse" id="pmoSideSettingsToggle">
                             <div class="d-flex align-items-center">
-                                <i class="fs-5 me-3 text-dark" aria-hidden="true"><img clas="fs-5 me-3 text-dark"
+                                <i class="fs-2xl me-4 text-dark" aria-hidden="true"><img clas="fs-2xl me-4 text-dark"
                                         src="../images/icon/setting.svg" width="20"></img></i> <span
-                                    class="fw-medium">Settings</span>
+                                    class="font-medium">Settings</span>
                             </div>
-                            <i class="iconoir-nav-arrow-down text-muted fs-7 transition-transform"
+                            <i class="iconoir-nav-arrow-down text-muted fs-base transition-transform"
                                 aria-hidden="true"></i>
                         </a>
-                        <div class="collapse ps-4 mt-1" id="settingsCollapse">
-                            <ul class="nav flex-column border-start ps-3 ms-2">
+                        <div class="collapse ps-5 mt-1" id="settingsCollapse">
+                            <ul class="nav flex-column border-start ps-4 ms-2">
                                 <li class="nav-item mb-1"><a href="../unit-trust/settings.html#profile"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoSideSettingsProfile">Corporate & Personal Profile</a></li>
                                 <li class="nav-item mb-1"><a href="../unit-trust/settings.html#agent"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoSideSettingsAgent">Servicing UTC/PRC</a></li>
                                 <li class="nav-item mb-1"><a href="../unit-trust/settings.html#password"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoSideSettingsPassword">Change Password</a></li>
                             </ul>
                         </div>
                     </li>
                     <li class="nav-item mb-1">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../index.html"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark" href="../index.html"
                             id="pmoSideLogout">
-                            <i class="fs-5 me-3 text-dark" aria-hidden="true"><img clas="fs-5 me-3 text-dark"
-                                    src="../images/icon/logout.svg" width="20"></img></i> <span class="fw-medium">Log
+                            <i class="fs-2xl me-4 text-dark" aria-hidden="true"><img clas="fs-2xl me-4 text-dark"
+                                    src="../images/icon/logout.svg" width="20"></img></i> <span class="font-medium">Log
                                 Out</span>
                         </a>
                     </li>
@@ -875,14 +868,6 @@
         // Initialize interactions for the fixed sample account
         document.addEventListener('DOMContentLoaded', function () {
             // Initialize all Bootstrap tooltips
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-            tooltipTriggerList.forEach(function (tooltipTriggerEl) {
-                let options = {};
-                if (tooltipTriggerEl.tagName === 'TD') {
-                    options.offset = [0, -10];
-                }
-                new bootstrap.Tooltip(tooltipTriggerEl, options);
-            });
 
             // Re-align chevron icons when collapse events trigger
             const collapsibles = document.querySelectorAll('.collapse');

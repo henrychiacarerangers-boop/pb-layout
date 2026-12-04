@@ -94,10 +94,27 @@ function selfTest() {
     assert.equal(check('.x{color:red}.x:where(.pmo-auth-shell,.pmo-auth-shell *){color:blue}').length, 0, 'A restricted later rule cannot replace a global earlier rule');
     console.log('10 CSS parser/cascade safety checks passed.');
 }
-function audit(root) {
+function audit(root, selectedPortals = portals) {
     const results = [];
-    for (const portal of portals) {
+    for (const portal of selectedPortals) {
         const directory = path.join(root, portal, 'css');
+        if (portal === 'PMO corporate') {
+            const master = parse(fs.readFileSync(path.join(directory, 'master-pmb-style.css'), 'utf8'));
+            const masterTokens = new Set();
+            css.walk(master, { visit: 'Declaration', enter(node) {
+                if (node.property.startsWith('--')) masterTokens.add(node.property);
+            } });
+            const ownership = [], redundant = [];
+            for (const name of ['before-login.css', 'after-login.css']) {
+                const ast = parse(fs.readFileSync(path.join(directory, name), 'utf8'));
+                css.walk(ast, { visit: 'Declaration', enter(node) {
+                    if (masterTokens.has(node.property)) ownership.push({ file: name, line: node.loc.start.line, reason: 'Master foundation token redefined: ' + node.property });
+                } });
+                redundant.push(...redundantDeclarations([{ name, ast }]).map(issue => ({ ...issue, entry: name })));
+            }
+            results.push({ portal, ownership, redundant });
+            continue;
+        }
         const sheets = Object.fromEntries(['design.css', 'before-login.css', 'after-login.css', 'core.css']
             .filter(name => fs.existsSync(path.join(directory, name)))
             .map(name => [name, { name, ast: parse(fs.readFileSync(path.join(directory, name), 'utf8')) }]));
@@ -124,7 +141,9 @@ if (require.main === module) {
     else {
         const arg = process.argv.indexOf('--root');
         const root = arg < 0 ? path.resolve(__dirname, '..') : path.resolve(process.argv[arg + 1]);
-        const results = audit(root);
+        const portalArg = process.argv.indexOf('--portal');
+        const selected = portalArg < 0 ? portals : [process.argv[portalArg + 1]];
+        const results = audit(root, selected);
         console.log(JSON.stringify(results.map(({ portal, ownership, redundant }) => ({ portal, ownershipIssues: ownership.length, redundantDeclarations: redundant.length, examples: [...ownership, ...redundant].slice(0, 8) })), null, 2));
         process.exitCode = results.some(result => result.ownership.length || result.redundant.length) ? 1 : 0;
     }

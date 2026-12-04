@@ -1,5 +1,7 @@
 # 各网站独立 CSS 结构
 
+> 2026-11-30：PMO Corporate 改用本地原始 `master-pmb-style.css` → before-login.css 或 after-login.css。Master CSS 不允许修改；custom table 与 tooltip 定位适配均在业务文件内。原 Corporate design/core/table-system 已移除，其他网站不在本轮修改范围。详见 [Corporate 当前规范](../../PMO%20corporate/css/README.md)。以下原有加载结构为历史记录。
+
 更新日期：2026-11-02。按用户最新要求，每个网站都有自己的 design.css 和 core.css，采用 PMO Corporate 的加载结构，不跨网站引用 CSS。
 
 ## 当前入口

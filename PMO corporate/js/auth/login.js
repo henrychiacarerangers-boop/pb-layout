@@ -125,37 +125,37 @@ function injectAlertBanner() {
     if (document.getElementById("pmoAlertBanner")) return;
 
     const bannerHtml = `
-        <div class="alert-banner py-2 bg-danger text-white text-center position-relative" id="pmoAlertBanner" style="z-index: 1050; width: 100%; color: #ffffff !important; background-color: #d3112b !important;">
-            <div class="container-fluid px-5" style="color: #ffffff !important;">
-                <div id="alertCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" style="color: #ffffff !important;">
-                    <div class="carousel-inner" style="color: #ffffff !important;">
-                        <div class="carousel-item active" style="color: #ffffff !important;">
-                            <small class="fw-medium" style="color: #ffffff !important;">
-                                <i class="iconoir-warning-triangle me-2 align-middle" style="color: #ffffff !important;"></i>
+        <div class="alert-banner py-2 bg-danger text-surface text-center position-relative" id="pmoAlertBanner" style="z-index: 1050; width: 100%; color: var(--surface) !important; background-color: var(--brand-primary) !important;">
+            <div class="container-fluid px-7" style="color: var(--surface) !important;">
+                <div id="alertCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" style="color: var(--surface) !important;">
+                    <div class="carousel-inner" style="color: var(--surface) !important;">
+                        <div class="carousel-item active" style="color: var(--surface) !important;">
+                            <small class="font-medium" style="color: var(--surface) !important;">
+                                <i class="iconoir-warning-triangle me-2 align-middle" style="color: var(--surface) !important;"></i>
                                 We'll be carrying out system maintenance of Public Mutual's online services on 15/03/2026, 12:00am-08:00am. Stay tuned!
                             </small>
                         </div>
-                        <div class="carousel-item" style="color: #ffffff !important;">
-                            <small class="fw-medium" style="color: #ffffff !important;">
-                                <i class="iconoir-info-circle me-2 align-middle" style="color: #ffffff !important;"></i>
+                        <div class="carousel-item" style="color: var(--surface) !important;">
+                            <small class="font-medium" style="color: var(--surface) !important;">
+                                <i class="iconoir-info-circle me-2 align-middle" style="color: var(--surface) !important;"></i>
                                 Notice: Never share your User ID, Password or TAC/OTP with anyone, including Public Mutual staff.
                             </small>
                         </div>
-                        <div class="carousel-item" style="color: #ffffff !important;">
-                            <small class="fw-medium" style="color: #ffffff !important;">
-                                <i class="iconoir-graph-up me-2 align-middle" style="color: #ffffff !important;"></i>
+                        <div class="carousel-item" style="color: var(--surface) !important;">
+                            <small class="font-medium" style="color: var(--surface) !important;">
+                                <i class="iconoir-graph-up me-2 align-middle" style="color: var(--surface) !important;"></i>
                                 Explore our latest Shariah-Compliant and Equity Funds now open for subscription.
                             </small>
                         </div>
                     </div>
-                    <button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#alertCarousel" data-bs-slide="prev" style="width: 30px; border: none; background: transparent; position: absolute; left: 15px; top: 0; bottom: 0; color: #ffffff !important;">
-                        <i class="iconoir-nav-arrow-left text-white fs-6" style="color: #ffffff !important;"></i>
+                    <button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#alertCarousel" data-bs-slide="prev" style="width: 30px; border: none; background: transparent; position: absolute; left: 15px; top: 0; bottom: 0; color: var(--surface) !important;">
+                        <i class="iconoir-nav-arrow-left text-surface fs-lg" style="color: var(--surface) !important;"></i>
                     </button>
-                    <button class="carousel-control-next d-none d-md-flex" type="button" data-bs-target="#alertCarousel" data-bs-slide="next" style="width: 30px; border: none; background: transparent; position: absolute; right: 45px; top: 0; bottom: 0; color: #ffffff !important;">
-                        <i class="iconoir-nav-arrow-right text-white fs-6" style="color: #ffffff !important;"></i>
+                    <button class="carousel-control-next d-none d-md-flex" type="button" data-bs-target="#alertCarousel" data-bs-slide="next" style="width: 30px; border: none; background: transparent; position: absolute; right: 45px; top: 0; bottom: 0; color: var(--surface) !important;">
+                        <i class="iconoir-nav-arrow-right text-surface fs-lg" style="color: var(--surface) !important;"></i>
                     </button>
                 </div>
-                <button type="button" class="btn-close btn-close-white position-absolute end-0 top-50 translate-middle-y me-3" aria-label="Close" onclick="document.getElementById('pmoAlertBanner').style.display='none'" style="box-shadow: none; border: none; background-color: transparent; color: #ffffff !important;"></button>
+                <button type="button" class="btn-close btn-close-white position-absolute end-0 top-50 translate-middle-y me-4" aria-label="Close" onclick="document.getElementById('pmoAlertBanner').style.display='none'" style="box-shadow: none; border: none; background-color: transparent; color: var(--surface) !important;"></button>
             </div>
         </div>
     `;

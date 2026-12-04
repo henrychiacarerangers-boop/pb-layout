@@ -15,27 +15,27 @@ test('every Corporate page uses exactly one of the two business stylesheets', ()
     assert.ok(pages.length >= 28);
     for (const page of pages) {
         const links = stylesheets(readFileSync(page, 'utf8'));
-        assert.deepEqual(links.map(link => basename(link)), [...vendors, 'design.css', relative(portal, page).includes('/') ? 'after-login.css' : 'before-login.css', 'core.css'], relative(portal, page));
+        assert.deepEqual(links.map(link => basename(link)), [...vendors, 'master-pmb-style.css', /^(?:unit-trust|eop|analytics)[/]/.test(relative(portal, page)) ? 'after-login.css' : 'before-login.css'], relative(portal, page));
         assert.equal(links.length, new Set(links).size);
         for (const link of links) assert.ok(existsSync(resolve(dirname(page), link)), 'Missing CSS: ' + link);
     }
 });
 
-test('shared design and core are defined once outside the page layouts', () => {
-    for (const name of ['design.css', 'core.css', 'before-login.css', 'after-login.css']) {
+test('Master foundations are defined once outside the business layouts', () => {
+    for (const name of ['master-pmb-style.css', 'before-login.css', 'after-login.css']) {
         const css = readFileSync(join(portal, 'css', name), 'utf8');
         assert.doesNotMatch(css, /@import\s/);
-        if (name === 'design.css') assert.match(css, /--brand-navy\s*:/);
+        if (name === 'master-pmb-style.css') assert.match(css, /--brand-navy\s*:/);
         else assert.doesNotMatch(css, /--brand-navy\s*:/);
-        if (name === 'core.css') assert.match(css, /\.pmo-button\s*\{/);
-        if (name.endsWith('-login.css')) assert.doesNotMatch(css, /\.pmo-button\s*\{/);
+        if (name === 'after-login.css') assert.match(css, /\.pmo-button\s*\{/);
+        if (name === 'before-login.css') assert.match(css, /\.btn\s*\{/);
     }
 });
 
-test('only the four intended layers, vendor dependencies, and externally-used table stylesheet remain', () => {
-    const expected = [...vendors, 'design.css', 'core.css', 'before-login.css', 'after-login.css', 'table-system.css'].sort();
+test('only Master, two business layouts and vendor dependencies remain', () => {
+    const expected = [...vendors, 'master-pmb-style.css', 'before-login.css', 'after-login.css'].sort();
     assert.deepEqual(walk(join(portal, 'css'), '.css').map(p => relative(join(portal, 'css'), p)).sort(), expected);
-    const sharedCore = readFileSync(join(portal, 'css/core.css'), 'utf8');
+    const sharedCore = readFileSync(join(portal, 'css/after-login.css'), 'utf8');
     assert.match(sharedCore, /\.pmo-data-table\b/);
     assert.doesNotMatch(sharedCore, /@import\s/);
 });
@@ -44,6 +44,7 @@ test('no production HTML still links to the removed CSS layers', () => {
     for (const page of pages) {
         for (const link of stylesheets(readFileSync(page, 'utf8'))) {
             assert.doesNotMatch(link, /css\/(?:app|auth|shared)\//);
+            assert.doesNotMatch(link, /css\/(?:design|core|table-system)\.css$/);
         }
     }
 });

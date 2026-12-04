@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => {
             btnSpinner.classList.add('d-none');
             btnText.textContent = 'Authorised!';
-            agreeBtn.style.backgroundColor = '#198754';
+            agreeBtn.style.backgroundColor = 'var(--success)';
 
             setTimeout(() => {
                 window.location.href = 'unit-trust/dashboard.html';

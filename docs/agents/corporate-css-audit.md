@@ -1,5 +1,7 @@
 # Corporate PMO CSS 使用审查
 
+> 2026-11-30 更新：Corporate 当前入口为 vendors → `css/master-pmb-style.css` → `css/before-login.css` 或 `css/after-login.css`。旧 design.css、core.css、table-system.css 已移除。所有基础 token 和表格组件由 Master 定义；以下多层结构均为历史记录。当前规范见 `PMO corporate/css/README.md`。
+
 > 当前结构（按最新要求）：共用层只有 `css/design.css` 和 `css/core.css`；登录前／后文件只保留各自页面布局，不再重复包含完整公共层。base/developer 不再单独存在。28 页共 70 个状态已完成计算样式对比，当前文件职责见 `PMO corporate/css/README.md`。下列两份完整业务文件及多入口结构是历史记录。
 
 > 最新结构：按用户要求进一步合并为 `css/before-login.css` 和 `css/after-login.css`，原 auth/app/shared 与独立业务样式共 15 份已删除。Bootstrap、Montserrat、Iconoir 和被其他门户引用的 table-system.css 保留。28 页、70 个状态的最终计算样式与合并前一致；四项入口及依赖检查通过。以下旧结构和数量是历史审查记录，当前分布以 `PMO corporate/css/README.md` 为准。

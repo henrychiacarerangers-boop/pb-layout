@@ -12,19 +12,17 @@
     <!-- Iconoir Icons -->
     <link rel="stylesheet" href="../css/iconoir.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/master-pmb-style.css">
     <link rel="stylesheet" href="../css/after-login.css">
-    <link rel="stylesheet" href="../css/core.css">
-
     <link rel="icon" type="image/png" href="../images/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="../images/favicon/favicon.svg" />
     <link rel="shortcut icon" href="../images/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png" />
-    <link rel="manifest" href="../images/favicon/site.webmanifest" />
 
+    <script src="../js/pmo-tooltips.js" defer></script>
 </head>
 
-<body data-pmo-page="unit-trust/settings" class="bg-light d-flex flex-column min-vh-100" data-pmo-shell="true"
+<body data-pmo-page="unit-trust/settings" class="bg-surface-subtle d-flex flex-column min-vh-100" data-pmo-shell="true"
     data-pmo-portal="ut" data-pmo-base="..">
 
     <!-- Top Landing Section -->
@@ -35,15 +33,15 @@
         <div class="pmo-shell-topnav-bleed w-100">
             <div id="pmoShellTopNavMount">
                 <header class="top-nav pmo-shell-dashboard-topnav w-100">
-                    <div class="container-fluid px-3 px-md-4 py-2">
+                    <div class="container-fluid px-4 px-md-5 py-2">
                         <nav class="navbar navbar-expand-lg bg-transparent p-0 shadow-none rounded-0 align-items-center w-100"
                             aria-label="Portal primary">
                             <div class="d-flex align-items-center justify-content-between w-100 position-relative">
-                                <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center gap-4">
                                     <button class="btn btn-link border-0 p-0 text-decoration-none" type="button"
                                         data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu"
                                         aria-controls="sidebarMenu" id="pmoShellBtnOpenSidebarUt">
-                                        <i class="iconoir-menu fs-4 text-dark" aria-hidden="true"></i>
+                                        <i class="iconoir-menu fs-3xl text-dark" aria-hidden="true"></i>
                                     </button>
                                     <a class="navbar-brand d-flex align-items-center m-0 p-0" href="dashboard.html"
                                         id="pmoShellBrandUt">
@@ -54,61 +52,62 @@
                                     </a>
                                 </div>
                                 <div
-                                    class="d-none d-lg-flex align-items-center gap-2 gap-md-3 position-absolute start-50 translate-middle-x">
+                                    class="d-none d-lg-flex align-items-center gap-2 gap-md-4 position-absolute start-50 translate-middle-x">
                                     <a href="dashboard.html"
-                                        class="nav-pill active-pill d-flex align-items-center px-4 py-2 rounded-pill text-decoration-none"
+                                        class="nav-pill active-pill d-flex align-items-center px-5 py-2 radius-pill text-decoration-none"
                                         id="pmoShellPillUt">
-                                        <span class="fs-8 fw-bold text-dark">Unit Trust</span>
+                                        <span class="fs-sm font-bold text-dark">Unit Trust</span>
 
                                     </a>
                                     <a href="../eop/dashboard.html"
-                                        class="nav-pill d-flex align-items-center px-4 py-2 rounded-pill text-decoration-none border bg-light text-muted"
+                                        class="nav-pill d-flex align-items-center px-5 py-2 radius-pill text-decoration-none border bg-surface-subtle text-muted"
                                         id="pmoShellPillEopFromUt">
-                                        <span class="fs-8 fw-semibold text-dark">Employer Online Portal (EOP)</span>
+                                        <span class="fs-sm font-semibold text-dark">Employer Online Portal (EOP)</span>
 
                                     </a>
                                     <a href="../analytics/unit-trust.html"
-                                        class="nav-pill d-flex align-items-center px-4 py-2 rounded-pill text-decoration-none border bg-light text-muted"
+                                        class="nav-pill d-flex align-items-center px-5 py-2 radius-pill text-decoration-none border bg-surface-subtle text-muted"
                                         id="pmoShellPillAnalyticsFromUt">
-                                        <span class="fs-8 fw-semibold text-dark">Analytics</span>
+                                        <span class="fs-sm font-semibold text-dark">Analytics</span>
                                     </a>
                                 </div>
                                 <div class="dropdown">
                                     <button
-                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 pmo-shadow-none"
+                                        class="btn btn-link p-0 border-0 text-decoration-none dropdown-toggle-no-caret pmo-user-dropdown-btn d-flex align-items-center gap-2 shadow-none"
                                         type="button" id="userMenuDropdown" data-bs-toggle="dropdown"
                                         aria-expanded="false">
-                                        <div class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
+                                        <div class="bg-surface-subtle rounded-circle d-flex align-items-center justify-content-center pmo-size-35px-by-35px"
                                             aria-hidden="true">
-                                            <i class="iconoir-user fs-5 text-dark"></i>
+                                            <i class="iconoir-user fs-2xl text-dark"></i>
                                         </div>
 
-                                        <i class="iconoir-nav-arrow-down fs-7 ms-1 align-middle" aria-hidden="true"></i>
+                                        <i class="iconoir-nav-arrow-down fs-base ms-1 align-middle"
+                                            aria-hidden="true"></i>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-4 p-2 mt-2 fs-8 animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg radius-lg p-2 mt-2 fs-sm animate slideIn pmo-user-dropdown-menu pmo-min-width-200px"
                                         aria-labelledby="userMenuDropdown">
                                         <li
-                                            class="dropdown-header text-muted fw-bold fs-9 text-uppercase px-3 py-1 border-bottom">
+                                            class="dropdown-header text-muted font-bold fs-xs text-uppercase px-4 py-1 border-bottom">
                                             Account Settings</li>
                                         <li>
-                                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 px-3 py-2 mt-1 pmo-user-dropdown-item"
+                                            <a class="dropdown-item radius-sm d-flex align-items-center gap-2 px-4 py-2 mt-1 pmo-user-dropdown-item"
                                                 href="settings.html" id="dropLnkProfile">
-                                                <i class="iconoir-user fs-6"></i> User Profile Details
+                                                <i class="iconoir-user fs-lg"></i> User Profile Details
                                             </a>
                                         </li>
                                         <li>
-                                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 px-3 py-2 pmo-user-dropdown-item"
+                                            <a class="dropdown-item radius-sm d-flex align-items-center gap-2 px-4 py-2 pmo-user-dropdown-item"
                                                 href="settings.html#password" id="dropLnkPassword">
-                                                <i class="iconoir-lock fs-6"></i> Change Password
+                                                <i class="iconoir-lock fs-lg"></i> Change Password
                                             </a>
                                         </li>
                                         <li>
                                             <hr class="dropdown-divider my-1">
                                         </li>
                                         <li>
-                                            <a class="dropdown-item rounded-3 d-flex align-items-center gap-2 text-danger px-3 py-2 pmo-user-dropdown-item"
+                                            <a class="dropdown-item radius-sm d-flex align-items-center gap-2 text-danger px-4 py-2 pmo-user-dropdown-item"
                                                 href="../index.html" id="dropLnkLogout">
-                                                <i class="iconoir-log-out fs-6"></i> Log Out
+                                                <i class="iconoir-log-out fs-lg"></i> Log Out
                                             </a>
                                         </li>
                                     </ul>
@@ -121,45 +120,55 @@
         </div>
 
         <!-- Header Section: keep settings aligned with the compact portal pages -->
-        <header class="dashboard-header text-white pt-0 pb-0 position-relative z-1 pmo-background-transparent">
+        <header class="dashboard-header text-surface pt-0 pb-0 position-relative z-1 bg-transparent">
             <div class="container pt-0 pb-0 position-relative z-1">
-                <ul class="pmo-primary-nav nav dashboard-tabs border-0 flex-nowrap overflow-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="dashboard.html">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="view_account.html">View Account</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="authorise.html">Authorise </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="transactions.html">Transactions</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="statements.html">Statements</a>
-                    </li>
 
+                <ul class="pmo-primary-nav dashboard-tabs border-0 flex-nowrap overflow-auto">
+                    <li class="nav-item">
+                        <a class="pmo-primary-nav__link nav-link" href="dashboard.html"><i
+                                class="fs-2xl me-2 text-dark" aria-hidden="true"><img
+                                    src="../images/icon/home.svg" width="20" alt=""></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pmo-primary-nav__link nav-link" href="view_account.html"><i
+                                class="fs-2xl me-2 text-dark" aria-hidden="true"><img
+                                    src="../images/icon/view-acccount.svg" width="20" alt=""></i>View Account</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pmo-primary-nav__link nav-link" href="authorise.html"><i
+                                class="fs-2xl me-2 text-dark" aria-hidden="true"><img
+                                    src="../images/icon/authorise.svg" width="20" alt=""></i>Authorise</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pmo-primary-nav__link nav-link" href="transactions.html"><i
+                                class="fs-2xl me-2 text-dark" aria-hidden="true"><img
+                                    src="../images/icon/transaction-history.svg" width="20" alt=""></i>Transactions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="pmo-primary-nav__link nav-link" href="statements.html"><i
+                                class="fs-2xl me-2 text-dark" aria-hidden="true"><img
+                                    src="../images/icon/statement.svg" width="20" alt=""></i>Statements</a>
+                    </li>
                 </ul>
             </div>
         </header>
     </div>
 
     <!-- Main Dashboard Content -->
-    <main class="dashboard-content py-4">
+    <main class="dashboard-content py-5">
         <div class="container">
             <!-- Title Section -->
-            <div class="mb-4">
-                <h2 class="fw-bold text-dark fs-3 mb-1 pmo-card-inline-title">Profile Information</h2>
+            <div class="mb-5">
+                <h2 class="font-bold text-dark fs-4xl mb-1 pmo-card-inline-title">Profile Information</h2>
             </div>
 
             <div id="alertMount"></div>
 
             <!-- Card with Tabs (Styled like Analytics & Statement Pages) -->
-            <div class="card border-0 shadow-sm rounded-4 bg-white mb-4 p-4">
+            <div class="card border-0 shadow-sm radius-lg bg-surface mb-5 p-5">
                 <!-- View Tab Links -->
-                <div class="border-bottom pb-3 mb-4">
-                    <div class="d-flex align-items-center gap-4 flex-wrap mt-2 mt-md-0" role="tablist">
+                <div class="border-bottom pb-4 mb-5">
+                    <div class="d-flex align-items-center gap-5 flex-wrap mt-2 mt-md-0" role="tablist">
                         <a href="#" class="view-tab active d-flex align-items-center gap-2" id="profile-tab"
                             data-bs-toggle="tab" data-bs-target="#profile" role="tab" aria-controls="profile"
                             aria-selected="true">
@@ -185,35 +194,37 @@
 
                             <!-- Column 1: Corporate Details -->
                             <div class="col-lg-6">
-                                <div class="pmo-consultant-card border rounded-4 h-100 p-4">
+                                <div class="pmo-consultant-card border radius-lg h-100 p-5">
                                     <h4 class="profile-section-title pb-2 border-bottom">
-                                        <i class="iconoir-building fs-5 text-dark"></i> Company Details
+                                        <i class="iconoir-building fs-2xl text-dark"></i> Company Details
                                     </h4>
 
                                     <div class="profile-label">Company Name</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold" id="lblCompanyName">
+                                    <div class="profile-value profile-value-view text-dark font-bold"
+                                        id="lblCompanyName">
                                         Ativa Studio Solution SDN. BHD. (200901006231)</div>
                                     <div class="profile-value-edit d-none">
                                         <input type="text"
-                                            class="form-control rounded-3 py-2 fs-8 fw-bold text-dark mb-3"
+                                            class="form-control radius-sm py-2 fs-sm font-bold text-dark mb-4"
                                             id="inputCompanyName"
                                             value="Ativa Studio Solution SDN. BHD. (200901006231)">
                                     </div>
 
                                     <div class="profile-label">Company Registration No.</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold" id="lblCompanyReg">
+                                    <div class="profile-value profile-value-view text-dark font-bold"
+                                        id="lblCompanyReg">
                                         112312323233</div>
                                     <div class="profile-value-edit d-none">
                                         <input type="text"
-                                            class="form-control rounded-3 py-2 fs-8 fw-bold text-dark mb-3"
+                                            class="form-control radius-sm py-2 fs-sm font-bold text-dark mb-4"
                                             id="inputCompanyReg" value="112312323233">
                                     </div>
 
                                     <div class="profile-label">Nature of Business</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold"
+                                    <div class="profile-value profile-value-view text-dark font-bold"
                                         id="lblCompanyNature">FINANCIAL/INSURANCE</div>
                                     <div class="profile-value-edit d-none">
-                                        <select class="form-select rounded-3 py-2 fs-8 fw-semibold text-dark mb-3"
+                                        <select class="form-select radius-sm py-2 fs-sm font-semibold text-dark mb-4"
                                             id="inputCompanyNature">
                                             <option value="FINANCIAL/INSURANCE" selected>FINANCIAL/INSURANCE</option>
                                             <option value="IT/TECHNOLOGY">IT/TECHNOLOGY</option>
@@ -224,10 +235,10 @@
                                     </div>
 
                                     <div class="profile-label">Purpose of Transaction</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold"
+                                    <div class="profile-value profile-value-view text-dark font-bold"
                                         id="lblCompanyPurpose">RETIREMENT/INVESTMENT</div>
                                     <div class="profile-value-edit d-none">
-                                        <select class="form-select rounded-3 py-2 fs-8 fw-semibold text-dark mb-3"
+                                        <select class="form-select radius-sm py-2 fs-sm font-semibold text-dark mb-4"
                                             id="inputCompanyPurpose">
                                             <option value="RETIREMENT/INVESTMENT" selected>RETIREMENT/INVESTMENT
                                             </option>
@@ -238,10 +249,10 @@
                                     </div>
 
                                     <div class="profile-label">Source of Funds</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold"
+                                    <div class="profile-value profile-value-view text-dark font-bold"
                                         id="lblCompanyFunds">CORPORATE REVENUES</div>
                                     <div class="profile-value-edit d-none">
-                                        <select class="form-select rounded-3 py-2 fs-8 fw-semibold text-dark mb-3"
+                                        <select class="form-select radius-sm py-2 fs-sm font-semibold text-dark mb-4"
                                             id="inputCompanyFunds">
                                             <option value="CORPORATE REVENUES" selected>CORPORATE REVENUES</option>
                                             <option value="SHAREHOLDERS LOAN">SHAREHOLDERS LOAN</option>
@@ -250,10 +261,10 @@
                                     </div>
 
                                     <div class="profile-label">Source of Wealth</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold"
+                                    <div class="profile-value profile-value-view text-dark font-bold"
                                         id="lblCompanyWealth">BUSINESS OPERATIONS</div>
                                     <div class="profile-value-edit d-none">
-                                        <select class="form-select rounded-3 py-2 fs-8 fw-semibold text-dark mb-3"
+                                        <select class="form-select radius-sm py-2 fs-sm font-semibold text-dark mb-4"
                                             id="inputCompanyWealth">
                                             <option value="BUSINESS OPERATIONS" selected>BUSINESS OPERATIONS</option>
                                             <option value="ACCUMULATED SURPLUS">ACCUMULATED SURPLUS</option>
@@ -262,25 +273,25 @@
                                     </div>
 
                                     <div class="profile-label">Office Address</div>
-                                    <div class="profile-value profile-value-view profile-value-address text-dark fw-bold"
+                                    <div class="profile-value profile-value-view profile-value-address text-dark font-bold"
                                         id="lblCompanyAddress">
                                         MENARXXXXXXXXXXXXXXXX<br>
                                         NO.78XXXXXXXXXXXXXXXXX<br>
                                         50200
                                     </div>
                                     <div class="profile-value-edit d-none">
-                                        <textarea class="form-control rounded-3 py-2 fs-8 fw-semibold text-dark mb-3"
+                                        <textarea class="form-control radius-sm py-2 fs-sm font-semibold text-dark mb-4"
                                             id="inputCompanyAddress" rows="3">MENARXXXXXXXXXXXXXXXX
                                             NO.78XXXXXXXXXXXXXXXXX50200
                                         </textarea>
                                     </div>
 
                                     <div class="profile-label">Telephone No. (Office)</div>
-                                    <div class="profile-value profile-value-view fw-semibold text-dark fw-bold"
+                                    <div class="profile-value profile-value-view font-semibold text-dark font-bold"
                                         id="lblCompanyPhone">018-9019203990</div>
                                     <div class="profile-value-edit d-none">
                                         <input type="text"
-                                            class="form-control rounded-3 py-2 fs-8 fw-bold text-dark mb-3"
+                                            class="form-control radius-sm py-2 fs-sm font-bold text-dark mb-4"
                                             id="inputCompanyPhone" value="018-9019203990">
                                     </div>
                                 </div>
@@ -288,121 +299,124 @@
 
                             <!-- Column 2: Authorised Representative Profile -->
                             <div class="col-lg-6">
-                                <div class="border rounded-4 h-100 p-4">
+                                <div class="border radius-lg h-100 p-5">
                                     <h4 class="profile-section-title pb-2 border-bottom">
-                                        <i class="iconoir-user fs-5 text-dark"></i> User ID
+                                        <i class="iconoir-user fs-2xl text-dark"></i> User ID
                                     </h4>
 
                                     <div class="profile-label">Full Name (As Per IC/ID)</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold" id="lblUserName">
+                                    <div class="profile-value profile-value-view text-dark font-bold" id="lblUserName">
                                         Ahmad Razak bin Osman</div>
                                     <div class="profile-value-edit d-none">
                                         <input type="text"
-                                            class="form-control rounded-3 py-2 fs-8 fw-bold text-dark mb-3"
+                                            class="form-control radius-sm py-2 fs-sm font-bold text-dark mb-4"
                                             id="inputUserName" value="Ahmad Razak bin Osman">
                                     </div>
 
                                     <div class="profile-label">Identification No. (IC)</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold" id="lblUserIC">
+                                    <div class="profile-value profile-value-view text-dark font-bold" id="lblUserIC">
                                         850821145231</div>
                                     <div class="profile-value-edit d-none">
                                         <input type="text"
-                                            class="form-control rounded-3 py-2 fs-8 fw-bold text-dark mb-3"
+                                            class="form-control radius-sm py-2 fs-sm font-bold text-dark mb-4"
                                             id="inputUserIC" value="850821145231">
                                     </div>
 
                                     <div class="profile-label">Designation / Role</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold" id="lblUserRoles">
-                                        <div class="mb-1.5">
+                                    <div class="profile-value profile-value-view text-dark font-bold" id="lblUserRoles">
+                                        <div class="mb-2">
                                             <span
-                                                class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill fs-10 px-2 py-0.5 fw-semibold pmo-letter-spacing-0-3px">Unit
+                                                class="badge bg-secondary bg-opacity-10 text-secondary border border-color-text-secondary border-opacity-25 radius-pill fs-xs px-2 py-1 font-semibold pmo-letter-spacing-0-3px">Unit
                                                 Trust</span>
-                                            <span class="ms-1.5 fs-8 text-dark fw-medium" id="lblUtRole">Both (Inputter
+                                            <span class="ms-2 fs-sm text-dark font-medium" id="lblUtRole">Both (Inputter
                                                 & Authoriser)</span>
                                         </div>
                                         <div>
                                             <span
-                                                class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill fs-10 px-2 py-0.5 fw-semibold pmo-letter-spacing-0-3px">EOP
+                                                class="badge bg-secondary bg-opacity-10 text-secondary border border-color-text-secondary border-opacity-25 radius-pill fs-xs px-2 py-1 font-semibold pmo-letter-spacing-0-3px">EOP
                                                 Portal</span>
-                                            <span class="ms-1.5 fs-8 text-dark fw-medium" id="lblEopRole">Download only,
+                                            <span class="ms-2 fs-sm text-dark font-medium" id="lblEopRole">Download
+                                                only,
                                                 Authorise only</span>
                                         </div>
                                     </div>
-                                    <div class="profile-value-edit d-none mb-3">
-                                        <div class="border rounded-3 p-3 bg-light mb-3">
-                                            <label class="form-label text-secondary fs-9 fw-bold mb-2">UNIT TRUST USER
+                                    <div class="profile-value-edit d-none mb-4">
+                                        <div class="border radius-sm p-4 bg-surface-subtle mb-4">
+                                            <label class="form-label text-secondary fs-xs font-bold mb-2">UNIT TRUST
+                                                USER
                                                 ROLE</label>
                                             <div class="form-check mb-1">
                                                 <input class="form-check-input" type="radio" name="inputUtRole"
                                                     id="utRoleInputter" value="Inputter">
-                                                <label class="form-check-label fs-8 fw-semibold text-dark"
+                                                <label class="form-check-label fs-sm font-semibold text-dark"
                                                     for="utRoleInputter">Inputter</label>
                                             </div>
                                             <div class="form-check mb-1">
                                                 <input class="form-check-input" type="radio" name="inputUtRole"
                                                     id="utRoleAuthoriser" value="Authoriser">
-                                                <label class="form-check-label fs-8 fw-semibold text-dark"
+                                                <label class="form-check-label fs-sm font-semibold text-dark"
                                                     for="utRoleAuthoriser">Authoriser</label>
                                             </div>
                                             <div class="form-check">
                                                 <input class="form-check-input" type="radio" name="inputUtRole"
                                                     id="utRoleBoth" value="Both" checked>
-                                                <label class="form-check-label fs-8 fw-semibold text-dark"
+                                                <label class="form-check-label fs-sm font-semibold text-dark"
                                                     for="utRoleBoth">Both (Inputter & Authoriser)</label>
                                             </div>
                                         </div>
 
-                                        <div class="border rounded-3 p-3 bg-light">
-                                            <label class="form-label text-secondary fs-9 fw-bold mb-2">EOP USER
+                                        <div class="border radius-sm p-4 bg-surface-subtle">
+                                            <label class="form-label text-secondary fs-xs font-bold mb-2">EOP USER
                                                 ROLE</label>
                                             <div class="form-check mb-1">
                                                 <input class="form-check-input" type="checkbox" name="inputEopRole"
                                                     id="eopRoleDownload" value="Download only" checked>
-                                                <label class="form-check-label fs-8 fw-semibold text-dark"
+                                                <label class="form-check-label fs-sm font-semibold text-dark"
                                                     for="eopRoleDownload">Download only</label>
                                             </div>
                                             <div class="form-check mb-1">
                                                 <input class="form-check-input" type="checkbox" name="inputEopRole"
                                                     id="eopRoleUpload" value="Upload only">
-                                                <label class="form-check-label fs-8 fw-semibold text-dark"
+                                                <label class="form-check-label fs-sm font-semibold text-dark"
                                                     for="eopRoleUpload">Upload only</label>
                                             </div>
                                             <div class="form-check mb-1">
                                                 <input class="form-check-input" type="checkbox" name="inputEopRole"
                                                     id="eopRoleAuthorise" value="Authorise only" checked>
-                                                <label class="form-check-label fs-8 fw-semibold text-dark"
+                                                <label class="form-check-label fs-sm font-semibold text-dark"
                                                     for="eopRoleAuthorise">Authorise only</label>
                                             </div>
                                             <div class="form-check mb-1">
                                                 <input class="form-check-input" type="checkbox" name="inputEopRole"
                                                     id="eopRolePayment" value="Make Payment only">
-                                                <label class="form-check-label fs-8 fw-semibold text-dark"
+                                                <label class="form-check-label fs-sm font-semibold text-dark"
                                                     for="eopRolePayment">Make Payment only</label>
                                             </div>
                                             <div class="form-check">
                                                 <input class="form-check-input" type="checkbox" name="inputEopRole"
                                                     id="eopRoleAdmin" value="Admin">
-                                                <label class="form-check-label fs-8 fw-semibold text-dark"
+                                                <label class="form-check-label fs-sm font-semibold text-dark"
                                                     for="eopRoleAdmin">Admin</label>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div class="profile-label">Mobile No.</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold" id="lblUserMobile">
+                                    <div class="profile-value profile-value-view text-dark font-bold"
+                                        id="lblUserMobile">
                                         XXX46XXXXX8 (Ext: 3230)</div>
                                     <div class="profile-value-edit d-none">
                                         <input type="text"
-                                            class="form-control rounded-3 py-2 fs-8 fw-bold text-dark mb-3"
+                                            class="form-control radius-sm py-2 fs-sm font-bold text-dark mb-4"
                                             id="inputUserMobile" value="XXX46XXXXX8 (Ext: 3230)">
                                     </div>
 
                                     <div class="profile-label">Corporate Email</div>
-                                    <div class="profile-value profile-value-view text-dark fw-bold" id="lblUserEmail">
+                                    <div class="profile-value profile-value-view text-dark font-bold" id="lblUserEmail">
                                         h*********0@g***l.com</div>
                                     <div class="profile-value-edit d-none">
                                         <input type="text"
-                                            class="form-control rounded-3 py-2 fs-8 fw-bold text-dark mb-3"
+                                            class="form-control radius-sm py-2 fs-sm font-bold text-dark mb-4"
                                             id="inputUserEmail" value="h*********0@g***l.com">
                                     </div>
 
@@ -412,18 +426,19 @@
 
                             <!-- Column 3: Document Upload (Visible only in edit mode) -->
                             <div class="col-12 d-none" id="uploadDocSection">
-                                <div class="border border-dashed border-danger rounded-4 p-4 text-center bg-light">
+                                <div
+                                    class="border border-dashed border-color-danger radius-lg p-5 text-center bg-surface-subtle">
                                     <div class="d-flex justify-content-center mb-2">
-                                        <i class="iconoir-upload fs-1 text-danger"></i>
+                                        <i class="iconoir-upload fs-hero text-danger"></i>
                                     </div>
-                                    <h5 class="fw-bold text-dark fs-7">Submit Supporting Document</h5>
-                                    <p class="text-muted fs-8 mb-3">Updating company details or user roles requires
+                                    <h5 class="font-bold text-dark fs-base">Submit Supporting Document</h5>
+                                    <p class="text-muted fs-sm mb-4">Updating company details or user roles requires
                                         statutory verification. Board Resolution or Authorization Letter.</p>
                                     <div class="d-flex justify-content-center align-items-center gap-2">
-                                        <a id="supportingDoc" class="btn btn-outline-dark rounded-pill fs-8" role="link"
+                                        <a id="supportingDoc" class="btn btn-outline-dark radius-pill fs-sm" role="link"
                                             tabindex="0" data-inert-file-action>Choose File</a>
                                     </div>
-                                    <div class="text-success fs-9 fw-semibold mt-2 d-none" id="docUploadSuccess">
+                                    <div class="text-success fs-xs font-semibold mt-2 d-none" id="docUploadSuccess">
                                         <i class="iconoir-check-circle-solid align-middle me-1"></i> Document selected!
                                     </div>
                                 </div>
@@ -438,58 +453,58 @@
 
                             <!-- Column 1: Unit Trust Consultant (UTC) -->
                             <div class="col-lg-6">
-                                <div class="border rounded-4 h-100 p-4">
-                                    <div class="d-flex align-items-center gap-3 pb-3 border-bottom mb-4">
+                                <div class="border radius-lg h-100 p-5">
+                                    <div class="d-flex align-items-center gap-4 pb-4 border-bottom mb-5">
 
                                         <div>
                                             <div
-                                                class="badge pmo-service-badge border rounded-pill fs-10 px-2.5 py-1 fw-bold mb-1 pmo-letter-spacing-0-5px">
+                                                class="badge pmo-service-badge border radius-pill fs-xs px-3 py-1 font-bold mb-1 pmo-letter-spacing-0-5px">
                                                 Unit Trust
                                                 Consultant (UTC)</div>
-                                            <h4 class="fw-bold text-dark fs-5 mb-0">WONG KAH WEI</h4>
+                                            <h4 class="font-bold text-dark fs-2xl mb-0">WONG KAH WEI</h4>
                                         </div>
                                     </div>
 
                                     <div class="pmo-consultant-body row g-3">
                                         <div class="col-sm-6">
                                             <div class="profile-label">SA Number</div>
-                                            <div class="profile-value text-dark fw-bold mb-0">90000026</div>
+                                            <div class="profile-value text-dark font-bold mb-0">90000026</div>
                                         </div>
                                         <div class="col-sm-6">
                                             <div class="profile-label">SA Risk Level</div>
                                             <div class="profile-value mb-0">
                                                 <span
-                                                    class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 rounded-pill fs-9 px-2 py-1 fw-bold text-dark">Category
+                                                    class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 radius-pill fs-xs px-2 py-1 font-bold text-dark">Category
                                                     1</span>
                                             </div>
                                         </div>
 
                                         <div class="pmo-consultant-contact col-12">
                                             <div class="profile-label mb-2">Contact Consultant</div>
-                                            <div class="d-flex flex-column gap-2.5">
+                                            <div class="d-flex flex-column gap-3">
                                                 <div class="d-flex align-items-center gap-2">
                                                     <div
-                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
-                                                        <i class="iconoir-mail text-secondary fs-6"></i>
+                                                        class="bg-surface-subtle rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
+                                                        <i class="iconoir-mail text-secondary fs-lg"></i>
                                                     </div>
                                                     <a href="mailto:wong.kw@publicmutual.com.my"
-                                                        class="fs-8 text-decoration-none fw-semibold text-dark">wong.kw@publicmutual.com.my</a>
+                                                        class="fs-sm text-decoration-none font-semibold text-dark">wong.kw@publicmutual.com.my</a>
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2">
                                                     <div
-                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
-                                                        <i class="iconoir-phone text-secondary fs-6"></i>
+                                                        class="bg-surface-subtle rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
+                                                        <i class="iconoir-phone text-secondary fs-lg"></i>
                                                     </div>
-                                                    <span class="fs-8 fw-semibold text-dark">Mobile: +6012-345
+                                                    <span class="fs-sm font-semibold text-dark">Mobile: +6012-345
                                                         6789</span>
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2">
                                                     <div
-                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
-                                                        <i class="iconoir-whatsapp text-secondary fs-6"></i>
+                                                        class="bg-surface-subtle rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
+                                                        <i class="iconoir-whatsapp text-secondary fs-lg"></i>
                                                     </div>
                                                     <a href="https://wa.me/60123456789" target="_blank"
-                                                        class="fs-8 fw-semibold text-primary text-decoration-underline">WhatsApp:
+                                                        class="fs-sm font-semibold text-primary text-decoration-underline">WhatsApp:
                                                         +6012-345 6789</a>
                                                 </div>
                                             </div>
@@ -500,15 +515,15 @@
 
                             <!-- Column 2: Private Retirement Scheme Consultant (PRC) -->
                             <div class="col-lg-6">
-                                <div class="pmo-consultant-card border rounded-4 h-100 p-4">
-                                    <div class="d-flex align-items-center gap-3 pb-3 border-bottom mb-4">
+                                <div class="pmo-consultant-card border radius-lg h-100 p-5">
+                                    <div class="d-flex align-items-center gap-4 pb-4 border-bottom mb-5">
 
                                         <div>
                                             <div
-                                                class="badge pmo-service-badge border rounded-pill fs-10 px-2.5 py-1 fw-bold mb-1 pmo-letter-spacing-0-5px">
+                                                class="badge pmo-service-badge border radius-pill fs-xs px-3 py-1 font-bold mb-1 pmo-letter-spacing-0-5px">
                                                 PRS Consultant
                                                 (PRC)</div>
-                                            <h4 class="fw-bold text-dark fs-5 mb-0">NOR AZMAN BIN AHMAD</h4>
+                                            <h4 class="font-bold text-dark fs-2xl mb-0">NOR AZMAN BIN AHMAD</h4>
                                         </div>
                                     </div>
 
@@ -516,30 +531,30 @@
 
                                         <div class="pmo-consultant-contact col-12">
                                             <div class="profile-label mb-2">Contact Consultant</div>
-                                            <div class="d-flex flex-column gap-2.5">
+                                            <div class="d-flex flex-column gap-3">
                                                 <div class="d-flex align-items-center gap-2">
                                                     <div
-                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
-                                                        <i class="iconoir-mail text-secondary fs-6"></i>
+                                                        class="bg-surface-subtle rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
+                                                        <i class="iconoir-mail text-secondary fs-lg"></i>
                                                     </div>
                                                     <a href="mailto:norazman.ahmad@publicmutual.com.my"
-                                                        class="fs-8 text-decoration-none fw-semibold text-dark">norazman.ahmad@publicmutual.com.my</a>
+                                                        class="fs-sm text-decoration-none font-semibold text-dark">norazman.ahmad@publicmutual.com.my</a>
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2">
                                                     <div
-                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
-                                                        <i class="iconoir-phone text-secondary fs-6"></i>
+                                                        class="bg-surface-subtle rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
+                                                        <i class="iconoir-phone text-secondary fs-lg"></i>
                                                     </div>
-                                                    <span class="fs-8 fw-semibold text-dark">Mobile: +6019-876
+                                                    <span class="fs-sm font-semibold text-dark">Mobile: +6019-876
                                                         5432</span>
                                                 </div>
                                                 <div class="d-flex align-items-center gap-2">
                                                     <div
-                                                        class="bg-light rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
-                                                        <i class="iconoir-whatsapp text-secondary fs-6"></i>
+                                                        class="bg-surface-subtle rounded-circle d-flex align-items-center justify-content-center pmo-size-32px-by-32px-height">
+                                                        <i class="iconoir-whatsapp text-secondary fs-lg"></i>
                                                     </div>
                                                     <a href="https://wa.me/60198765432" target="_blank"
-                                                        class="fs-8 fw-semibold text-primary text-decoration-underline">WhatsApp:
+                                                        class="fs-sm font-semibold text-primary text-decoration-underline">WhatsApp:
                                                         +6019-876 5432</a>
                                                 </div>
                                             </div>
@@ -549,33 +564,33 @@
                             </div>
 
                             <!-- Fund Holdings Mapping Section -->
-                            <div class="col-12 mt-4">
+                            <div class="col-12 mt-5">
                                 <div class="row g-4">
                                     <div class="col-lg-6">
-                                        <div class="border rounded-4 p-4 h-100">
-                                            <h4 class="profile-section-title pb-2 border-bottom mb-3">
-                                                <i class="iconoir-coins fs-5 text-dark"></i> Funds under WONG KAH WEI
+                                        <div class="p-5 h-100">
+                                            <h4 class="profile-section-title pb-2 border-bottom mb-4">
+                                                <i class="iconoir-coins fs-2xl text-dark"></i> Funds under WONG KAH WEI
                                             </h4>
-                                            <p class="text-muted fs-8 mb-3">Servicing Unit Trust Consultant (UTC)</p>
-                                            <div class="table-responsive pmo-table-frame">
+                                            <p class="text-muted fs-sm mb-4">Servicing Unit Trust Consultant (UTC)</p>
+                                            <div class="pmo-table-frame table-responsive">
                                                 <table class="pmo-data-table">
                                                     <thead>
                                                         <tr>
-                                                            <th class="ps-4 py-3">Fund Name</th>
+                                                            <th class="pmo-table-text" scope="col">Fund Name</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td class="ps-4">PB FIXED INCOME FUND</td>
+                                                            <td class="pmo-table-text">PB FIXED INCOME FUND</td>
                                                         </tr>
                                                         <tr>
-                                                            <td class="ps-4">PUBLIC e-CASH DEPOSIT FUND - Class B</td>
+                                                            <td class="pmo-table-text">PUBLIC e-CASH DEPOSIT FUND - Class B</td>
                                                         </tr>
                                                         <tr>
-                                                            <td class="ps-4">PB CASH PLUS FUND</td>
+                                                            <td class="pmo-table-text">PB CASH PLUS FUND</td>
                                                         </tr>
                                                         <tr>
-                                                            <td class="ps-4">PB CASH MANAGEMENT FUND - CLASS B</td>
+                                                            <td class="pmo-table-text">PB CASH MANAGEMENT FUND - CLASS B</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -584,18 +599,19 @@
                                     </div>
 
                                     <div class="col-lg-6">
-                                        <div class="border rounded-4 p-4 h-100">
-                                            <h4 class="profile-section-title pb-2 border-bottom mb-3">
-                                                <i class="iconoir-coins fs-5 text-dark"></i> Funds under NOR AZMAN BIN
+                                        <div class="border radius-lg p-5 h-100">
+                                            <h4 class="profile-section-title pb-2 border-bottom mb-4">
+                                                <i class="iconoir-coins fs-2xl text-dark"></i> Funds under NOR AZMAN BIN
                                                 AHMAD
                                             </h4>
-                                            <p class="text-muted fs-8 mb-3">Servicing PRS Consultant (PRC)</p>
+                                            <p class="text-muted fs-sm mb-4">Servicing PRS Consultant (PRC)</p>
                                             <div
-                                                class="pmo-fund-empty-state border rounded-3 bg-light p-4 text-center d-flex flex-column justify-content-center align-items-center">
-                                                <i class="iconoir-folder-minus fs-2 text-secondary mb-2"></i>
-                                                <div class="fw-semibold text-dark fs-8">No PRC-serviced funds assigned
+                                                class="pmo-fund-empty-state border radius-sm bg-surface-subtle p-5 text-center d-flex flex-column justify-content-center align-items-center">
+                                                <i class="iconoir-folder-minus fs-4xl text-secondary mb-2"></i>
+                                                <div class="font-semibold text-dark fs-sm">No PRC-serviced funds
+                                                    assigned
                                                 </div>
-                                                <p class="text-muted fs-9 mb-0 mt-1">The funds listed in this account
+                                                <p class="text-muted fs-xs mb-0 mt-1">The funds listed in this account
                                                     are currently mapped to the UTC consultant.</p>
                                             </div>
                                         </div>
@@ -608,82 +624,84 @@
 
                     <!-- Tab 2: Change Password -->
                     <div class="tab-pane fade" id="password" role="tabpanel" aria-labelledby="password-tab">
-                        <div class="row g-4 py-4">
+                        <div class="row g-4 py-5">
                             <!-- Left Side: Password Form Card -->
                             <div class="col-lg-7">
-                                <div class="border rounded-4 p-4 h-100">
-                                    <h4 class="profile-section-title pb-2 border-bottom mb-4">
-                                        <i class="iconoir-lock fs-5 text-dark"></i> Change Password
+                                <div class="border radius-lg p-5 h-100">
+                                    <h4 class="profile-section-title pb-2 border-bottom mb-5">
+                                        <i class="iconoir-lock fs-2xl text-dark"></i> Change Password
                                     </h4>
 
                                     <!-- Alert Success Placeholders -->
                                     <div id="passwordAlert"
-                                        class="alert alert-success alert-dismissible fade show d-none rounded-3 fs-8 fw-medium"
+                                        class="alert alert-success alert-dismissible fade show d-none radius-sm fs-sm font-medium"
                                         role="alert">
-                                        <i class="iconoir-check-circle fs-6 me-2 align-middle"></i> Password updated
+                                        <i class="iconoir-check-circle fs-lg me-2 align-middle"></i> Password updated
                                         successfully!
-                                        <button type="button" class="btn-close fs-9" data-bs-dismiss="alert"
+                                        <button type="button" class="btn-close fs-xs" data-bs-dismiss="alert"
                                             aria-label="Close"></button>
                                     </div>
 
                                     <form id="changePasswordForm">
                                         <!-- Current Password -->
-                                        <div class="mb-4">
+                                        <div class="mb-5">
                                             <label for="currentPassword"
-                                                class="form-label fs-8 fw-bold text-secondary">Current Password</label>
+                                                class="form-label fs-sm font-bold text-secondary">Current
+                                                Password</label>
                                             <div class="input-group">
                                                 <input type="password"
-                                                    class="form-control py-2.5 fs-8 fw-semibold border-end-0 pmo-border-top-left-radius-8px"
+                                                    class="form-control py-3 fs-sm font-semibold border-end-0 pmo-border-top-left-radius-8px"
                                                     id="currentPassword" placeholder="Enter current password" required>
                                                 <button
-                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-3 pmo-border-top-left-radius-0px"
+                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-4 pmo-border-top-left-radius-0px"
                                                     type="button">
-                                                    <i class="iconoir-eye fs-6"></i>
+                                                    <i class="iconoir-eye fs-lg"></i>
                                                 </button>
                                             </div>
                                         </div>
 
                                         <!-- New Password -->
-                                        <div class="mb-4">
-                                            <label for="newPassword" class="form-label fs-8 fw-bold text-secondary">New
+                                        <div class="mb-5">
+                                            <label for="newPassword"
+                                                class="form-label fs-sm font-bold text-secondary">New
                                                 Password</label>
                                             <div class="input-group">
                                                 <input type="password"
-                                                    class="form-control py-2.5 fs-8 fw-semibold border-end-0 pmo-border-top-left-radius-8px"
+                                                    class="form-control py-3 fs-sm font-semibold border-end-0 pmo-border-top-left-radius-8px"
                                                     id="newPassword" placeholder="Enter new password" required>
                                                 <button
-                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-3 pmo-border-top-left-radius-0px"
+                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-4 pmo-border-top-left-radius-0px"
                                                     type="button">
-                                                    <i class="iconoir-eye fs-6"></i>
+                                                    <i class="iconoir-eye fs-lg"></i>
                                                 </button>
                                             </div>
 
                                             <!-- Interactive Password Rules List -->
-                                            <div class="mt-3 p-3 bg-light rounded-3">
-                                                <div class="fs-9 fw-bold text-secondary text-uppercase mb-2">Password
+                                            <div class="mt-4 p-4 bg-surface-subtle radius-sm">
+                                                <div class="fs-xs font-bold text-secondary text-uppercase mb-2">Password
                                                     Requirements:</div>
-                                                <ul class="list-unstyled d-flex flex-column gap-2 fs-9 mb-0 ps-0 text-muted"
+                                                <ul class="list-unstyled d-flex flex-column gap-2 fs-xs mb-0 ps-0 text-muted"
                                                     id="passwordRulesList">
                                                     <li class="d-flex align-items-center gap-2" id="rule-case">
                                                         <i
-                                                            class="iconoir-info-circle fs-7 text-secondary me-1 align-middle"></i>
+                                                            class="iconoir-info-circle fs-base text-secondary me-1 align-middle"></i>
                                                         <span>Mixture of both upper and lower case letters</span>
                                                     </li>
                                                     <li class="d-flex align-items-center gap-2" id="rule-number">
                                                         <i
-                                                            class="iconoir-info-circle fs-7 text-secondary me-1 align-middle"></i>
+                                                            class="iconoir-info-circle fs-base text-secondary me-1 align-middle"></i>
                                                         <span>Numeric characters (e.g. 1,2,3)</span>
                                                     </li>
                                                     <li class="d-flex align-items-center gap-2" id="rule-length">
                                                         <i
-                                                            class="iconoir-info-circle fs-7 text-secondary me-1 align-middle"></i>
+                                                            class="iconoir-info-circle fs-base text-secondary me-1 align-middle"></i>
                                                         <span>Between 8 and 16 characters without spaces</span>
                                                     </li>
                                                     <li class="d-flex align-items-center gap-2" id="rule-special">
                                                         <i
-                                                            class="iconoir-info-circle fs-7 text-secondary me-1 align-middle"></i>
+                                                            class="iconoir-info-circle fs-base text-secondary me-1 align-middle"></i>
                                                         <span>Special characters (<code
-                                                                class="fs-10 text-dark">~!@$%^*_=+[]|;:./?</code>)</span>
+                                                                class="fs-xs text-dark">~!@$%^*_=+[]|;:./?</code>)</span>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -691,27 +709,27 @@
                                         </div>
 
                                         <!-- Confirm New Password -->
-                                        <div class="mb-4">
+                                        <div class="mb-5">
                                             <label for="confirmPassword"
-                                                class="form-label fs-8 fw-bold text-secondary">Confirm New
+                                                class="form-label fs-sm font-bold text-secondary">Confirm New
                                                 Password</label>
                                             <div class="input-group">
                                                 <input type="password"
-                                                    class="form-control py-2.5 fs-8 fw-semibold border-end-0 pmo-border-top-left-radius-8px"
+                                                    class="form-control py-3 fs-sm font-semibold border-end-0 pmo-border-top-left-radius-8px"
                                                     id="confirmPassword" placeholder="Confirm your new password"
                                                     required>
                                                 <button
-                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-3 pmo-border-top-left-radius-0px"
+                                                    class="btn btn-outline-secondary border-start-0 toggle-password px-4 pmo-border-top-left-radius-0px"
                                                     type="button">
-                                                    <i class="iconoir-eye fs-6"></i>
+                                                    <i class="iconoir-eye fs-lg"></i>
                                                 </button>
                                             </div>
                                         </div>
-                                        <div class="mb-3">
-                                            <label class="form-label text-dark fs-8 fw-semibold"
+                                        <div class="mb-4">
+                                            <label class="form-label text-dark fs-sm font-semibold"
                                                 for="eopAuthPacMethod">Verification Method</label>
                                             <select
-                                                class="form-select border-secondary rounded-2 px-3 py-2 fs-8 fw-semibold text-dark pmo-max-width-380px"
+                                                class="form-select border-color-text-secondary rounded-2 px-4 py-2 fs-sm font-semibold text-dark pmo-max-width-380px"
                                                 id="eopAuthPacMethod">
                                                 <option value="PAC" selected>SMS Personal Authentication Code (PAC)
                                                 </option>
@@ -720,26 +738,27 @@
 
                                         <!-- Wrapper for fields that can be bypassed/hidden during Reject flow -->
                                         <div id="eopAuthPacFieldsWrapper">
-                                            <h6 class="fw-bold text-primary mb-3 pmo-color-brand-navy">PAC No</h6>
+                                            <h6 class="font-bold text-primary mb-4 text-brand-navy">PAC No</h6>
                                             <div class="pac-group mb-2">
-                                                <input type="password" class="form-control border-secondary fs-7"
+                                                <input type="password"
+                                                    class="form-control border-color-text-secondary fs-base"
                                                     id="eopAuthPacInput" placeholder="Enter 8-digit PAC" maxlength="8"
                                                     autocomplete="one-time-code">
                                                 <button type="button" class="btn-request-pac"
                                                     id="eopAuthBtnRequestPac">REQUEST PAC</button>
                                             </div>
-                                            <div class="invalid-feedback d-none mb-2 pmo-color-d3112b"
+                                            <div class="invalid-feedback d-none mb-2 text-brand-primary"
                                                 id="eopAuthPacError">
                                                 Incorrect PAC No. Please click 'Request PAC' and use code 12345678.
                                             </div>
 
-                                            <p class="text-secondary fs-8 mb-3 pmo-color-58595b">
+                                            <p class="text-secondary fs-sm mb-4 text-secondary">
                                                 * Please request for PAC and enter the number sent to your registered
                                                 mobile
                                                 number.
                                             </p>
 
-                                            <div class="d-flex align-items-center gap-3 mt-3 pt-1">
+                                            <div class="d-flex align-items-center gap-4 mt-4 pt-1">
                                                 <div class="flex-shrink-0">
                                                     <svg width="34" height="48" viewBox="0 0 36 52" fill="none"
                                                         xmlns="http://www.w3.org/2000/svg">
@@ -758,7 +777,7 @@
                                                         <circle cx="18" cy="47" r="1.5" fill="#000000" />
                                                     </svg>
                                                 </div>
-                                                <div class="fs-8 text-dark lh-base">
+                                                <div class="fs-sm text-dark lh-base">
                                                     A 8-digit PAC will be sent to your registered mobile number
                                                     <strong>XXX46XXXXX8</strong>.<br>Please click Request PAC if you
                                                     wish to
@@ -767,9 +786,9 @@
                                             </div>
                                         </div>
                                         <!-- Submit Button -->
-                                        <div class="d-grid mt-4 pt-2">
+                                        <div class="d-grid mt-5 pt-2">
                                             <button type="submit"
-                                                class="btn btn-primary rounded-pill py-2.5 fs-8 fw-bold text-white shadow-sm">UPDATE
+                                                class="btn btn-primary radius-pill py-3 fs-sm font-bold text-surface shadow-sm">UPDATE
                                                 PASSWORD</button>
                                         </div>
                                     </form>
@@ -778,40 +797,40 @@
 
                             <!-- Right Side: Safe Password Practices Card -->
                             <div class="col-lg-5">
-                                <div class="border rounded-4 h-100 p-4 pmo-background-custom">
-                                    <h4
-                                        class="profile-section-title pb-2 border-bottom pmo-color-brand-navy-font-weight">
-                                        <i class="iconoir-shield-check fs-5 text-danger"></i> Practising Safe and Secure
+                                <div class="border radius-lg h-100 p-5 bg-surface-subtle">
+                                    <h4 class="profile-section-title pb-2 border-bottom text-brand-navy font-semibold">
+                                        <i class="iconoir-shield-check fs-2xl text-danger"></i> Practising Safe and
+                                        Secure
                                         Password
                                     </h4>
-                                    <ul class="list-unstyled d-flex flex-column gap-3 fs-8 text-secondary mt-3">
+                                    <ul class="list-unstyled d-flex flex-column gap-4 fs-sm text-secondary mt-4">
                                         <li class="d-flex align-items-start gap-2">
-                                            <i class="iconoir-check text-success fs-6 mt-0.5 flex-shrink-0"></i>
+                                            <i class="iconoir-check text-success fs-lg mt-1 flex-shrink-0"></i>
                                             <span>Use a combination of numeric, special characters, upper and lower case
                                                 letters. (e.g. <code
-                                                    class="bg-white px-2 py-0.5 rounded border fs-9 text-dark">Smrt1zv3@</code>).</span>
+                                                    class="bg-surface px-2 py-1 rounded border fs-xs text-dark">Smrt1zv3@</code>).</span>
                                         </li>
                                         <li class="d-flex align-items-start gap-2">
-                                            <i class="iconoir-check text-success fs-6 mt-0.5 flex-shrink-0"></i>
+                                            <i class="iconoir-check text-success fs-lg mt-1 flex-shrink-0"></i>
                                             <span>Password is case sensitive, e.g. <strong
                                                     class="text-dark">"APPLE123"</strong> is different from <strong
                                                     class="text-dark">"apple123"</strong>.</span>
                                         </li>
                                         <li class="d-flex align-items-start gap-2">
-                                            <i class="iconoir-check text-success fs-6 mt-0.5 flex-shrink-0"></i>
+                                            <i class="iconoir-check text-success fs-lg mt-1 flex-shrink-0"></i>
                                             <span>Avoid using dictionary or generic passwords or a password that is
                                                 easily
                                                 identified with you (e.g. <code
-                                                    class="bg-white px-2 py-0.5 rounded border fs-9 text-dark">pass1234</code>,
+                                                    class="bg-surface px-2 py-1 rounded border fs-xs text-dark">pass1234</code>,
                                                 birthday etc).</span>
                                         </li>
                                         <li class="d-flex align-items-start gap-2">
-                                            <i class="iconoir-check text-success fs-6 mt-0.5 flex-shrink-0"></i>
+                                            <i class="iconoir-check text-success fs-lg mt-1 flex-shrink-0"></i>
                                             <span>Create a password that is not easy to guess but easy to
                                                 remember.</span>
                                         </li>
                                         <li class="d-flex align-items-start gap-2">
-                                            <i class="iconoir-check text-success fs-6 mt-0.5 flex-shrink-0"></i>
+                                            <i class="iconoir-check text-success fs-lg mt-1 flex-shrink-0"></i>
                                             <span>Do not share your password or write it down. Be wary of unexpected
                                                 calls
                                                 or emails requesting for personal information, passwords or financial
@@ -820,7 +839,7 @@
                                                     information.</strong></span>
                                         </li>
                                         <li class="d-flex align-items-start gap-2">
-                                            <i class="iconoir-check text-success fs-6 mt-0.5 flex-shrink-0"></i>
+                                            <i class="iconoir-check text-success fs-lg mt-1 flex-shrink-0"></i>
                                             <span>Choose a different password for each online account. For example,
                                                 using
                                                 the same password for bank accounts and social media or email may
@@ -828,7 +847,7 @@
                                                 the risk of identity theft or fraud.</span>
                                         </li>
                                         <li class="d-flex align-items-start gap-2">
-                                            <i class="iconoir-warning-circle text-danger fs-6 mt-0.5 flex-shrink-0"></i>
+                                            <i class="iconoir-warning-circle text-danger fs-lg mt-1 flex-shrink-0"></i>
                                             <span>If you suspect that your password has been compromised, call Customer
                                                 Service Hotline immediately at <strong class="text-danger">03-2022
                                                     5000</strong>.</span>
@@ -843,7 +862,7 @@
 
 
                 <!-- Disclaimer / Note -->
-                <!-- <div class="settings-note mt-4 px-3 py-3 fs-9">
+                <!-- <div class="settings-note mt-5 px-4 py-4 fs-xs">
                     <strong class="d-block text-dark mb-1">Note</strong>
                     Please update your company registration and Authorised representative profile details immediately
                     whenever there are any statutory corporate changes.
@@ -856,8 +875,6 @@
     <div id="pmoShellFooterMount">
         <footer class="bottom-footer mt-auto">
             <div class="container text-start">
-                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
-                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
                 <div class="bottom-links mb-2">
                     <a href="https://www.publicmutualonline.com.my/General/termsandconditions.html" target="_blank"
                         rel="noopener">Terms And Conditions of Use</a>
@@ -872,7 +889,9 @@
                     <a href="https://www.publicmutual.com.my/Home" target="_blank" rel="noopener">Public Mutual
                         Berhad</a>
                 </div>
-                <div class="copyright-text fs-9">
+                <p class="mb-2 text-white-50" style="font-size: 0.72rem; line-height: 1.5;">*In terms of total retail
+                    fund size managed amongst private unit trust companies and PRS providers in Malaysia.</p>
+                <div class="copyright-text fs-xs">
                     <span>2026 © Public Mutual Berhad (197501001842 (23419-A)) ALL RIGHTS RESERVED</span>
                 </div>
             </div>
@@ -884,62 +903,62 @@
     <div id="pmoShellSidebarMount">
         <div class="offcanvas offcanvas-start custom-sidebar border-end-0 shadow" tabindex="-1" id="sidebarMenu"
             aria-labelledby="sidebarMenuLabel">
-            <div class="offcanvas-header border-0 pb-0 pt-4 align-items-stretch flex-column w-100">
+            <div class="offcanvas-header border-0 pb-0 pt-5 align-items-stretch flex-column w-100">
                 <div class="d-flex justify-content-end mb-2 w-100">
                     <button type="button" class="btn btn-link text-dark p-0 border-0" data-bs-dismiss="offcanvas"
                         aria-label="Close" id="pmoShellSidebarCloseUt">
-                        <i class="iconoir-menu fs-4" aria-hidden="true"></i>
+                        <i class="iconoir-menu fs-3xl" aria-hidden="true"></i>
                     </button>
                 </div>
                 <div class="portal-sidebar-profile-card w-100">
-                    <div class="fs-9 fw-bold text-white-50 text-uppercase mb-1">Unit Trust Portal</div>
-                    <h5 class="profile-name fs-6 mb-0" id="sidebarMenuLabel">Ahmad Razak bin Osman</h5>
-                    <div class="fs-8 text-white-50 mt-2">Ativa Studio Solution SDN. BHD. (200901006231)</div>
-                    <span class="badge bg-white text-dark fs-9 px-2 py-2 fw-bold rounded-pill mt-3">Role: User &amp;
+                    <div class="fs-xs font-bold text-white-50 text-uppercase mb-1">Unit Trust Portal</div>
+                    <h5 class="profile-name fs-lg mb-0" id="sidebarMenuLabel">Ahmad Razak bin Osman</h5>
+                    <div class="fs-sm text-white-50 mt-2">Ativa Studio Solution SDN. BHD. (200901006231)</div>
+                    <span class="badge bg-surface text-dark fs-xs px-2 py-2 font-bold radius-pill mt-4">Role: User &amp;
                         Authoriser</span>
                 </div>
             </div>
-            <div class="offcanvas-body pt-4">
+            <div class="offcanvas-body pt-5">
                 <ul class="nav flex-column sidebar-nav">
                     <li class="nav-item mb-2">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="dashboard.html"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark" href="dashboard.html"
                             id="pmoUtSideDash">
-                            <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark" src="../images/icon/home.svg"
-                                    width="20"></img></i>
-                            <span class="fw-medium">Dashboard</span>
+                            <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
+                                    src="../images/icon/home.svg" width="20"></img></i>
+                            <span class="font-medium">Dashboard</span>
                         </a>
                     </li>
                     <li class="nav-item mb-2">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="view_account.html"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark" href="view_account.html"
                             id="pmoUtSideViewAcct">
-                            <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                            <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                     src="../images/icon/view-acccount.svg" width="20"></img></i> <span
-                                class="fw-medium">View Account</span>
+                                class="font-medium">View Account</span>
                         </a>
                     </li>
                     <li class="nav-item mb-2">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#AuthoriseCollapse" role="button" aria-expanded="false"
                             aria-controls="AuthoriseCollapse" id="pmoUtSideAuthToggle">
                             <div class="d-flex align-items-center">
-                                <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                                <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                         src="../images/icon/authorise.svg" width="20"></img></i> <span
-                                    class="fw-medium">Authorise</span>
+                                    class="font-medium">Authorise</span>
                             </div>
                             <div class="d-flex align-items-center gap-1">
-                                <span class="badge bg-danger rounded-circle px-2 py-1 fs-9">5</span>
-                                <i class="iconoir-nav-arrow-down text-muted fs-7 transition-transform"
+                                <span class="badge bg-danger rounded-circle px-2 py-1 fs-xs">5</span>
+                                <i class="iconoir-nav-arrow-down text-muted fs-base transition-transform"
                                     aria-hidden="true"></i>
                             </div>
                         </a>
-                        <div class="collapse ps-5 mt-1" id="AuthoriseCollapse">
+                        <div class="collapse ps-7 mt-1" id="AuthoriseCollapse">
                             <ul class="nav flex-column">
                                 <li class="nav-item mb-1"><a href="authorise.html"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideAuthTopup">
                                         Top-Up Investment </a></li>
                                 <li class="nav-item mb-1"><a href="authorise.html"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideAuthRedeem">
                                         Redemption </a>
                                 </li>
@@ -947,73 +966,73 @@
                         </div>
                     </li>
                     <li class="nav-item mb-2">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#transactionEnquiryCollapse" role="button"
                             aria-expanded="false" aria-controls="transactionEnquiryCollapse" id="pmoUtSideTxnToggle">
                             <div class="d-flex align-items-center">
-                                <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                                <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                         src="../images/icon/transaction-history.svg" width="20"></img></i> <span
-                                    class="fw-medium">Transaction</span>
+                                    class="font-medium">Transaction</span>
                             </div>
-                            <i class="iconoir-nav-arrow-down text-muted fs-7 transition-transform"
+                            <i class="iconoir-nav-arrow-down text-muted fs-base transition-transform"
                                 aria-hidden="true"></i>
                         </a>
-                        <div class="collapse ps-5 mt-1" id="transactionEnquiryCollapse">
+                        <div class="collapse ps-7 mt-1" id="transactionEnquiryCollapse">
                             <ul class="nav flex-column">
                                 <li class="nav-item mb-1"><a href="transactions.html"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideTxnPast">Past Transactions</a></li>
                                 <li class="nav-item mb-1"><a href="transactions.html?tab=pending"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideTxnPending">Pending Requests</a></li>
                                 <li class="nav-item mb-1"><a href="transactions.html?tab=online"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideTxnOnline">Online Activities</a></li>
 
                             </ul>
                         </div>
                     </li>
                     <li class="nav-item mb-2">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark justify-content-between collapsed"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark justify-content-between collapsed"
                             data-bs-toggle="collapse" href="#statementCollapse" role="button" aria-expanded="false"
                             aria-controls="statementCollapse" id="pmoUtSideStmtToggle">
                             <div class="d-flex align-items-center">
-                                <i class="fs-5 me-3 text-dark"><img clas="fs-5 me-3 text-dark"
+                                <i class="fs-2xl me-4 text-dark"><img clas="fs-2xl me-4 text-dark"
                                         src="../images/icon/statement.svg" width="20"></img></i> <span
-                                    class="fw-medium">Statement</span>
+                                    class="font-medium">Statement</span>
                             </div>
                             <div class="d-flex align-items-center gap-2">
                                 <span
-                                    class="badge bg-secondary bg-opacity-25 text-dark rounded-pill px-2 py-1 fs-9 fw-bold">NEW</span>
-                                <i class="iconoir-nav-arrow-down text-muted fs-7 transition-transform"
+                                    class="badge bg-secondary bg-opacity-25 text-dark radius-pill px-2 py-1 fs-xs font-bold">NEW</span>
+                                <i class="iconoir-nav-arrow-down text-muted fs-base transition-transform"
                                     aria-hidden="true"></i>
                             </div>
                         </a>
-                        <div class="collapse ps-5 mt-1" id="statementCollapse">
+                        <div class="collapse ps-7 mt-1" id="statementCollapse">
                             <ul class="nav flex-column">
                                 <li class="nav-item mb-1"><a href="statements.html?tab=transactions"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmt1">Transactions</a></li>
                                 <li class="nav-item mb-1"><a href="statements.html?tab=annual"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmt2">Annual/Interim</a></li>
                                 <li class="nav-item mb-1"><a href="statements.html?tab=fund"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmt3">Fund
                                         Reports</a></li>
                                 <li class="nav-item mb-1"><a href="statements.html?tab=einv"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmt4">e-Invoice</a></li>
                                 <li class="nav-item mb-1"><a href="statements.html?tab=inv"
-                                        class="nav-link p-0 text-muted fs-8 fw-medium hover-text-dark"
+                                        class="nav-link p-0 text-muted fs-sm font-medium hover-text-dark"
                                         id="pmoUtSideStmt5">Invoice</a></li>
                             </ul>
                         </div>
                     <li class="nav-item mb-2">
-                        <a class="nav-link rounded-3 d-flex align-items-center text-dark" href="../index.html"
+                        <a class="nav-link radius-sm d-flex align-items-center text-dark" href="../index.html"
                             id="pmoUtSideLogout">
-                            <i class="fs-5 me-3 text-dark" aria-hidden="true"><img clas="fs-5 me-3 text-dark"
-                                    src="../images/icon/logout.svg" width="20"></img></i> <span class="fw-medium">Log
+                            <i class="fs-2xl me-4 text-dark" aria-hidden="true"><img clas="fs-2xl me-4 text-dark"
+                                    src="../images/icon/logout.svg" width="20"></img></i> <span class="font-medium">Log
                                 Out</span>
                         </a>
                     </li>
@@ -1145,16 +1164,16 @@
                     const icon = element.querySelector('i');
                     if (isValid) {
                         element.classList.remove('text-muted', 'text-danger');
-                        element.classList.add('text-success', 'fw-semibold');
-                        icon.className = 'iconoir-check fs-7 text-success me-1 align-middle';
+                        element.classList.add('text-success', 'font-semibold');
+                        icon.className = 'iconoir-check fs-base text-success me-1 align-middle';
                     } else {
                         if (newPasswordInput.value.length > 0) {
-                            element.classList.remove('text-muted', 'text-success', 'fw-semibold');
+                            element.classList.remove('text-muted', 'text-success', 'font-semibold');
                             element.classList.add('text-danger');
-                            icon.className = 'iconoir-xmark fs-7 text-danger me-1 align-middle';
+                            icon.className = 'iconoir-xmark fs-base text-danger me-1 align-middle';
                         } else {
                             element.className = 'd-flex align-items-center gap-2 text-muted';
-                            icon.className = 'iconoir-info-circle fs-7 text-secondary me-1 align-middle';
+                            icon.className = 'iconoir-info-circle fs-base text-secondary me-1 align-middle';
                         }
                     }
                 }
@@ -1280,7 +1299,7 @@
                     // Start timer countdown simulation
                     let seconds = 60;
                     btnRequestPac.disabled = true;
-                    pacTimerText.innerHTML = `<i class="iconoir-clock text-danger"></i> PAC sent! Request another in <span class="fw-bold">${seconds}s</span>`;
+                    pacTimerText.innerHTML = `<i class="iconoir-clock text-danger"></i> PAC sent! Request another in <span class="font-bold">${seconds}s</span>`;
 
                     if (pacTimer) clearInterval(pacTimer);
                     pacTimer = setInterval(function () {
@@ -1291,7 +1310,7 @@
                             btnRequestPac.textContent = 'RESEND PAC';
                             pacTimerText.innerHTML = `<i class="iconoir-info-circle text-primary"></i> You can now click 'RESEND PAC' if you did not receive the SMS code.`;
                         } else {
-                            pacTimerText.innerHTML = `<i class="iconoir-clock text-danger"></i> PAC sent! Request another in <span class="fw-bold">${seconds}s</span>`;
+                            pacTimerText.innerHTML = `<i class="iconoir-clock text-danger"></i> PAC sent! Request another in <span class="font-bold">${seconds}s</span>`;
                         }
                     }, 1000);
                 });
@@ -1366,12 +1385,12 @@
                         const alertMount = document.getElementById('alertMount');
                         if (alertMount) {
                             alertMount.innerHTML = `
-                                <div class="alert alert-warning border-0 rounded-4 shadow-sm p-4 mb-4 d-flex align-items-start gap-3 animate slideIn pmo-background-fffbeb-border-left" id="profileUpdateAlert" >
-                                    <i class="iconoir-warning-circle text-warning fs-3 mt-0.5 pmo-color-ce7226" ></i>
+                                <div class="alert alert-warning border-0 radius-lg shadow-sm p-5 mb-5 d-flex align-items-start gap-4 animate slideIn bg-surface-subtle" id="profileUpdateAlert" >
+                                    <i class="iconoir-warning-circle text-warning fs-4xl mt-1 text-warning" ></i>
                                     <div>
-                                        <div class="fw-bold text-dark fs-7 mb-1">Pending Statutory Verification</div>
-                                        <p class="text-secondary fs-8 mb-0">Your profile update and role assignment request has been successfully submitted with supporting documents. The updates will take effect once approved by the Public Mutual compliance office.</p>
-                                        <div class="mt-2 fs-9 text-muted">Reference No: PMO-UPD-2026-0421 &middot; Submitted on: 21 July 2026</div>
+                                        <div class="font-bold text-dark fs-base mb-1">Pending Statutory Verification</div>
+                                        <p class="text-secondary fs-sm mb-0">Your profile update and role assignment request has been successfully submitted with supporting documents. The updates will take effect once approved by the Public Mutual compliance office.</p>
+                                        <div class="mt-2 fs-xs text-muted">Reference No: PMO-UPD-2026-0421 &middot; Submitted on: 21 July 2026</div>
                                     </div>
                                     <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
@@ -1391,43 +1410,45 @@
     <div class="modal fade" id="pacModal" tabindex="-1" aria-labelledby="pacModalLabel" aria-hidden="true"
         data-bs-backdrop="static">
         <div class="modal-dialog modal-dialog-centered">
-            <div
-                class="modal-content border-0 shadow-lg rounded-4 overflow-hidden pmo-font--montserrat-sans-serif-variant-2">
+            <div class="modal-content border-0 shadow-lg radius-lg overflow-hidden font-base">
                 <!-- Modal Header -->
-                <div class="modal-header bg-white border-bottom-0 pt-4 px-4 pb-0">
-                    <h5 class="modal-title fw-bold text-dark fs-6 d-flex align-items-center gap-2" id="pacModalLabel">
-                        <i class="iconoir-shield-alert text-danger fs-4"></i> Secure PAC Verification
+                <div class="modal-header border-bottom-0 pt-5 px-5 pb-0">
+                    <h5 class="modal-title font-bold text-dark fs-lg d-flex align-items-center gap-2"
+                        id="pacModalLabel">
+                        <i class="iconoir-shield-alert text-danger fs-3xl"></i> Secure PAC Verification
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <!-- Modal Body -->
-                <div class="modal-body p-4">
-                    <div class="mb-3">
-                        <label class="form-label text-dark fs-8 fw-semibold" for="settingsPacMethod">Verification
+                <div class="modal-body p-5">
+                    <div class="mb-4">
+                        <label class="form-label text-dark fs-sm font-semibold" for="settingsPacMethod">Verification
                             Method</label>
-                        <select class="form-select border-secondary rounded-2 px-3 py-2 fs-8 fw-semibold text-dark"
+                        <select
+                            class="form-select border-color-text-secondary rounded-2 px-4 py-2 fs-sm font-semibold text-dark"
                             id="settingsPacMethod">
                             <option value="PAC" selected>SMS Personal Authentication Code (PAC)</option>
                         </select>
                     </div>
 
                     <div id="settingsPacContainer">
-                        <h6 class="fw-bold text-primary mb-3 pmo-color-brand-navy">Personal
+                        <h6 class="font-bold text-primary mb-4 text-brand-navy">Personal
                             Authentication Code (PAC)</h6>
                         <div class="pac-group mb-2">
-                            <input type="password" class="form-control border-secondary fs-7" id="pacInput"
-                                placeholder="Enter 8-digit PAC" maxlength="8" autocomplete="one-time-code">
+                            <input type="password" class="form-control border-color-text-secondary fs-base"
+                                id="pacInput" placeholder="Enter 8-digit PAC" maxlength="8"
+                                autocomplete="one-time-code">
                             <button type="button" class="btn-request-pac" id="btnRequestPac">REQUEST PAC</button>
                         </div>
-                        <div class="invalid-feedback d-none mb-2 pmo-color-d3112b" id="pacError">
+                        <div class="invalid-feedback d-none mb-2 text-brand-primary" id="pacError">
                             Incorrect PAC No. Please click 'Request PAC' and use code 12345678.
                         </div>
 
-                        <p class="text-secondary fs-8 mb-3 pmo-color-58595b">
+                        <p class="text-secondary fs-sm mb-4 text-secondary">
                             * Please request for PAC and enter the number sent to your registered mobile number.
                         </p>
 
-                        <div class="d-flex align-items-center gap-3 mt-3 pt-1">
+                        <div class="d-flex align-items-center gap-4 mt-4 pt-1">
                             <div class="flex-shrink-0">
                                 <svg width="34" height="48" viewBox="0 0 36 52" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -1443,7 +1464,7 @@
                                     <circle cx="18" cy="47" r="1.5" fill="#000000" />
                                 </svg>
                             </div>
-                            <div class="fs-8 text-dark lh-base">
+                            <div class="fs-sm text-dark lh-base">
                                 A 8-digit PAC will be sent to your registered mobile number
                                 <strong>XXX46XXXXX8</strong>.<br>Please click Request PAC if you wish to proceed.
                             </div>
@@ -1451,10 +1472,10 @@
                     </div>
                 </div>
                 <!-- Modal Footer -->
-                <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
-                    <button type="button" class="btn btn-outline-dark rounded-pill px-4 fs-8 fw-bold"
+                <div class="modal-footer border-top-0 px-5 pb-5 pt-0">
+                    <button type="button" class="btn btn-outline-dark radius-pill px-5 fs-sm font-bold"
                         data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary rounded-pill px-4 fs-8 fw-bold shadow-sm"
+                    <button type="button" class="btn btn-primary radius-pill px-5 fs-sm font-bold shadow-sm"
                         id="btnVerifyAndSubmit">VERIFY &
                         SUBMIT</button>
                 </div>
@@ -1466,31 +1487,30 @@
     <div class="modal fade" id="passwordSuccessModal" tabindex="-1" aria-labelledby="passwordSuccessModalLabel"
         aria-describedby="passwordSuccessMessage" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div
-                class="modal-content border-0 shadow-lg rounded-4 overflow-hidden pmo-font--montserrat-sans-serif-variant-2">
-                <div class="modal-header bg-white border-bottom-0 pt-4 px-4 pb-0">
-                    <h5 class="modal-title fw-bold text-dark fs-6 d-flex align-items-center gap-2"
+            <div class="modal-content border-0 shadow-lg radius-lg overflow-hidden font-base">
+                <div class="modal-header bg-surface border-bottom-0 pt-5 px-5 pb-0">
+                    <h5 class="modal-title font-bold text-dark fs-lg d-flex align-items-center gap-2"
                         id="passwordSuccessModalLabel">
-                        <i class="iconoir-check-circle text-success fs-4" aria-hidden="true"></i> Update PMO Corporate
+                        <i class="iconoir-check-circle text-success fs-3xl" aria-hidden="true"></i> Update PMO Corporate
                         Password
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4">
-                    <p class="text-secondary fs-8 mb-4" id="passwordSuccessMessage">
+                <div class="modal-body p-5">
+                    <p class="text-secondary fs-sm mb-5" id="passwordSuccessMessage">
                         Your request to update PMO Corporate Password is completed.
                     </p>
-                    <div class="pt-3 text-start border-top">
-                        <div class="fw-bold text-dark fs-8 mb-1">Note:</div>
-                        <ul class="ps-3 mb-0 text-secondary fs-8">
+                    <div class="pt-4 text-start border-top">
+                        <div class="font-bold text-dark fs-sm mb-1">Note:</div>
+                        <ul class="ps-4 mb-0 text-secondary fs-sm">
                             <li>Please login to PMO Corporate within 60 days from date of update of Password.</li>
                             <li>You should not disclose your User ID and Password to anyone including your Servicing
                                 Unit Trust Consultant.</li>
                         </ul>
                     </div>
                 </div>
-                <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
-                    <button type="button" class="btn btn-primary rounded-pill px-4 fs-8 fw-bold"
+                <div class="modal-footer border-top-0 px-5 pb-5 pt-0">
+                    <button type="button" class="btn btn-primary radius-pill px-5 fs-sm font-bold"
                         data-bs-dismiss="modal">Done</button>
                 </div>
             </div>
@@ -1501,43 +1521,44 @@
     <div class="modal fade" id="passwordPacModal" tabindex="-1" aria-labelledby="passwordPacModalLabel"
         aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog modal-dialog-centered">
-            <div
-                class="modal-content border-0 shadow-lg rounded-4 overflow-hidden pmo-font--montserrat-sans-serif-variant-2">
+            <div class="modal-content border-0 shadow-lg radius-lg overflow-hidden font-base">
                 <!-- Modal Header -->
-                <div class="modal-header bg-white border-bottom-0 pt-4 px-4 pb-0">
-                    <h5 class="modal-title fw-bold text-dark fs-6 d-flex align-items-center gap-2"
+                <div class="modal-header border-bottom-0 pt-5 px-5 pb-0">
+                    <h5 class="modal-title font-bold text-dark fs-lg d-flex align-items-center gap-2"
                         id="passwordPacModalLabel">
-                        <i class="iconoir-shield-alert text-danger fs-4"></i> Secure Password Change Authorisation
+                        <i class="iconoir-shield-alert text-danger fs-3xl"></i> Secure Password Change Authorisation
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <!-- Modal Body -->
-                <div class="modal-body p-4">
-                    <div class="mb-3">
-                        <label class="form-label text-dark fs-8 fw-semibold" for="pwdAuthMethod">Verification
+                <div class="modal-body p-5">
+                    <div class="mb-4">
+                        <label class="form-label text-dark fs-sm font-semibold" for="pwdAuthMethod">Verification
                             Method</label>
-                        <select class="form-select border-secondary rounded-2 px-3 py-2 fs-8 fw-semibold text-dark"
+                        <select
+                            class="form-select border-color-text-secondary rounded-2 px-4 py-2 fs-sm font-semibold text-dark"
                             id="pwdAuthMethod">
                             <option value="PAC" selected>SMS Personal Authentication Code (PAC)</option>
                         </select>
                     </div>
 
                     <div id="pwdPacContainer">
-                        <h6 class="fw-bold text-primary mb-3 pmo-color-brand-navy">PAC No</h6>
+                        <h6 class="font-bold text-primary mb-4 text-brand-navy">PAC No</h6>
                         <div class="pac-group mb-2" id="pwdPacInputContainer">
-                            <input type="password" class="form-control border-secondary fs-7" id="pwdPacInput"
-                                placeholder="Enter 8-digit PAC" maxlength="8" autocomplete="one-time-code">
+                            <input type="password" class="form-control border-color-text-secondary fs-base"
+                                id="pwdPacInput" placeholder="Enter 8-digit PAC" maxlength="8"
+                                autocomplete="one-time-code">
                             <button type="button" class="btn-request-pac" id="btnPwdRequestPac">REQUEST PAC</button>
                         </div>
-                        <div class="invalid-feedback d-none mb-2 pmo-color-d3112b" id="pwdPacError">
+                        <div class="invalid-feedback d-none mb-2 text-brand-primary" id="pwdPacError">
                             Incorrect PAC No. Please click 'Request PAC' and use code 12345678.
                         </div>
 
-                        <p class="text-secondary fs-8 mb-3 pmo-color-58595b">
+                        <p class="text-secondary fs-sm mb-4 text-secondary">
                             * Please request for PAC and enter the number sent to your registered mobile number.
                         </p>
 
-                        <div class="d-flex align-items-center gap-3 mt-3 pt-1">
+                        <div class="d-flex align-items-center gap-4 mt-4 pt-1">
                             <div class="flex-shrink-0">
                                 <svg width="34" height="48" viewBox="0 0 36 52" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -1553,7 +1574,7 @@
                                     <circle cx="18" cy="47" r="1.5" fill="#000000" />
                                 </svg>
                             </div>
-                            <div class="fs-8 text-dark lh-base">
+                            <div class="fs-sm text-dark lh-base">
                                 A 8-digit PAC will be sent to your registered mobile number
                                 <strong>XXX46XXXXX8</strong>.<br>Please click Request PAC if you wish to proceed.
                             </div>
@@ -1561,10 +1582,10 @@
                     </div>
                 </div>
                 <!-- Modal Footer -->
-                <div class="modal-footer border-top-0 px-4 pb-4 pt-0">
-                    <button type="button" class="btn btn-outline-dark rounded-pill px-4 fs-8 fw-bold"
+                <div class="modal-footer border-top-0 px-5 pb-5 pt-0">
+                    <button type="button" class="btn btn-outline-dark radius-pill px-5 fs-sm font-bold"
                         data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary rounded-pill px-4 fs-8 fw-bold shadow-sm"
+                    <button type="button" class="btn btn-primary radius-pill px-5 fs-sm font-bold shadow-sm"
                         id="btnPwdVerifyAndSubmit" disabled>VERIFY & SUBMIT</button>
                 </div>
             </div>

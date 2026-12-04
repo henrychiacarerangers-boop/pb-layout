@@ -29,7 +29,9 @@ The six shared components that establish the first migration foundation: applica
 _Avoid_: Page-specific feature, complete page redesign
 
 **Component source of truth**:
-Each website independently owns its `css/design.css` and `css/core.css`. PMO Corporate, PMO, UTC, PMO Plus, and Corporate Website load their own vendors, design, before-login or after-login layout, then core. Do not reference another website's CSS directory. Initial design/core content follows PMO Corporate; later edits affect only the owning website and do not synchronize automatically. This explicit user requirement supersedes cross-folder CSS sharing in ADR 0001. Root-level token/core files remain compatibility sources for older previews. See `docs/agents/portal-css-audit.md`.
+PMO Corporate uses `css/master-pmb-style.css` as its only foundation source, copied unchanged from `Master style/css/master-pmb-style.css`. Both Master CSS files are immutable for portal customisation. It loads vendors, Master, then exactly one of `before-login.css` or `after-login.css`. Journey layouts and custom components, including all table presentation, belong in those business files and may only reference Master tokens. Both business entries contain the same table contract because pages load only one entry. Former Corporate design.css, core.css and table-system.css are removed. This explicit user instruction of 2026-11-30 supersedes the Corporate portion of the structure below.
+
+Other portals independently own their local `css/design.css` and `css/core.css`, loading vendors, design, before-login or after-login layout, then core. Do not reference another website's CSS directory. Initial design/core content followed PMO Corporate; later edits affect only the owning website and do not synchronize automatically. This website-local ownership supersedes cross-folder CSS sharing in ADR 0001. Root-level token/core files remain compatibility sources for older previews. See `docs/agents/portal-css-audit.md`.
 _Avoid_: Shell-level component fork, inline component override
 
 **Reference migration**:

@@ -10,7 +10,7 @@
     document.querySelectorAll(".pmo-user-dropdown-menu").forEach(menu => {
         if (menu.querySelector("[data-online-activity-link]")) return;
         const item = document.createElement("li");
-        item.innerHTML = '<a class="dropdown-item rounded-3 d-flex align-items-center gap-2 px-3 py-2 pmo-user-dropdown-item" data-online-activity-link href="' + activityUrl.href + '"><i class="iconoir-clock fs-6" aria-hidden="true"></i> Online Activity</a>';
+        item.innerHTML = '<a class="dropdown-item radius-sm d-flex align-items-center gap-2 px-4 py-2 pmo-user-dropdown-item" data-online-activity-link href="' + activityUrl.href + '"><i class="iconoir-clock fs-lg" aria-hidden="true"></i> Online Activity</a>';
         const divider = menu.querySelector(".dropdown-divider")?.closest("li");
         menu.insertBefore(item, divider || menu.lastElementChild);
     });
@@ -281,10 +281,10 @@
         function activateMainLink(link) {
             link.classList.add("active");
             link.classList.remove("text-dark");
-            const sp = link.querySelector("span.fw-medium");
+            const sp = link.querySelector("span.font-medium");
             if (sp) {
-                sp.classList.remove("fw-medium");
-                sp.classList.add("fw-semibold");
+                sp.classList.remove("font-medium");
+                sp.classList.add("font-semibold");
             }
             link.querySelectorAll("i.text-dark").forEach((ico) => {
                 ico.classList.remove("text-dark");
@@ -294,17 +294,17 @@
         function deactivateMainLink(link) {
             link.classList.remove("active");
             link.classList.add("text-dark");
-            const sp = link.querySelector("span.fw-semibold");
+            const sp = link.querySelector("span.font-semibold");
             if (sp) {
-                sp.classList.remove("fw-semibold");
-                sp.classList.add("fw-medium");
+                sp.classList.remove("font-semibold");
+                sp.classList.add("font-medium");
             }
-            link.querySelectorAll("i.fs-5").forEach((ico) => {
+            link.querySelectorAll("i.fs-2xl").forEach((ico) => {
                 ico.classList.add("text-dark");
             });
         }
 
-        nav.querySelectorAll("a.nav-link.rounded-3[href]").forEach((a) => {
+        nav.querySelectorAll("a.nav-link.radius-sm[href]").forEach((a) => {
             const h = a.getAttribute("href");
             if (!h || h.startsWith("#") || a.getAttribute("data-bs-toggle") === "collapse") return;
             const targetPath = new URL(h, window.location.href).pathname;
@@ -410,9 +410,9 @@
             });
         }
 
-        nav.querySelectorAll('a.nav-link.rounded-3[data-bs-toggle="collapse"]').forEach((toggle) => {
+        nav.querySelectorAll('a.nav-link.radius-sm[data-bs-toggle="collapse"]').forEach((toggle) => {
             toggle.addEventListener("click", () => {
-                nav.querySelectorAll("a.nav-link.rounded-3.active").forEach(deactivateMainLink);
+                nav.querySelectorAll("a.nav-link.radius-sm.active").forEach(deactivateMainLink);
                 activateMainLink(toggle);
             });
         });
@@ -430,37 +430,37 @@
         if (document.getElementById("pmoAlertBanner")) return;
 
         const bannerHtml = `
-        <div class="alert-banner py-2 bg-danger text-white text-center position-relative" id="pmoAlertBanner" style="z-index: 1050; width: 100%; color: #ffffff !important; background-color: #d3112b !important;">
-            <div class="container-fluid px-5" style="color: #ffffff !important;">
-                <div id="alertCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" style="color: #ffffff !important;">
-                    <div class="carousel-inner" style="color: #ffffff !important;">
-                        <div class="carousel-item active" style="color: #ffffff !important;">
-                            <small class="fw-medium" style="color: #ffffff !important;">
-                                <i class="iconoir-warning-triangle me-2 align-middle" style="color: #ffffff !important;"></i>
+        <div class="alert-banner py-2 bg-danger text-surface text-center position-relative" id="pmoAlertBanner" style="z-index: 1050; width: 100%; color: var(--surface) !important; background-color: var(--brand-primary) !important;">
+            <div class="container-fluid px-7" style="color: var(--surface) !important;">
+                <div id="alertCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" style="color: var(--surface) !important;">
+                    <div class="carousel-inner" style="color: var(--surface) !important;">
+                        <div class="carousel-item active" style="color: var(--surface) !important;">
+                            <small class="font-medium" style="color: var(--surface) !important;">
+                                <i class="iconoir-warning-triangle me-2 align-middle" style="color: var(--surface) !important;"></i>
                                 We'll be carrying out system maintenance of Public Mutual's online services on 15/03/2026, 12:00am-08:00am. Stay tuned!
                             </small>
                         </div>
-                        <div class="carousel-item" style="color: #ffffff !important;">
-                            <small class="fw-medium" style="color: #ffffff !important;">
-                                <i class="iconoir-info-circle me-2 align-middle" style="color: #ffffff !important;"></i>
+                        <div class="carousel-item" style="color: var(--surface) !important;">
+                            <small class="font-medium" style="color: var(--surface) !important;">
+                                <i class="iconoir-info-circle me-2 align-middle" style="color: var(--surface) !important;"></i>
                                 Notice: Never share your User ID, Password or TAC/OTP with anyone, including Public Mutual staff.
                             </small>
                         </div>
-                        <div class="carousel-item" style="color: #ffffff !important;">
-                            <small class="fw-medium" style="color: #ffffff !important;">
-                                <i class="iconoir-graph-up me-2 align-middle" style="color: #ffffff !important;"></i>
+                        <div class="carousel-item" style="color: var(--surface) !important;">
+                            <small class="font-medium" style="color: var(--surface) !important;">
+                                <i class="iconoir-graph-up me-2 align-middle" style="color: var(--surface) !important;"></i>
                                 Explore our latest Shariah-Compliant and Equity Funds now open for subscription.
                             </small>
                         </div>
                     </div>
-                    <button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#alertCarousel" data-bs-slide="prev" style="width: 30px; border: none; background: transparent; position: absolute; left: 15px; top: 0; bottom: 0; color: #ffffff !important;">
-                        <i class="iconoir-nav-arrow-left text-white fs-6" style="color: #ffffff !important;"></i>
+                    <button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#alertCarousel" data-bs-slide="prev" style="width: 30px; border: none; background: transparent; position: absolute; left: 15px; top: 0; bottom: 0; color: var(--surface) !important;">
+                        <i class="iconoir-nav-arrow-left text-surface fs-lg" style="color: var(--surface) !important;"></i>
                     </button>
-                    <button class="carousel-control-next d-none d-md-flex" type="button" data-bs-target="#alertCarousel" data-bs-slide="next" style="width: 30px; border: none; background: transparent; position: absolute; right: 45px; top: 0; bottom: 0; color: #ffffff !important;">
-                        <i class="iconoir-nav-arrow-right text-white fs-6" style="color: #ffffff !important;"></i>
+                    <button class="carousel-control-next d-none d-md-flex" type="button" data-bs-target="#alertCarousel" data-bs-slide="next" style="width: 30px; border: none; background: transparent; position: absolute; right: 45px; top: 0; bottom: 0; color: var(--surface) !important;">
+                        <i class="iconoir-nav-arrow-right text-surface fs-lg" style="color: var(--surface) !important;"></i>
                     </button>
                 </div>
-                <button type="button" class="btn-close btn-close-white position-absolute end-0 top-50 translate-middle-y me-3" aria-label="Close" onclick="document.getElementById('pmoAlertBanner').style.display='none'" style="box-shadow: none; border: none; background-color: transparent; color: #ffffff !important;"></button>
+                <button type="button" class="btn-close btn-close-white position-absolute end-0 top-50 translate-middle-y me-4" aria-label="Close" onclick="document.getElementById('pmoAlertBanner').style.display='none'" style="box-shadow: none; border: none; background-color: transparent; color: var(--surface) !important;"></button>
             </div>
         </div>
     `;
@@ -495,7 +495,7 @@
             const tableResponsive = event.target.closest('.table-responsive, .table-responsive-md');
             if (tableResponsive) {
                 tableResponsive.style.setProperty('overflow', 'visible', 'important');
-                const borderWrapper = tableResponsive.closest('.border.rounded-4');
+                const borderWrapper = tableResponsive.closest('.border.radius-lg');
                 if (borderWrapper) {
                     borderWrapper.style.setProperty('overflow', 'visible', 'important');
                 }
@@ -506,7 +506,7 @@
             const tableResponsive = event.target.closest('.table-responsive, .table-responsive-md');
             if (tableResponsive) {
                 tableResponsive.style.removeProperty('overflow');
-                const borderWrapper = tableResponsive.closest('.border.rounded-4');
+                const borderWrapper = tableResponsive.closest('.border.radius-lg');
                 if (borderWrapper) {
                     borderWrapper.style.removeProperty('overflow');
                 }
@@ -514,17 +514,7 @@
         });
     }
 
-    function initializePopovers() {
-        if (typeof bootstrap !== 'undefined' && bootstrap.Popover) {
-            const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
-            popoverTriggerList.map(function (popoverTriggerEl) {
-                return new bootstrap.Popover(popoverTriggerEl, {
-                    trigger: popoverTriggerEl.getAttribute('data-bs-trigger') || 'hover focus',
-                    html: true
-                });
-            });
-        }
-    }
+
     function syncTableColumnAlignments() {
         document.querySelectorAll('.custom-table, .custom-table-details').forEach(function (table) {
             const headers = table.querySelectorAll('thead th');
@@ -626,7 +616,6 @@
         // injectCorporateDisclosures(); // Disabled post-login vanguard-disclosures as requested
         removeCorporateDisclosures();
         fixTableDropdownClipping();
-        initializePopovers();
         syncCategoryBadges();
         syncTableColumnAlignments();
         observeTableChanges();

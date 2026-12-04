@@ -7,10 +7,10 @@ const source = readFileSync(new URL('../PMO corporate/js/app/eop-pages.js', impo
 
 test('Payment sample and receipt are populated without executing JavaScript', () => {
     for (const id of ['eopPayDetailRef', 'eopPayOkBatches']) {
-        assert.match(html, new RegExp('id="' + id + '">\\s*RC00000000000124'));
+        assert.match(html, new RegExp('id="' + id + '"[^>]*>\\s*RC00000000000124'));
     }
     for (const id of ['eopPayDetailAmount', 'eopPayOkAmount']) {
-        assert.match(html, new RegExp('id="' + id + '">\\s*MYR 42,500.00'));
+        assert.match(html, new RegExp('id="' + id + '"[^>]*>\\s*MYR 42,500.00'));
     }
     assert.doesNotMatch(source, /FileReader|fetch\(|XMLHttpRequest|URLSearchParams|const BATCH|EMPLOYEE_DATA|DEFAULT_SALARY|createObjectURL/);
 });

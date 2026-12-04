@@ -15,7 +15,15 @@ for (const portal of portals) {
             const links = [...readFileSync(page, 'utf8').matchAll(/<link\b[^>]*>/g)]
                 .map(m => m[0]).filter(t => /rel=["']stylesheet["']/.test(t))
                 .map(t => resolve(dirname(page), decodeURI(t.match(/href=["']([^"']+)/)[1].split('?')[0])));
-            const layout = relative(join(root, portal), page).includes('/') ? 'after-login.css' : 'before-login.css';
+            const pageName = relative(join(root, portal), page);
+            const layout = portal === 'PMO corporate' ? (/^(?:unit-trust|eop|analytics)[/]/.test(pageName) ? 'after-login.css' : 'before-login.css') : (pageName.includes('/') ? 'after-login.css' : 'before-login.css');
+            if (portal === 'PMO corporate') {
+                assert.deepEqual(links.map(p => basename(p)), ['bootstrap.min.css', 'montserrat.css', 'iconoir.css', 'master-pmb-style.css', layout], page);
+                for (const css of links) assert.ok(existsSync(css), `Missing CSS: ${css}`);
+                assert.equal(links[3], local(portal, 'master-pmb-style.css'));
+                assert.equal(links[4], local(portal, layout));
+                continue;
+            }
             assert.deepEqual(links.map(p => basename(p)), ['bootstrap.min.css', 'montserrat.css', 'iconoir.css', 'design.css', layout, 'core.css'], page);
             assert.equal(links[3], local(portal, 'design.css'), page);
             assert.equal(links[5], local(portal, 'core.css'), page);
@@ -29,7 +37,7 @@ for (const portal of portals) {
             assert.doesNotMatch(readFileSync(links[4], 'utf8'), /--(?:brand-navy|brand-primary|font-family-base|radius-control)\s*:/, `Shared token fork: ${page}`);
             assert.doesNotMatch(readFileSync(links[4], 'utf8'), /^\.(?:btn|pmo-button|form-control)\s*\{/m, `Shared component fork: ${page}`);
         }
-        for (const name of ['design.css', 'core.css']) {
+        for (const name of portal === 'PMO corporate' ? ['master-pmb-style.css'] : ['design.css', 'core.css']) {
             assert.ok(existsSync(local(portal, name)), `Missing local source: ${portal}/${name}`);
         }
     });

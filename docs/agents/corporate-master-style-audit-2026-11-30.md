@@ -1,5 +1,7 @@
 # PMO Corporate — Master Style Guide 复查
 
+> 后续实施已完成：Corporate 使用未修改的本地 Master CSS，加一份 before/after-login 业务文件。颜色与基础 class 已迁移，69 张表的 HTML 已统一；custom table 与 tooltip 适配留在业务 CSS。以下内容保留为修改前的审查记录。当前入口与维护规范见 `PMO corporate/css/README.md`。
+
 日期：2026-11-30。基准：`Master style/master-style-guide.html` 与 `Master style/css/master-pmb-style.css`。
 
 ## 结论

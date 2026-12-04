@@ -45,10 +45,10 @@
             function activateMainLink(link) {
                 link.classList.add("active");
                 link.classList.remove("text-dark");
-                const label = link.querySelector("span.fw-medium");
+                const label = link.querySelector("span.font-medium");
                 if (label) {
-                    label.classList.remove("fw-medium");
-                    label.classList.add("fw-semibold");
+                    label.classList.remove("font-medium");
+                    label.classList.add("font-semibold");
                 }
                 link.querySelectorAll("i.text-dark").forEach((icon) => icon.classList.remove("text-dark"));
             }
@@ -56,12 +56,12 @@
             function deactivateMainLink(link) {
                 link.classList.remove("active");
                 link.classList.add("text-dark");
-                const label = link.querySelector("span.fw-semibold");
+                const label = link.querySelector("span.font-semibold");
                 if (label) {
-                    label.classList.remove("fw-semibold");
-                    label.classList.add("fw-medium");
+                    label.classList.remove("font-semibold");
+                    label.classList.add("font-medium");
                 }
-                link.querySelectorAll("i.fs-5").forEach((icon) => icon.classList.add("text-dark"));
+                link.querySelectorAll("i.fs-2xl").forEach((icon) => icon.classList.add("text-dark"));
             }
 
             root.querySelectorAll('a[href$=".html"]').forEach((a) => {
@@ -74,8 +74,8 @@
                 home.querySelectorAll("i").forEach((ico) => ico.classList.add("text-dark"));
                 const sp = home.querySelector("span");
                 if (sp) {
-                    sp.classList.remove("fw-semibold");
-                    sp.classList.add("fw-medium");
+                    sp.classList.remove("font-semibold");
+                    sp.classList.add("font-medium");
                 }
             }
 
@@ -126,16 +126,16 @@
                         el.querySelectorAll("i").forEach((ico) => ico.classList.remove("text-dark"));
                         const sp = el.querySelector("span");
                         if (sp) {
-                            sp.classList.remove("fw-medium");
-                            sp.classList.add("fw-semibold");
+                            sp.classList.remove("font-medium");
+                            sp.classList.add("font-semibold");
                         }
                     }
                 }
             }
 
-            root.querySelectorAll('a.nav-link.rounded-3[data-bs-toggle="collapse"]').forEach((toggle) => {
+            root.querySelectorAll('a.nav-link.radius-sm[data-bs-toggle="collapse"]').forEach((toggle) => {
                 toggle.addEventListener("click", () => {
-                    root.querySelectorAll("a.nav-link.rounded-3.active").forEach(deactivateMainLink);
+                    root.querySelectorAll("a.nav-link.radius-sm.active").forEach(deactivateMainLink);
                     activateMainLink(toggle);
                 });
             });

@@ -68,7 +68,4 @@ document.addEventListener('DOMContentLoaded', () => {
         el('btn-request-pac')?.addEventListener('click', window.requestPac);
     }
 
-    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(target => {
-        if (window.bootstrap?.Tooltip) bootstrap.Tooltip.getOrCreateInstance(target);
-    });
 });
