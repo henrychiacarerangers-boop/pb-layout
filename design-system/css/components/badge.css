@@ -1,0 +1,38 @@
+/* Source: PMO Corporate pmb-status family and its later normalization.
+   Only the explicit pmb-status contract is exported, not Bootstrap utility aliases. */
+:where(.ds-components) .pmb-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+    font-size: var(--type-xs);
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+:where(.ds-components) .pmb-status--success {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 12%, var(--surface));
+}
+
+:where(.ds-components) .pmb-status--pending {
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 12%, var(--surface));
+}
+
+:where(.ds-components) .pmb-status--danger {
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, var(--surface));
+}
+
+
+:where(.ds-components) .pmb-status {
+  justify-content: center;
+  border: none;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.pmb-status-dot { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-circle); background: currentColor; flex-shrink: 0; }

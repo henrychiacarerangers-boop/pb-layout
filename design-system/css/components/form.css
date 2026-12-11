@@ -1,0 +1,54 @@
+/* Source: PMO Corporate after-login.css form rules. Bootstrap supplies native control layout. */
+:where(.ds-components) .form-label {
+  color: var(--text-secondary);
+  font-size: var(--type-caption);
+  font-weight: var(--weight-bold);
+  line-height: var(--line-height-caption);
+  margin-bottom: var(--space-1);
+}
+:where(.ds-components) :is(.form-control, .form-select) {
+  min-height: var(--control-height);
+  padding: var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--brand-navy) 18%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: var(--fs-base);
+  box-shadow: none;
+  transition: border-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+:where(.ds-components) .form-select { padding-inline-end: var(--space-6); }
+:where(.ds-components) :is(.form-control, .form-select):focus {
+  border-color: var(--brand-primary);
+  box-shadow: var(--focus-ring);
+}
+:where(.ds-components) .form-control::placeholder { color: var(--text-placeholder); }
+:where(.ds-components) :is(.form-control, .form-select).is-invalid {
+  border-color: var(--danger);
+}
+:where(.ds-components) :is(.form-control, .form-select).is-valid {
+  border-color: var(--success);
+}
+:where(.ds-components) .invalid-feedback { color: var(--danger); font-size: var(--type-xs); }
+:where(.ds-components) .valid-feedback { color: var(--success); font-size: var(--type-xs); }
+:where(.ds-components) .form-text { color: var(--text-secondary); font-size: var(--type-xs); }
+:where(.ds-components) .form-check-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--line-subtle);
+}
+:where(.ds-components) .form-check-input:checked {
+  background-color: var(--brand-navy);
+  border-color: var(--brand-navy);
+}
+:where(.ds-components) .form-check-input:focus {
+  border-color: var(--brand-navy);
+  box-shadow: var(--focus-ring-subtle);
+}
+:where(.ds-components) :is(.form-control, .form-select):disabled,
+:where(.ds-components) .form-control[readonly] {
+  background-color: var(--surface-muted);
+}
+:where(.ds-components) :is(.form-control, .form-select, .form-check-input):disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) {
+  :where(.ds-components) :is(.form-control, .form-select) { transition: none; }
+}

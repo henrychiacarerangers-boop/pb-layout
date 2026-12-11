@@ -1,0 +1,302 @@
+/* Extracted unchanged from PMO Corporate after-login.css, PORTAL TABLE COMPONENT.
+   Existing pmb-* classes are opt-in; no global table reset. */
+.pmb-table-frame {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+}
+
+.pmb-table-frame::-webkit-scrollbar {
+    height: var(--space-2);
+}
+
+.pmb-table-frame::-webkit-scrollbar-track {
+    background: var(--surface-subtle);
+}
+
+.pmb-table-frame::-webkit-scrollbar-thumb {
+    background: var(--line-border);
+    border-radius: var(--radius-pill);
+}
+
+.pmb-data-table {
+    width: 100%;
+    min-width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: auto;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: var(--font-family-base);
+    font-size: var(--fs-base);
+    line-height: var(--line-height-body);
+}
+
+.pmb-data-table :is(th, td) {
+    box-sizing: border-box;
+    height: 52px;
+    padding: var(--space-3) var(--space-4);
+    border: 0;
+    border-bottom: 1px solid var(--line-subtle);
+    vertical-align: middle;
+    text-align: left;
+}
+
+.pmb-data-table thead th {
+    background: var(--brand-navy);
+    color: var(--surface);
+    font-size: var(--fs-sm);
+    font-weight: var(--weight-semibold);
+    line-height: var(--line-height-caption);
+    white-space: nowrap;
+}
+
+.pmb-data-table tbody :is(td, th) {
+    font-size: var(--fs-base);
+    font-weight: var(--weight-medium);
+    line-height: var(--line-height-body);
+}
+
+.pmb-data-table tbody tr:last-child> :is(td, th) {
+    border-bottom: 0;
+}
+
+.pmb-data-table tbody tr {
+    transition: background-color var(--motion-fast);
+}
+
+.pmb-data-table tbody tr:hover {
+    background: var(--surface-subtle);
+}
+
+.pmb-data-table tbody tr[role="link"] {
+    cursor: pointer;
+}
+
+.pmb-data-table tbody tr:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: -2px;
+    background: var(--surface-subtle);
+}
+
+.pmb-data-table :is(th, td).pmb-table-text {
+    text-align: left;
+}
+
+.pmb-data-table :is(th, td).pmb-table-number {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.pmb-data-table :is(th, td).pmb-table-date {
+    text-align: left;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.pmb-data-table :is(th, td).pmb-table-center,
+.pmb-data-table :is(th, td).pmb-table-status,
+.pmb-data-table :is(th, td).pmb-table-actions,
+.pmb-data-table thead th[scope="colgroup"] {
+    text-align: center;
+}
+
+.pmb-data-table .pmb-table-actions {
+    white-space: nowrap;
+}
+
+.pmb-data-table .pmb-table-actions> :is(.pmb-action-btn-group, .d-flex) {
+    justify-content: center !important;
+}
+
+.pmb-data-table :is(td, th).pmb-table-empty {
+    padding: var(--space-6) var(--space-4);
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.pmb-data-table .pmb-table-primary,
+.pmb-data-table .pmb-fund-name,
+.pmb-data-table .pmb-fund-code {
+    font-size: var(--fs-base);
+    font-weight: var(--weight-semibold);
+}
+
+.pmb-data-table .pmb-table-meta {
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
+    line-height: var(--line-height-caption);
+}
+
+.pmb-data-table .pmb-table-link {
+    color: var(--accent-primary);
+    font-size: inherit;
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pmb-data-table .pmb-table-link:hover,
+.pmb-data-table tr[role="link"]:hover .pmb-table-link {
+    color: var(--brand-primary);
+}
+
+.pmb-data-table :is(.pmb-table-link, .pmb-table-action-button):focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+}
+
+.pmb-data-table th.sortable-header {
+    cursor: pointer;
+    user-select: none;
+}
+
+.pmb-data-table .sort-icon {
+    display: inline-flex;
+    margin-inline-start: var(--space-1);
+    font-size: var(--fs-xs);
+    opacity: 0.5;
+}
+
+.pmb-data-table th:is(.sorted-asc, .sorted-desc) .sort-icon {
+    opacity: 1;
+    color: var(--surface);
+}
+
+.pmb-data-table thead.sticky-top,
+.pmb-data-table thead.sticky-top th,
+.pmb-data-table thead th.sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.pmb-data-table--details tbody th[scope="row"] {
+    width: 38%;
+    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    font-weight: var(--weight-semibold);
+    text-align: left;
+}
+
+.pmb-data-table--details tbody td {
+    font-weight: var(--weight-semibold);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.pmb-data-table .pmb-category-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--line-subtle);
+    border-radius: var(--radius-xs);
+    background: var(--surface-subtle);
+    color: var(--accent-primary);
+    font-size: var(--fs-xs);
+    font-weight: var(--weight-semibold);
+    line-height: var(--line-height-caption);
+    white-space: nowrap;
+}
+
+.pmb-data-table .pmb-category-badge:is([data-pmb-tooltip-text*="Money Market"], [data-bs-original-title*="Money Market"]) {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 10%, var(--surface));
+}
+
+.pmb-data-table .pmb-category-badge:is([data-pmb-tooltip-text*="Bond"], [data-pmb-tooltip-text*="Fixed Income"], [data-bs-original-title*="Bond"]) {
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 10%, var(--surface));
+}
+
+.pmb-data-table .pmb-risk-meter {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.pmb-data-table .pmb-risk-meter img {
+    height: 18px;
+    width: auto;
+    vertical-align: middle;
+}
+
+.pmb-data-table :is(.pmb-table-action-button, .pmb-table-dropdown-action) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--control-height-sm);
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+    .pmb-table-frame {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .pmb-data-table--details tbody th[scope="row"] {
+        width: 42%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pmb-data-table tbody tr {
+        transition: none;
+    }
+}
+
+@media print {
+    .pmb-table-frame {
+        overflow: visible;
+    }
+
+    .pmb-data-table {
+        min-width: 0;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .pmb-data-table thead {
+        display: table-header-group;
+    }
+
+    .pmb-data-table tr {
+        break-inside: avoid;
+    }
+}
+
+.pmb-data-table .pmb-table-action-button {
+    min-height: var(--control-height-sm) !important;
+    padding: var(--space-2) var(--space-4) !important;
+    border-radius: var(--radius-pill) !important;
+    font-size: var(--fs-sm) !important;
+    font-weight: var(--weight-semibold) !important;
+    line-height: var(--line-height-caption) !important;
+}
+
+.pmb-data-table .pmb-table-icon-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--control-height-sm);
+    min-height: var(--control-height-sm);
+    color: var(--accent-primary);
+}
+
+.pmb-data-table .pmb-table-actions .pmb-action-btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: nowrap;
+}
+
+
+.pmb-table-frame:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }

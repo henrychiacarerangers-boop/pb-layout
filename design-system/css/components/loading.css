@@ -1,0 +1,9 @@
+/* Existing PMO Bootstrap spinner-border / spinner-border-sm, inherits text colour.
+   No new animation or skeleton. Text remains visible for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  :where(.ds-components) .spinner-border { animation: none; }
+}
+
+/* User-approved static Skeleton; no flashing or shimmer. */
+.pmb-skeleton { display: block; width: 100%; min-height: var(--space-4); background: var(--surface-muted); border-radius: var(--radius-xs); }
+.pmb-skeleton--title { width: 60%; min-height: var(--space-5); }

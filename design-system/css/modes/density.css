@@ -1,0 +1,9 @@
+/* User-approved: corporate 48px/24px, secure 40px/16px. Defaults unchanged. */
+[data-pmb-density="corporate"] { --pmb-density-control: var(--control-height-lg); --pmb-density-space: var(--space-5); }
+[data-pmb-density="secure"] { --pmb-density-control: var(--control-height-sm); --pmb-density-space: var(--space-4); }
+:where(.ds-components)[data-pmb-density] .pmb-button,
+:where(.ds-components) [data-pmb-density] .pmb-button { min-height: var(--pmb-density-control); }
+:where(.ds-components)[data-pmb-density] :is(input.form-control, .form-select),
+:where(.ds-components) [data-pmb-density] :is(input.form-control, .form-select) { height: var(--pmb-density-control); min-height: var(--pmb-density-control); padding-block: calc((var(--pmb-density-control) - 1.5em - 2px) / 2); }
+:where(.ds-components)[data-pmb-density] .pmb-card__body,
+:where(.ds-components) [data-pmb-density] .pmb-card__body { padding: var(--pmb-density-space); }

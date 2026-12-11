@@ -1,0 +1,85 @@
+/* General PMB button family, based on the existing product reference. */
+:where(.ds-components) .pmb-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: 9px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-size: var(--type-caption);
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--motion-fast), background-color var(--motion-fast), border-color var(--motion-fast), color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+:where(.ds-components) .pmb-button:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(-1px);
+}
+
+:where(.ds-components) .pmb-button:disabled,
+:where(.ds-components) .pmb-button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.52;
+}
+
+:where(.ds-components) .pmb-button--primary {
+    color: var(--surface);
+    background: var(--brand-navy);
+    border-color: var(--brand-navy);
+}
+
+:where(.ds-components) .pmb-button--primary:hover:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--surface);
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+:where(.ds-components) .pmb-button--secondary {
+    color: var(--brand-navy);
+    background: var(--surface);
+    border-color: color-mix(in srgb, var(--brand-navy) 22%, transparent);
+}
+
+:where(.ds-components) .pmb-button--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+
+:where(.ds-components) :is(.pmb-button, .pmb-text-link):focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+  box-shadow: var(--focus-ring-subtle);
+}
+:where(.ds-components) .pmb-button:disabled,
+:where(.ds-components) :is(.pmb-button, .pmb-text-link)[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.52;
+  transform: none;
+}
+:where(.ds-components) .pmb-button:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.ds-components) :is(.pmb-button, .pmb-text-link) {
+    transition: none;
+  }
+  :where(.ds-components) .pmb-button:hover { transform: none; }
+}
+
+/* PMB red and navy are brand actions; --danger is a separate destructive action. */
+:where(.ds-components) .pmb-button--brand-red { color: var(--surface); background: var(--brand-primary); border-color: var(--brand-primary); }
+:where(.ds-components) .pmb-button--brand-red:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--brand-primary-hover); border-color: var(--brand-primary-hover); }
+:where(.ds-components) .pmb-button--outline-red { color: var(--brand-primary); background: color-mix(in srgb, var(--brand-primary) 8%, var(--surface)); border-color: color-mix(in srgb, var(--brand-primary) 24%, var(--surface)); }
+:where(.ds-components) .pmb-button--outline-red:hover:not(:disabled):not([aria-disabled="true"]) { color: var(--surface); background: var(--brand-primary); border-color: var(--brand-primary); }
+:where(.ds-components) .pmb-button--quiet { color: var(--text-secondary); background: transparent; border-color: transparent; }
+:where(.ds-components) .pmb-button--quiet:hover:not(:disabled):not([aria-disabled="true"]) { color: var(--brand-primary); }
+:where(.ds-components) .pmb-button--danger { color: var(--surface); background: var(--danger); border-color: var(--danger); }
+:where(.ds-components) .pmb-button--compact { min-height: 32px; padding: 6px 12px; font-size: var(--type-xs); }
+:where(.ds-components) .pmb-button--large { min-height: var(--control-height-lg); padding-inline: var(--space-5); font-size: var(--fs-lg); }
+:where(.ds-components) .pmb-button--icon { min-width: var(--control-height-sm); padding-inline: var(--space-2); }

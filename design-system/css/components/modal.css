@@ -1,0 +1,43 @@
+/* PMO Settings completion modal: border-0 shadow-lg radius-lg,
+   header pt-5 px-5 pb-0, body p-5, footer px-5 pb-5 pt-0.
+   Bootstrap provides backdrop, scroll lock, focus trap and dismissal. */
+:where(.ds-components) .pmb-modal .modal-content {
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  font-family: var(--font-family-base);
+}
+:where(.ds-components) .pmb-modal .modal-header {
+  padding: var(--space-5) var(--space-5) 0;
+  border-bottom: 0;
+  background: var(--surface);
+}
+:where(.ds-components) .pmb-modal .modal-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-lg);
+  font-weight: var(--weight-bold);
+  color: var(--text-dark);
+}
+:where(.ds-components) .pmb-modal .modal-body { padding: var(--space-5); }
+:where(.ds-components) .pmb-modal .modal-footer {
+  padding: 0 var(--space-5) var(--space-5);
+  border-top: 0;
+}
+:where(.ds-components) .pmb-modal .modal-body p,
+:where(.ds-components) .pmb-modal .modal-body ul {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+:where(.ds-components) .pmb-modal .modal-notes {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-subtle);
+}
+:where(.ds-components) .pmb-modal .modal-notes ul { list-style: disc; padding-inline-start: var(--space-4); }
+:where(.ds-components) .pmb-modal .btn-close:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+  box-shadow: var(--focus-ring-subtle);
+}

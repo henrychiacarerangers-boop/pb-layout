@@ -1,0 +1,34 @@
+/* Documentation only: reuse Master surfaces, borders, spacing and button classes. */
+.pmb-guide-section { border-top: 1px solid var(--line-subtle); padding-top: var(--space-6); scroll-margin-top: var(--space-5); }
+.pmb-guide-section-heading, .pmb-guide-code-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
+.pmb-guide-example { margin-block: var(--space-5); border: 1px solid var(--line-subtle); border-radius: var(--radius-sm); min-width: 0; }
+.pmb-guide-preview { padding: var(--space-5); min-width: 0; }
+.pmb-guide-preview > section { margin-block: 0; }
+.pmb-guide-preview > .preview-panel { border: 0; padding: 0; }
+.pmb-guide-code-tools { padding: var(--space-4) var(--space-5); border-top: 1px solid var(--line-subtle); background: var(--surface-subtle); }
+.pmb-guide-code { padding: var(--space-4) var(--space-5); border-top: 1px solid var(--line-subtle); }
+.pmb-guide-code summary { cursor: pointer; font-weight: var(--weight-semibold); color: var(--brand-navy); }
+.pmb-guide-code pre { max-height: 420px; max-width: 100%; margin-block: var(--space-4) 0; padding: var(--space-4); background: var(--surface-subtle); border-radius: var(--radius-xs); overflow: auto; white-space: pre; font-size: var(--fs-sm); }
+.pmb-guide-code pre, .pmb-guide-code code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.pmb-guide-code summary:focus-visible, .pmb-guide-code pre:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
+.pmb-guide [data-pmb-copy][hidden] { display: none; }
+.pmb-guide-footer { margin-top: var(--space-7); border-top: 1px solid var(--line-subtle); padding-top: var(--space-5); }
+@media (max-width: 768px) {
+  .pmb-guide-preview, .pmb-guide-code, .pmb-guide-code-tools { padding: var(--space-4); }
+}
+.pmb-swatch { min-height: 80px; border: 1px solid var(--line-subtle); border-radius: var(--radius-sm); margin-bottom: var(--space-3); }
+.pmb-palette-value { display: block; overflow-wrap: anywhere; margin-block: var(--space-2); font-size: var(--fs-sm); }
+.pmb-palette-token { overflow-wrap: anywhere; }
+.pmb-guide .pmb-login-dropdown-container:focus-within .pmb-login-dropdown-menu,
+.pmb-guide .pmb-login-open .pmb-login-dropdown-menu { opacity: 1; visibility: visible; top: calc(100% + 5px); }
+.pmb-guide .pmb-nav-item:focus-within .pmb-mega-menu { opacity: 1; visibility: visible; }
+.pmb-guide .pmb-nav-link { scroll-margin-top: var(--space-5); }
+
+.pmb-palette-token { color: var(--brand-navy); }
+.pmb-token-name, .pmb-token-value { overflow-wrap: anywhere; }
+.pmb-token-value { white-space: normal; color: var(--text-primary); }
+.pmb-token-source { display: block; color: var(--text-secondary); font-size: var(--fs-sm); font-weight: var(--weight-normal); margin-top: var(--space-1); overflow-wrap: anywhere; }
+.pmb-token-swatch { display: inline-block; width: var(--space-6); height: var(--space-5); border: 1px solid var(--line-subtle); border-radius: var(--radius-xs); margin-inline-end: var(--space-2); vertical-align: middle; }
+[data-pmb-token-row][hidden], [data-pmb-token-group][hidden] { display: none; }
+
+.pmb-token-name { color: var(--brand-navy); }

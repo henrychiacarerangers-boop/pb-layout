@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form · Public Mutual Design System</title>
+<link rel="stylesheet" href="../../vendor/bootstrap.min.css">
+<link rel="stylesheet" href="../../css/design-system.css">
+<link rel="stylesheet" href="../../css/preview.css"></head>
+<body class="ds-components"><main class="preview-container">
+<nav class="preview-nav" aria-label="Component examples"><a href="../../index.html">Overview</a><a href="buttons.html">Buttons</a><a href="form.html">Form</a><a href="table.html">Table</a><a href="card.html">Card</a><a href="badge.html">Badge</a><a href="alert.html">Alert</a><a href="modal.html">Modal</a><a href="pagination.html">Pagination</a><a href="loading.html">Loading</a></nav>
+<h1 class="section-title">Form</h1>
+<p>Native controls with the existing PMB label, border, focus and validation treatment. This static example sends no data.</p>
+<form action="#form-example" id="form-example" class="preview-panel" aria-label="Example account form">
+<div class="preview-grid">
+<div><label class="form-label" for="account-name">Account name (required)</label><input class="form-control" id="account-name" name="account-name" required autocomplete="organization" placeholder="Enter account name" aria-describedby="account-help"><p class="form-text" id="account-help">Use the registered company name.</p></div>
+<div><label class="form-label" for="investment-type">Investment type</label><select class="form-select" id="investment-type" name="investment-type"><option>Unit Trust</option><option>Employee Optional Programme</option></select></div>
+<div><label class="form-label" for="reference">Reference number (read only)</label><input class="form-control" id="reference" value="PMB-2026-001" readonly></div>
+<div><label class="form-label" for="unavailable">Unavailable option</label><input class="form-control" id="unavailable" value="Not available" disabled></div>
+<div><label class="form-label" for="email">Email address — error example</label><input class="form-control is-invalid" id="email" type="email" value="invalid-email" aria-invalid="true" aria-describedby="email-error"><p class="invalid-feedback" id="email-error">Enter a valid email address.</p></div>
+<div><label class="form-label" for="confirmed">Account name — valid example</label><input class="form-control is-valid" id="confirmed" value="Example Company" aria-describedby="confirmed-help"><p class="valid-feedback" id="confirmed-help">Account name confirmed.</p></div>
+<div><label class="form-label" for="notes">Notes</label><textarea class="form-control" id="notes" rows="3" placeholder="Add optional notes"></textarea></div>
+<fieldset><legend class="form-label">Notification preference</legend><div class="form-check mb-3"><input class="form-check-input" id="notify-email" type="radio" name="notify" value="email" checked><label class="form-check-label" for="notify-email">Email</label></div><div class="form-check"><input class="form-check-input" id="notify-none" type="radio" name="notify" value="none"><label class="form-check-label" for="notify-none">No notifications</label></div></fieldset>
+</div>
+<div class="form-check my-4"><input class="form-check-input" type="checkbox" id="confirm-details"><label class="form-check-label" for="confirm-details">I have reviewed the details.</label></div>
+<div class="form-check mb-4"><input class="form-check-input" type="checkbox" id="disabled-check" disabled><label class="form-check-label" for="disabled-check">Unavailable permission</label></div>
+<button type="reset" class="pmb-button pmb-button--secondary">Reset example</button>
+</form><p class="form-text">Error and valid examples are intentionally fixed. Production validation must update classes, aria-invalid and associated messages together. A disabled control is not submitted; a read-only control is.</p>
+</main></body></html>
